@@ -6,7 +6,7 @@
 >
     <x-page-header
         title="Organisasi Kepemudaan & Partisipasi Komunitas"
-        description="Pemetaan organisasi kepemudaan (OKP) aktif, rekap kegiatan tahunan, serta agenda pemberdayaan generasi muda di Kabupaten Sinjai."
+        description="Data OKP aktif, rekap kegiatan tahunan, dan program pemuda Sinjai."
         breadcrumb="Organisasi Kepemudaan"
     />
 
@@ -20,7 +20,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 mb-8 sm:mb-10">
             <x-card class="lg:col-span-7 p-4 sm:p-6">
                 <h2 class="font-headline text-2xl font-bold text-navy mb-1">Kegiatan OKP per Tahun</h2>
-                <p class="font-body text-xs text-ink-muted mb-4">Perkembangan jumlah kegiatan kepemudaan yang tercatat pada basis data Dispora Sinjai.</p>
+                <p class="font-body text-xs text-ink-muted mb-4">Jumlah kegiatan kepemudaan tercatat per tahun.</p>
                 @if($activityChart)
                     <div class="relative h-56 sm:h-64 w-full">
                         <canvas

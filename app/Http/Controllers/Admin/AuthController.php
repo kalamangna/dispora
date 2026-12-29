@@ -6,10 +6,18 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class AuthController extends Controller
 {
+    private const MAX_LOGIN_ATTEMPTS = 5;
+
+    private const DECAY_SECONDS = 60;
+
+    private const GENERIC_ERROR = 'Username atau kata sandi tidak sesuai. Periksa kembali penulisan huruf besar dan kecil.';
+
     public function showLogin(): View
     {
         return view('admin.auth.login');
@@ -19,20 +27,34 @@ class AuthController extends Controller
     {
         $validated = $request->validate([
             'username' => ['required', 'string', 'max:64'],
-            'password' => ['required', 'string'],
+            'password' => ['required', 'string', 'max:255'],
         ], [
             'username.required' => 'Username wajib diisi.',
             'password.required' => 'Kata sandi wajib diisi.',
+            'password.max' => 'Kata sandi terlalu panjang.',
         ]);
 
+        $username = trim($validated['username']);
+        $throttleKey = $this->throttleKey($username, $request);
+
+        if (RateLimiter::tooManyAttempts($throttleKey, self::MAX_LOGIN_ATTEMPTS)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+
+            return back()
+                ->withErrors(['username' => "Terlalu banyak percobaan masuk. Coba lagi dalam {$seconds} detik."])
+                ->onlyInput('username');
+        }
+
         $credentials = [
-            'username' => trim($validated['username']),
+            'username' => $username,
             'password' => $validated['password'],
         ];
 
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+            RateLimiter::hit($throttleKey, self::DECAY_SECONDS);
+
             return back()
-                ->withErrors(['username' => 'Username atau kata sandi tidak sesuai. Periksa kembali penulisan huruf besar dan kecil.'])
+                ->withErrors(['username' => self::GENERIC_ERROR])
                 ->onlyInput('username');
         }
 
@@ -40,15 +62,22 @@ class AuthController extends Controller
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
+            RateLimiter::hit($throttleKey, self::DECAY_SECONDS);
 
             return back()
-                ->withErrors(['username' => 'Akun ini tidak memiliki akses panel admin.'])
+                ->withErrors(['username' => self::GENERIC_ERROR])
                 ->onlyInput('username');
         }
 
+        RateLimiter::clear($throttleKey);
         $request->session()->regenerate();
 
         return redirect()->intended(route('admin.posts.index'));
+    }
+
+    private function throttleKey(string $username, Request $request): string
+    {
+        return Str::transliterate(Str::lower($username).'|'.$request->ip());
     }
 
     public function logout(Request $request): RedirectResponse

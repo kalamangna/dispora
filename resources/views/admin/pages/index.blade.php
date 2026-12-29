@@ -173,7 +173,7 @@
             <x-empty-state
                 title="Belum Ada Halaman"
                 :description="$emptyDescription"
-                icon="search_off"
+                :icon="$activeGroup !== '' ? 'search_off' : 'description'"
             >
                 @if($activeGroup !== '')
                     <x-button :href="route('admin.pages.index')" variant="secondary">Tampilkan Semua Halaman</x-button>

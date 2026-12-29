@@ -193,11 +193,10 @@ Portal Dinas Pemuda dan Olahraga Kabupaten Sinjai memakai Deep Navy sebagai stru
 Semua angka memakai `tabular-nums`, lencana status memakai pasangan warna lembut (`*-soft` dan `*-ink`), dan pemisah bagian memakai permukaan datar serta garis 1px sampai 2px. Sistem ini tidak memakai *glassmorphism*, bayangan jatuh, gradien dekoratif, atau sudut membulat besar.
 
 **Key Characteristics:**
-- Wibawa institusional, energetik, dan lugas.
-- Transparan, terukur, dan berbasis data dengan `tabular-nums`.
-- Flat tonal layering dengan garis batas struktural 1px–2px tanpa bayangan berat.
-- Sudut disiplin 2px–6px yang seragam lintas tombol, kartu, input, dan lencana.
-- Ramah perangkat sentuh dengan tinggi minimum 44px pada tombol dan kontrol formulir.
+- Resmi, terbaca, dan berorientasi data dengan `tabular-nums`.
+- Permukaan datar dengan garis batas 1px–2px tanpa bayangan jatuh.
+- Sudut 2px–6px yang seragam lintas tombol, kartu, input, dan lencana.
+- Tinggi minimum 44px pada tombol dan kontrol formulir.
 
 ## Colors
 Palet menggabungkan dominasi biru tua resmi dengan tiga aksen fungsional yang dibedakan berdasarkan peran data dan konteks layanan.
@@ -232,9 +231,9 @@ Palet menggabungkan dominasi biru tua resmi dengan tiga aksen fungsional yang di
 **The Toned-Down Status Rule.** Lencana status selalu memasangkan latar lembut (`*-soft`) dengan teks gelap berkontras tinggi (`*-ink`), kecuali lencana penanda di atas hero gelap yang memakai blok solid.
 
 ## Typography
-**Display / Headline Fonts:** `Crimson Pro, Georgia, serif` memberi bobot editorial dan otoritas resmi pada judul halaman serta angka KPI besar.
-**Body Font:** `Lato, system-ui, -apple-system, sans-serif` menjaga keterbacaan paragraf, kartu direktori, dan istilah pemerintahan berbahasa Indonesia.
-**Label-Mono Font:** `Source Code Pro, ui-monospace, SFMono-Regular, Menlo, monospace` mengunci angka statistik, label kategori huruf kapital, dan sumbu grafik agar selalu sejajar.
+**Display / Headline Fonts:** `Crimson Pro, Georgia, serif` untuk judul halaman dan angka KPI besar.
+**Body Font:** `Lato, system-ui, -apple-system, sans-serif` untuk paragraf, kartu direktori, dan istilah pemerintahan berbahasa Indonesia.
+**Label-Mono Font:** `Source Code Pro, ui-monospace, SFMono-Regular, Menlo, monospace` untuk angka statistik, label kategori huruf kapital, dan sumbu grafik.
 
 ### Hierarchy
 - **Display** (`700`, `54px` desktop / `36px`–`48px` mobile-tablet, `line-height 1.08`, `letter-spacing -0.025em`): Judul utama hero Beranda.
@@ -254,7 +253,7 @@ Palet menggabungkan dominasi biru tua resmi dengan tiga aksen fungsional yang di
 ## Layout
 Tata letak memakai kontainer terpusat maksimal `1280px` (`max-w-7xl`) dengan padding horizontal adaptif: `20px` pada layar ponsel, `32px` pada breakpoint `sm` (`640px`), dan `48px` pada `lg` (`1024px`).
 
-- **Header Sticky:** Tinggi tetap `72px` (`h-18`) dengan lambang resmi Kabupaten Sinjai (`public/images/logo.png`) di kiri, 10 tautan navigasi horizontal (`Beranda`, `Cabor`, `Atlet`, `Prestasi`, `Kepemudaan`, `Pembinaan`, `Sarana`, `Berita`, `Profil`, `Dokumen`) mulai `xl` (`1280px`, `gap-4 2xl:gap-5`), dan tombol drawer menu di bawah `xl`. Tidak ada tombol CTA eksternal ke SI-MOMPO karena SI-MOMPO merupakan aplikasi internal.
+- **Header Sticky:** Tinggi `64px` di ponsel (`h-16`) dan `72px` di `sm+` (`h-18`) berbatas bawah `1px` Outline (`#CBD5E1`) dengan lambang resmi Kabupaten Sinjai (`public/images/logo.png`) di kiri, 7 menu utama horizontal (`Beranda`, dropdown `Olahraga`, `Kepemudaan`, `Sarana`, `Berita`, `Profil`, `Dokumen`) bertinggi minimum `44px` mulai `lg` (`1024px`), dan tombol drawer menu di bawah `lg`. Dropdown `Olahraga` mengelompokkan `Cabang Olahraga`, `Direktori Atlet`, `Prestasi Olahraga`, dan `Pembinaan & TC`. Tidak ada tombol CTA eksternal ke SI-MOMPO karena SI-MOMPO merupakan aplikasi internal.
 - **Grid Beranda & Direktori:** Menggunakan CSS Grid 12 kolom untuk hero (`7/5`), grafik pasangan (`6/6` atau `7/5`), filter form responsif (`12` kolom), serta grid kartu 1–4 kolom (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-3/4`).
 - **Jarak Bagian:** Antara seksi utama memakai padding vertikal `40px`–`72px` dengan jarak kartu `16px`–`24px`.
 
@@ -272,7 +271,7 @@ Bahasa bentuk mengikuti sudut terpotong rapi yang seragam di seluruh antarmuka:
 - **Lencana & sudut kecil (`2px`):** Dipakai pada `<x-badge>`, tombol tab aktif, dan ujung batang grafik Chart.js.
 - **Standar kontrol (`4px`):** Dipakai pada tombol, kolom input/select, avatar inisial, dan lencana ikon.
 - **Kartu & kontainer (`6px`):** Dipakai pada kartu utama, kartu statistik, dan bingkai gambar.
-- **Garis aksen:** Header, hero, dan footer diakhiri garis bawah solid `4px` Sports Orange; kartu varian `top-rule` memakai garis atas `2px` sesuai kategori.
+- **Garis aksen:** Hero, footer, dan header panel admin diakhiri garis bawah solid `4px` Sports Orange; header publik memakai garis tipis `1px` Outline agar tidak bertumpuk dengan garis aksen hero; kartu varian `top-rule` memakai garis atas `2px` sesuai kategori.
 
 ## Components
 Seluruh komponen Blade berada di `resources/views/components/` dan hanya bertugas merender tampilan dari props.
@@ -282,7 +281,7 @@ Seluruh komponen Blade berada di `resources/views/components/` dan hanya bertuga
 - **Cards (`<x-card>`):** Wadah konten dengan sudut `6px` dan border `1px solid #CBD5E1`. Varian: `default` (putih), `tinted` (`#ECEFF4`), dan `top-rule` (putih dengan garis atas `2px` berwarna `navy`, `accent`, `green`, atau `gold`).
 - **Stat Card (`<x-stat-card>`):** Kartu KPI berbasis `top-rule` dengan label monospace uppercase, nilai besar `Crimson Pro 700` + `tabular-nums`, dan sublabel opsional.
 - **Inputs & Filter Forms:** Kolom `<input>` dan `<select>` bertinggi `44px`, sudut `4px`, latar putih, border `1px solid #CBD5E1` yang berubah ke Deep Navy saat fokus. Setiap kolom memiliki `<label for>` eksplisit di atasnya.
-- **Navigation & Mobile Drawer:** Tautan desktop memakai garis bawah `2px` Sports Orange untuk halaman aktif. Di bawah `1280px`, menu berpindah ke drawer kanan berlapis overlay `#101F3C/60` yang dapat ditutup lewat tombol tutup, klik backdrop, atau tombol `Escape`, serta mengembalikan fokus ke tombol pemicu.
+- **Navigation & Mobile Drawer:** Tautan desktop memakai garis bawah `2px` Sports Orange untuk halaman aktif. Di bawah `1024px` (`lg`), menu berpindah ke drawer kanan berlapis overlay `#101F3C/60` yang dapat ditutup lewat tombol tutup, klik backdrop, atau tombol `Escape`, serta mengembalikan fokus ke tombol pemicu.
 - **Page Header (`<x-page-header>`):** Pembuka halaman direktori berlatar Deep Navy dengan breadcrumb, badge kategori `accent-solid`, judul `Crimson Pro`, deskripsi `Navy Muted`, dan garis bawah `4px` Sports Orange.
 - **Empty State (`<x-empty-state>`):** Kotak putih berbingkai untuk kondisi data kosong atau gangguan koneksi API, lengkap dengan ikon `48px`, judul, dan panduan singkat.
 - **Pagination (`<x-pagination>`):** Baris navigasi halaman berbatas atas `1px` yang mempertahankan query filter aktif dengan tombol `Sebelumnya`/`Berikutnya` bertinggi `44px`.

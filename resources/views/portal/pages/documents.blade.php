@@ -4,11 +4,12 @@
 >
     <x-page-header
         title="Dokumen Publik Dispora Sinjai"
-        description="Kumpulan laporan kinerja (LKJ), indikator kinerja utama (IKU), surat keputusan (SK), dan arsip publik. Tautan Google Drive terbuka di tab baru."
+        description="Laporan kinerja, IKU, SK, dan arsip publik Dispora Sinjai."
         breadcrumb="Dokumen"
     />
 
     <section class="max-w-5xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-10 flex flex-col gap-5 sm:gap-6">
+        <p class="font-body text-xs text-ink-muted">Tautan Google Drive pada dokumen akan terbuka di tab baru.</p>
         @forelse($pages as $page)
             <x-card variant="top-rule" rule="green" class="p-4 sm:p-8">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-outline">

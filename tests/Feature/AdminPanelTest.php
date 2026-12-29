@@ -156,6 +156,48 @@ class AdminPanelTest extends TestCase
         $this->assertFileDoesNotExist($uploadedPath);
     }
 
+    public function test_post_creation_requires_image_and_autogenerates_slug_and_excerpt(): void
+    {
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
+        $this->post(route('admin.posts.store'), [
+            'title' => 'Kejuaraan Dayung Sinjai',
+            'body' => '<p>Isi berita.</p>',
+        ])->assertSessionHasErrors('featured_image');
+
+        $this->assertDatabaseCount('posts', 0);
+
+        $this->post(route('admin.posts.store'), [
+            'title' => 'Kejuaraan Dayung Sinjai',
+            'body' => '<h2>Hasil Lomba</h2><p>Atlet <strong>Sinjai</strong> juara.</p><ul><li>Satu</li><li>Dua</li></ul><script>alert(1)</script>',
+            'featured_image' => UploadedFile::fake()->image('dayung-1.png', 400, 300),
+        ])->assertRedirect(route('admin.posts.index'));
+
+        $first = Post::firstOrFail();
+        $this->createdImages[] = $first->featured_image;
+        $this->assertSame('kejuaraan-dayung-sinjai', $first->slug);
+        $this->assertStringContainsString('<h2>Hasil Lomba</h2>', $first->body);
+        $this->assertStringContainsString('<ul><li>Satu</li><li>Dua</li></ul>', $first->body);
+        $this->assertStringNotContainsString('<script>', $first->body);
+        $this->assertNotSame('', $first->excerpt);
+
+        $this->post(route('admin.posts.store'), [
+            'title' => 'Kejuaraan Dayung Sinjai',
+            'body' => '<p>Berita kedua dengan judul sama.</p>',
+            'featured_image' => UploadedFile::fake()->image('dayung-2.png', 400, 300),
+        ])->assertRedirect(route('admin.posts.index'));
+
+        $second = Post::orderByDesc('id')->firstOrFail();
+        $this->createdImages[] = $second->featured_image;
+        $this->assertSame('kejuaraan-dayung-sinjai-2', $second->slug);
+
+        $this->get(route('posts.show', $first->slug))
+            ->assertOk()
+            ->assertSee('<h2>Hasil Lomba</h2>', false)
+            ->assertSee('<ul><li>Satu</li><li>Dua</li></ul>', false);
+    }
+
     public function test_admin_can_crud_pages_with_sanitized_html(): void
     {
         $user = User::factory()->create();

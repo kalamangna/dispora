@@ -6,7 +6,7 @@
 >
     <x-page-header
         title="Pemusatan Latihan (TC) & Tenaga Keolahragaan"
-        description="Program sentra pembinaan atlet daerah serta direktori publik pelatih dan wasit bersertifikat tanpa menampilkan nomor lisensi maupun kontak pribadi."
+        description="Sentra pembinaan atlet (TC) serta direktori pelatih dan wasit Sinjai."
         breadcrumb="Pembinaan & TC"
     />
 
@@ -40,7 +40,7 @@
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
                 <div>
                     <h2 class="font-headline text-3xl font-bold text-navy">Direktori Publik Pelatih &amp; Wasit</h2>
-                    <p class="font-body text-sm text-ink-muted mt-1">Data lisensi bersumber langsung dari basis data resmi Dispora Sinjai.</p>
+                    <p class="font-body text-sm text-ink-muted mt-1">Data berasal dari catatan resmi Dispora Sinjai tanpa nomor lisensi atau kontak pribadi.</p>
                 </div>
 
                 <nav class="flex sm:inline-flex w-full sm:w-auto rounded border border-outline bg-white p-1" aria-label="Pilih peran tenaga keolahragaan">
@@ -204,7 +204,7 @@
                 <x-empty-state
                     :title="$emptyTitle"
                     :description="$emptyDescription"
-                    icon="badge"
+                    :icon="$hasFilter ? 'person_search' : 'badge'"
                 >
                     @if($hasFilter)
                         <x-button :href="route('coaching.index', ['peran' => $role])" variant="secondary">Reset Filter</x-button>

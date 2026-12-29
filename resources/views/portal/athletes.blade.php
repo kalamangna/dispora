@@ -1,12 +1,12 @@
 <x-layouts.app
-    title="Direktori Atlet Kabupaten Sinjai"
+    title="Atlet"
     description="Direktori publik atlet Kabupaten Sinjai berisi nama, jenis kelamin, cabang olahraga, dan ringkasan medali tanpa data pribadi sensitif."
     :api-status="$apiStatus"
     :api-error="$apiError"
 >
     <x-page-header
         title="Direktori Atlet Kabupaten Sinjai"
-        description="Daftar atlet terdata berdasarkan cabang olahraga beserta ringkasan medali. Tidak menampilkan NIK, alamat, kontak, atau tanggal lahir."
+        description="Daftar atlet per cabang olahraga beserta ringkasan medali."
         breadcrumb="Direktori Atlet"
     />
 
@@ -77,6 +77,7 @@
         </x-card>
 
         @if(count($athletes) > 0)
+            <p class="font-body text-xs text-ink-muted mb-4">Demi privasi, direktori ini tidak menampilkan NIK, alamat, kontak, atau tanggal lahir.</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
                 @foreach($athletes as $athlete)
                     @php
@@ -152,7 +153,7 @@
             <x-empty-state
                 :title="$emptyTitle"
                 :description="$emptyDescription"
-                icon="person_search"
+                :icon="$hasFilter ? 'person_search' : 'groups'"
             >
                 @if($hasFilter)
                     <x-button :href="route('athletes.index')" variant="secondary">Reset Filter</x-button>

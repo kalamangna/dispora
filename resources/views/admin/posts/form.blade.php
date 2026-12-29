@@ -3,6 +3,8 @@
     $pageTitle = $isEdit ? 'Ubah Berita' : 'Tambah Berita';
     $action = $isEdit ? route('admin.posts.update', $post->id) : route('admin.posts.store');
     $publishedValue = old('published_at', $post->published_at?->format('Y-m-d\TH:i'));
+    $needsImage = ! $isEdit || empty($post->featured_image);
+    $lastUpdated = $isEdit ? ($post->updated_at_source ?? $post->updated_at) : null;
 @endphp
 
 <x-layouts.admin :title="$pageTitle">
@@ -13,7 +15,14 @@
                 <span>Kembali ke Daftar Berita</span>
             </a>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <h1 class="font-headline text-2xl sm:text-3xl font-bold text-navy">{{ $pageTitle }}</h1>
+                <div>
+                    <h1 class="font-headline text-2xl sm:text-3xl font-bold text-navy">{{ $pageTitle }}</h1>
+                    @if($lastUpdated)
+                        <p class="font-body text-sm text-ink-muted mt-1 tabular-nums">
+                            Terakhir diperbarui {{ $lastUpdated->locale('id')->translatedFormat('d F Y, H:i') }}.
+                        </p>
+                    @endif
+                </div>
                 @if($isEdit)
                     <a
                         href="{{ route('posts.show', $post) }}"
@@ -44,6 +53,7 @@
                         id="title"
                         name="title"
                         type="text"
+                        enterkeyhint="next"
                         value="{{ old('title', $post->title) }}"
                         required
                         @error('title') aria-invalid="true" aria-describedby="title-error" @enderror
@@ -54,84 +64,44 @@
                     @enderror
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                        <label for="slug" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">
-                            Slug URL (Opsional)
-                        </label>
-                        <input
-                            id="slug"
-                            name="slug"
-                            type="text"
-                            value="{{ old('slug', $post->slug) }}"
-                            placeholder="otomatis-dari-judul"
-                            autocapitalize="none"
-                            autocorrect="off"
-                            spellcheck="false"
-                            aria-describedby="slug-help @error('slug') slug-error @enderror"
-                            @error('slug') aria-invalid="true" @enderror
-                            class="w-full min-h-11 px-3 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('slug') ? 'border-danger' : 'border-outline' }}"
-                        >
-                        <p id="slug-help" class="mt-1 font-body text-xs text-ink-muted">
-                            {{ $isEdit ? 'Mengubah slug akan membuat tautan lama tidak dapat diakses.' : 'Kosongkan agar dibuat otomatis dari judul.' }}
-                        </p>
-                        @error('slug')
-                            <p id="slug-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    <div>
-                        <label for="published_at" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">
-                            Tanggal Terbit (Opsional)
-                        </label>
-                        <input
-                            id="published_at"
-                            name="published_at"
-                            type="datetime-local"
-                            value="{{ $publishedValue }}"
-                            aria-describedby="published_at-help @error('published_at') published_at-error @enderror"
-                            @error('published_at') aria-invalid="true" @enderror
-                            class="w-full min-h-11 px-3 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('published_at') ? 'border-danger' : 'border-outline' }}"
-                        >
-                        <p id="published_at-help" class="mt-1 font-body text-xs text-ink-muted">
-                            {{ $isEdit ? 'Menentukan urutan berita pada halaman publik.' : 'Kosongkan untuk memakai waktu saat disimpan.' }}
-                        </p>
-                        @error('published_at')
-                            <p id="published_at-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
-                        @enderror
-                    </div>
-                </div>
-
                 <div>
                     <label for="featured_image" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">
-                        Gambar Utama (Opsional)
+                        Gambar Utama @if($needsImage)<span class="text-danger-ink" aria-hidden="true">*</span>@endif
                     </label>
                     @if($isEdit && $post->featured_image)
                         <div class="mb-3 flex flex-col sm:flex-row sm:items-center gap-4 p-3 rounded border border-outline bg-surface-low">
                             <img
                                 src="{{ $post->featured_image }}"
-                                alt="{{ $post->title }}"
+                                alt="Pratinjau gambar utama saat ini"
                                 width="160"
                                 height="100"
+                                data-fallback-initials
                                 class="w-full sm:w-40 h-44 sm:h-24 rounded border border-outline object-cover shrink-0"
                             >
-                            <label class="inline-flex items-center gap-2 min-h-11 text-sm text-danger-ink font-bold cursor-pointer">
-                                <input type="checkbox" name="remove_featured_image" value="1" class="w-4 h-4 rounded border-outline">
-                                <span>Hapus gambar saat disimpan</span>
-                            </label>
+                            <div data-avatar-fallback class="hidden w-full sm:w-40 h-44 sm:h-24 rounded border border-outline bg-surface-mid text-ink-muted items-center justify-center shrink-0" aria-hidden="true">
+                                <span class="material-symbols-outlined text-3xl">article</span>
+                            </div>
+                            <p class="font-body text-xs text-ink-muted">Gambar saat ini. Pilih berkas baru di bawah untuk menggantinya.</p>
                         </div>
                     @endif
+                    <div data-image-preview="featured_image" class="hidden mb-3 flex flex-col sm:flex-row sm:items-center gap-4 p-3 rounded border border-outline bg-surface-low">
+                        <img src="" alt="Pratinjau gambar baru" class="w-full sm:w-40 h-44 sm:h-24 rounded border border-outline object-cover shrink-0">
+                        <p class="font-body text-xs text-ink-muted">
+                            Gambar baru (belum disimpan): <span class="font-bold text-ink" data-image-preview-name></span>
+                        </p>
+                    </div>
                     <input
                         id="featured_image"
                         name="featured_image"
                         type="file"
                         accept="image/jpeg,image/png,image/webp"
+                        @if($needsImage) required @endif
                         aria-describedby="featured_image-help @error('featured_image') featured_image-error @enderror"
                         @error('featured_image') aria-invalid="true" @enderror
-                        class="w-full min-h-11 px-3 py-2 rounded border bg-white text-base sm:text-sm text-ink {{ $errors->has('featured_image') ? 'border-danger' : 'border-outline' }}"
+                        class="w-full min-h-11 px-2.5 py-1.5 rounded border bg-white text-base sm:text-sm text-ink file:mr-3 file:min-h-8 file:px-3 file:py-1 file:rounded file:border-0 file:bg-surface-mid file:text-sm file:font-bold file:text-navy file:cursor-pointer hover:file:bg-surface-high {{ $errors->has('featured_image') ? 'border-danger' : 'border-outline' }}"
                     >
                     <p id="featured_image-help" class="mt-1 font-body text-xs text-ink-muted">
-                        {{ $isEdit && $post->featured_image ? 'Unggah berkas baru untuk mengganti gambar. ' : '' }}Format JPG, PNG, atau WebP, maksimal 2 MB.
+                        {{ $needsImage ? 'Wajib diunggah. Format JPG, PNG, atau WebP, maksimal 2 MB.' : 'Biarkan kosong jika tidak ingin mengganti gambar. Format JPG, PNG, atau WebP, maksimal 2 MB.' }}
                     </p>
                     @error('featured_image')
                         <p id="featured_image-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
@@ -139,40 +109,50 @@
                 </div>
 
                 <div>
-                    <label for="excerpt" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">
-                        Ringkasan (Opsional)
-                    </label>
-                    <textarea
-                        id="excerpt"
-                        name="excerpt"
-                        rows="2"
-                        aria-describedby="excerpt-help @error('excerpt') excerpt-error @enderror"
-                        @error('excerpt') aria-invalid="true" @enderror
-                        class="w-full px-3 py-2 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('excerpt') ? 'border-danger' : 'border-outline' }}"
-                    >{{ old('excerpt', $post->excerpt) }}</textarea>
-                    <p id="excerpt-help" class="mt-1 font-body text-xs text-ink-muted">Tampil pada daftar berita dan pratinjau tautan. Kosongkan agar diringkas otomatis dari isi berita.</p>
-                    @error('excerpt')
-                        <p id="excerpt-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <div>
                     <label for="body" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">
                         Isi Berita <span class="text-danger-ink" aria-hidden="true">*</span>
                     </label>
+                    <div
+                        data-rich-editor="body"
+                        data-rich-editor-upload-url="{{ route('admin.posts.images.store') }}"
+                        class="rich-editor-shell {{ $errors->has('body') ? 'rich-editor-invalid' : '' }}"
+                    >
+                        <div data-rich-editor-surface></div>
+                    </div>
+                    <p data-rich-editor-status role="status" aria-live="polite" class="hidden mt-1.5 font-body text-xs"></p>
                     <textarea
                         id="body"
                         name="body"
                         rows="12"
                         required
-                        spellcheck="false"
                         aria-describedby="body-help @error('body') body-error @enderror"
                         @error('body') aria-invalid="true" @enderror
-                        class="w-full px-3 py-2 rounded border bg-white font-label text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('body') ? 'border-danger' : 'border-outline' }}"
-                    >{{ old('body', $post->body) }}</textarea>
-                    <p id="body-help" class="mt-1 font-body text-xs text-ink-muted">Boleh memakai format paragraf, subjudul, daftar, tautan, gambar, kutipan, dan tabel. Skrip atau sematan tidak aman dihapus otomatis saat disimpan.</p>
+                        class="w-full px-3 py-2 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('body') ? 'border-danger' : 'border-outline' }}"
+                    >{{ old('body', $isEdit ? $post->renderedBody() : $post->body) }}</textarea>
+                    <p id="body-help" class="mt-1.5 font-body text-xs text-ink-muted">Gunakan bilah alat untuk memformat teks atau menyisipkan gambar (JPG, PNG, WebP, maks. 2 MB). Skrip tidak aman dihapus otomatis saat disimpan.</p>
                     @error('body')
                         <p id="body-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div class="sm:max-w-xs">
+                    <label for="published_at" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">
+                        Tanggal Terbit (Opsional)
+                    </label>
+                    <input
+                        id="published_at"
+                        name="published_at"
+                        type="datetime-local"
+                        value="{{ $publishedValue }}"
+                        aria-describedby="published_at-help @error('published_at') published_at-error @enderror"
+                        @error('published_at') aria-invalid="true" @enderror
+                        class="w-full min-h-11 px-3 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('published_at') ? 'border-danger' : 'border-outline' }}"
+                    >
+                    <p id="published_at-help" class="mt-1 font-body text-xs text-ink-muted">
+                        {{ $isEdit ? 'Menentukan urutan berita pada halaman publik.' : 'Kosongkan untuk memakai waktu saat disimpan.' }}
+                    </p>
+                    @error('published_at')
+                        <p id="published_at-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
                     @enderror
                 </div>
 

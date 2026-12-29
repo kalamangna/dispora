@@ -2,6 +2,36 @@
 
 Semua perubahan penting pada portal publik Dinas Pemuda dan Olahraga Kabupaten Sinjai dicatat di berkas ini. Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan penomoran versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-29
+
+### Ditambahkan
+- Tabel `site_settings` (`database/migrations/2026_12_29_132500_create_site_settings_table.php`), model `App\Models\SiteSetting`, controller `App\Http\Controllers\Admin\SettingController`, serta halaman `/admin/pengaturan` khusus `super_admin` untuk mengelola alamat kantor, jam layanan, telepon, WhatsApp, email, tautan peta, dan lima akun media sosial footer.
+- Middleware `App\Http\Middleware\AdminSecurityHeaders` (`admin_headers`) pada grup rute `guest` dan `auth` admin untuk menetapkan header `X-Frame-Options: DENY`, `Content-Security-Policy: frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, dan `Referrer-Policy: same-origin`.
+- Editor WYSIWYG Quill v2 yang dimuat dinamis pada form berita panel admin (`resources/js/app.js`, `resources/css/app.css`), lengkap dengan fallback otomatis ke `<textarea>` untuk konten bertabel HTML serta penyisipan gambar via endpoint `POST /admin/berita/gambar` (`throttle:30,1`, validasi JPG/PNG/WebP maks. 2 MB).
+- Bar berbagi berita di bagian bawah halaman detail artikel (`resources/views/portal/posts/show.blade.php`) untuk WhatsApp, Facebook, X, tombol salin tautan berumpan balik `aria-live="polite"`, dan tombol `navigator.share` khusus perangkat yang mendukung.
+- Tombol tampil/sembunyikan kata sandi (`initPasswordToggles()`) di `/admin/login` serta pratinjau gambar langsung (`initImagePreviews()`) di form berita admin.
+- Method `Post::renderedBody()` untuk menyaring duplikasi `<img>` foto utama tanpa `<figcaption>` pada tampilan artikel maupun pratinjau awal editor.
+- Aset WebP `public/images/bupati_wakil_sinjai.webp` (`40 KB`, turun dari `388 KB` PNG) dengan `<picture>` dan fallback PNG pada `resources/views/components/leadership-section.blade.php`.
+- Pengujian regresi pada `tests/Feature/AdminPanelTest.php` untuk kewajiban gambar utama serta pembuatan otomatis `slug` dan `excerpt`.
+
+### Diubah
+- Navigasi publik diringkas menjadi 7 menu utama mulai breakpoint `lg` (`1024px`) dengan dropdown `Olahraga` (`Cabang Olahraga`, `Direktori Atlet`, `Prestasi Olahraga`, `Pembinaan & TC`); navigasi dan lencana pengguna panel admin turut dipindahkan ke `lg+`/`xl+` agar tidak meluber di tablet.
+- Footer publik menampilkan kontak dan ikon media sosial SVG solid secara dinamis dari `SiteSetting` dengan alamat bawaan `Jl. Bulu Kunyi, Kelurahan Balangnipa, Kecamatan Sinjai Utara, Kabupaten Sinjai, Sulawesi Selatan.`, menghapus tautan `Lihat Lokasi Sarana` dan teks `Pemerintah Kabupaten Sinjai`, memakai grid `4/4/4` di `lg` dan `5/3/4` di `xl`, menata baris bawah vertikal di mobile serta kiri-kanan di `sm+` (tautan `Masuk Admin`/`Panel Admin`), dan menaikkan padding bawah agar tidak bertumpuk dengan widget `a11y-sinjaikab`.
+- Form berita (`resources/views/admin/posts/form.blade.php`) menghapus input `slug` dan `ringkasan` (keduanya dihasilkan otomatis saat simpan dan `slug` dijaga tetap saat ubah), mewajibkan gambar utama saat tambah atau saat berita belum bergambar, memindahkan kolom tanggal terbit ke bawah, dan menampilkan waktu pembaruan terakhir; daftar berita menampilkan ringkasan serta fallback thumbnail.
+- Foto Stadion H. Andi Bintang (`public/images/stadion-andi-bintang.jpg`) diganti dokumentasi asli domain publik Pemkab Sinjai (`696×496`, rasio `aspect-[4/3]`); hero beranda menampilkan badge `MOMPO PEMUDANA, MANGGOLA OLAHRAGANA`, rasio `aspect-[16/10]`, dan CTA sekunder `Sarana & Tarif`.
+- Format `<title>` diseragamkan memakai akhiran `| Dispora Sinjai` pada subhalaman publik dan panel admin (termasuk `Cabang Olahraga`, `Atlet`, dan `Masuk Admin`); subjudul halaman dan keterangan publik dipersingkat tanpa buzzword atau em-dash; subjudul brand header dinaikkan ke `text-[11px]`.
+- Widget `a11y-sinjaikab` dipin ke commit `34e27e2fa7a8aee93c9bafe207ffcd534f8af24b` dengan hash SRI `sha384` dan `crossorigin="anonymous"`.
+- `Chart.js` diubah ke dynamic `import('chart.js/auto')` di `initCharts()` sehingga halaman tanpa grafik tidak mengunduh bundle grafik.
+- Target sentuh tombol dan picker toolbar Quill di mobile dinaikkan menjadi `44×44px` dengan `flex-wrap`, `aria-label` Bahasa Indonesia, dan styling gambar `.ql-editor img` yang seragam dengan `.editorial-body img`.
+- Dokumentasi `README.md`, `PRODUCT.md`, dan `DESIGN.md` diselaraskan dengan breakpoint `1024px`, fitur `/admin/pengaturan`, serta gaya penulisan langsung.
+
+### Diperbaiki
+- Menambahkan `RateLimiter` per kombinasi `username` dan IP (5 percobaan per 60 detik), batas `max:255` pada kata sandi, dan pesan gagal seragam bagi akun tanpa akses admin di `App\Http\Controllers\Admin\AuthController`; batas throttle rute login dinaikkan ke `throttle:20,1` sebagai lapis penahan banjir IP.
+- Menambahkan ikon `chevron_left` dan `chevron_right` yang sebelumnya hilang dari subset `icon_names` Google Fonts layout admin serta menyinkronkan subset ikon layout publik (`chat`, `call`, `mail`, `schedule`, `keyboard_arrow_down`, `check`, `content_copy`, `share`).
+- Memperbaiki duplikasi foto utama pada 4 berita hasil migrasi WordPress (termasuk `/berita/2041`) melalui `Post::renderedBody()` tanpa mengubah data mentah basis data.
+- Menyinkronkan `streetAddress` pada JSON-LD `GovernmentOrganization` di beranda dengan `SiteSetting::allCached()` agar mengikuti perubahan alamat dari `/admin/pengaturan`.
+- Memperluas pengecekan `PostController::deleteImageIfUnused()` ke kolom `posts.body` dan `pages.body`, serta menetapkan batas `max:100000` pada isi berita.
+
 ## [0.2.2] - 2026-12-29
 
 ### Ditambahkan

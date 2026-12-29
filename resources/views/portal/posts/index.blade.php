@@ -4,7 +4,7 @@
 >
     <x-page-header
         title="Berita & Kegiatan Dispora Sinjai"
-        description="Liputan kegiatan kepemudaan, turnamen olahraga, dan informasi pelayanan dari arsip resmi Dinas Pemuda dan Olahraga Kabupaten Sinjai."
+        description="Liputan kegiatan, turnamen, dan informasi resmi Dispora Sinjai."
         breadcrumb="Berita"
     />
 
@@ -99,7 +99,7 @@
             <x-empty-state
                 :title="$emptyTitle"
                 :description="$emptyDescription"
-                icon="search_off"
+                :icon="$search !== '' ? 'search_off' : 'article'"
             >
                 @if($search !== '')
                     <x-button :href="route('posts.index')" variant="secondary">Tampilkan Semua Berita</x-button>

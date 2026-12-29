@@ -311,7 +311,7 @@ class PortalPagesTest extends TestCase
         $this->get(route('facilities.index', ['kategori' => 'LAP_TENIS']))
             ->assertOk()
             ->assertSee('Lapangan Tenis Cakkempong')
-            ->assertSee('Tarif diatur sesuai ketentuan Dispora')
+            ->assertSee('Tarif mengikuti ketentuan Dispora')
             ->assertDontSee('Stadion H. A. Bintang');
     }
 

@@ -6,7 +6,7 @@
 >
     <x-page-header
         title="Rekam Jejak Prestasi & Perolehan Medali"
-        description="Statistik agregat partisipasi dan capaian medali atlet Kabupaten Sinjai lintas tingkat kejuaraan, tahun pelaksanaan, dan cabang olahraga."
+        description="Rekap partisipasi dan medali atlet Sinjai per event, tahun, dan cabor."
         breadcrumb="Prestasi Olahraga"
     />
 
@@ -97,7 +97,7 @@
                         </table>
                     </div>
                 @else
-                    <x-empty-state title="Data Tingkat Belum Tersedia" description="Rincian per tingkat event sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." />
+                    <x-empty-state title="Data Tingkat Belum Tersedia" description="Rincian per tingkat event sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="emoji_events" />
                 @endif
             </x-card>
 
@@ -129,7 +129,7 @@
                         </table>
                     </div>
                 @else
-                    <x-empty-state title="Data Prestasi Cabor Belum Tersedia" description="Rincian medali per cabang olahraga sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." />
+                    <x-empty-state title="Data Prestasi Cabor Belum Tersedia" description="Rincian medali per cabang olahraga sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="emoji_events" />
                 @endif
             </x-card>
         </div>

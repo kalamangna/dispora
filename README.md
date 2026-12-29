@@ -12,7 +12,7 @@ Portal web Dinas Pemuda dan Olahraga Kabupaten Sinjai untuk data publik kepemuda
 - Halaman pembinaan dan TC dengan direktori pelatih serta wasit berlisensi yang menampilkan status berlaku tanpa nomor lisensi atau kontak pribadi.
 - Katalog fasilitas olahraga dengan filter kategori, tarif resmi aktif, tautan Google Maps, serta grafik transparansi PAD per bulan, fasilitas, kategori, dan metode pembayaran.
 - Halaman berita, profil kelembagaan, dan dokumen publik beserta arsip PDF lokal.
-- Panel admin Blade dua peran (`super_admin` dan `admin`) dengan login berbasis username untuk mengelola berita, halaman, dan akun pengelola.
+- Panel admin Blade dua peran (`super_admin` dan `admin`) dengan login username untuk mengelola berita, halaman, akun pengelola, serta kontak dan media sosial footer.
 - Peta situs dinamis di `/sitemap.xml` dan pembatasan indeksasi `/admin/` pada `public/robots.txt`.
 
 ## Prasyarat Sistem

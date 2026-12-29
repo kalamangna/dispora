@@ -1,12 +1,12 @@
 <x-layouts.app
-    title="Direktori Cabang Olahraga"
+    title="Cabang Olahraga"
     description="Daftar cabang olahraga binaan KONI dan NPCI Kabupaten Sinjai beserta jumlah atlet, pelatih, wasit, dan klub dari basis data resmi Dispora Sinjai."
     :api-status="$apiStatus"
     :api-error="$apiError"
 >
     <x-page-header
         title="Direktori Cabang Olahraga & Klub Binaan"
-        description="Rekap resmi cabang olahraga di bawah naungan KONI dan NPCI Kabupaten Sinjai beserta sebaran atlet, pelatih, wasit, dan klub."
+        description="Cabor binaan KONI dan NPCI beserta jumlah atlet, pelatih, wasit, dan klub."
         breadcrumb="Cabang Olahraga"
     />
 
@@ -140,7 +140,7 @@
             <x-empty-state
                 :title="$emptyTitle"
                 :description="$emptyDescription"
-                icon="search_off"
+                :icon="$hasFilter ? 'search_off' : 'emoji_events'"
             >
                 @if($hasFilter)
                     <x-button :href="route('sports.index')" variant="secondary">Tampilkan Semua Cabor</x-button>

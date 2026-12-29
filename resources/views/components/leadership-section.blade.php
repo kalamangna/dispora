@@ -17,14 +17,17 @@
         </div>
 
         <div class="px-4 sm:px-8 pt-2">
-            <img
-                src="{{ asset('images/bupati_wakil_sinjai.png') }}"
-                alt="Dra. Hj. Ratnawati Arif, M.Si. (Bupati Sinjai) dan A. Mahyanto Mazda, S.H., M.H. (Wakil Bupati Sinjai)"
-                width="1000"
-                height="637"
-                class="w-full max-w-xl mx-auto h-auto object-contain object-bottom block"
-                loading="lazy"
-            >
+            <picture>
+                <source srcset="{{ asset('images/bupati_wakil_sinjai.webp') }}" type="image/webp">
+                <img
+                    src="{{ asset('images/bupati_wakil_sinjai.png') }}"
+                    alt="Dra. Hj. Ratnawati Arif, M.Si. (Bupati Sinjai) dan A. Mahyanto Mazda, S.H., M.H. (Wakil Bupati Sinjai)"
+                    width="1000"
+                    height="637"
+                    class="w-full max-w-xl mx-auto h-auto object-contain object-bottom block"
+                    loading="lazy"
+                >
+            </picture>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 border-t border-white/15 bg-navy-container/60">
@@ -45,7 +48,7 @@
             <div class="w-44 aspect-[2/3] rounded-md overflow-hidden border border-outline bg-surface-low">
                 <img
                     src="{{ asset('images/kadispora.jpg') }}"
-                    alt="Dr. Mansyur, S.Pd., M.Si. — Kepala Dinas Pemuda dan Olahraga Kabupaten Sinjai"
+                    alt="Dr. Mansyur, S.Pd., M.Si., Kepala Dinas Pemuda dan Olahraga Kabupaten Sinjai"
                     width="401"
                     height="601"
                     class="w-full h-full object-cover object-top"

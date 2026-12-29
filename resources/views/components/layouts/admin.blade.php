@@ -3,7 +3,7 @@
 ])
 
 @php
-    $pageTitle = "{$title} | Admin Dispora Sinjai";
+    $pageTitle = "{$title} | Dispora Sinjai";
     $logoUrl = asset('images/logo.png');
     $navItems = [
         ['label' => 'Berita', 'route' => 'admin.posts.index', 'match' => 'admin.posts.*'],
@@ -12,6 +12,7 @@
 
     if (auth()->user()?->isSuperAdmin()) {
         $navItems[] = ['label' => 'Akun', 'route' => 'admin.users.index', 'match' => 'admin.users.*'];
+        $navItems[] = ['label' => 'Pengaturan', 'route' => 'admin.settings.edit', 'match' => 'admin.settings.*'];
     }
 @endphp
 
@@ -28,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&family=Lato:wght@400;700;900&family=Source+Code+Pro:wght@600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=add,arrow_back,article,check_circle,delete,description,edit,error,login,logout,open_in_new,search_off&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=add,arrow_back,article,check_circle,chevron_left,chevron_right,delete,description,edit,error,login,logout,open_in_new,search_off,visibility,visibility_off&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -53,11 +54,11 @@
                         </div>
                         <div class="flex flex-col leading-tight min-w-0">
                             <span class="font-headline text-sm sm:text-base font-bold tracking-tight text-white truncate">ADMIN DISPORA</span>
-                            <span class="font-label text-[10px] sm:text-[11px] uppercase tracking-wider text-navy-muted truncate">Kelola Konten</span>
+                            <span class="font-label text-[11px] uppercase tracking-wider text-navy-muted truncate">Panel Admin</span>
                         </div>
                     </a>
 
-                    <nav aria-label="Navigasi Admin" class="hidden sm:flex items-center gap-3 md:gap-4">
+                    <nav aria-label="Navigasi Admin" class="hidden lg:flex items-center gap-3 xl:gap-4">
                         @foreach($navItems as $item)
                             @php
                                 $active = request()->routeIs($item['match']);
@@ -94,7 +95,7 @@
                         <span class="material-symbols-outlined text-base" aria-hidden="true">open_in_new</span>
                     </a>
 
-                    <span class="hidden lg:inline-flex items-center gap-2 font-body text-xs text-navy-muted">
+                    <span class="hidden xl:inline-flex items-center gap-2 font-body text-xs text-navy-muted">
                         <span class="truncate max-w-36">{{ auth()->user()->name }}</span>
                         <span class="px-1.5 py-0.5 rounded-sm bg-white/10 text-white font-label text-[11px] uppercase tracking-wide">
                             {{ auth()->user()->roleLabel() }}
@@ -116,20 +117,28 @@
                 </div>
             </div>
 
-            <nav aria-label="Navigasi Admin Seluler" class="sm:hidden border-t border-white/15">
-                <div class="max-w-7xl mx-auto px-4 flex items-center gap-2 overflow-x-auto">
-                    @foreach($navItems as $item)
-                        @php
-                            $active = request()->routeIs($item['match']);
-                        @endphp
-                        <a
-                            href="{{ route($item['route']) }}"
-                            @if($active) aria-current="page" @endif
-                            class="inline-flex items-center min-h-11 px-2 border-b-2 font-body text-sm font-bold transition-colors whitespace-nowrap shrink-0 {{ $active ? 'text-white border-accent' : 'text-navy-muted border-transparent hover:text-white' }}"
-                        >
-                            {{ $item['label'] }}
-                        </a>
-                    @endforeach
+            <nav aria-label="Navigasi Admin Sekunder" class="lg:hidden border-t border-white/15">
+                <div class="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2 sm:gap-4 overflow-x-auto">
+                        @foreach($navItems as $item)
+                            @php
+                                $active = request()->routeIs($item['match']);
+                            @endphp
+                            <a
+                                href="{{ route($item['route']) }}"
+                                @if($active) aria-current="page" @endif
+                                class="inline-flex items-center min-h-11 px-2 border-b-2 font-body text-sm font-bold transition-colors whitespace-nowrap shrink-0 {{ $active ? 'text-white border-white' : 'text-navy-muted border-transparent hover:text-white' }}"
+                            >
+                                {{ $item['label'] }}
+                            </a>
+                        @endforeach
+                    </div>
+                    <span class="hidden sm:inline-flex items-center gap-2 font-body text-xs text-navy-muted shrink-0">
+                        <span class="truncate max-w-32">{{ auth()->user()->name }}</span>
+                        <span class="px-1.5 py-0.5 rounded-sm bg-white/10 text-white font-label text-[11px] uppercase tracking-wide">
+                            {{ auth()->user()->roleLabel() }}
+                        </span>
+                    </span>
                 </div>
             </nav>
         </header>

@@ -4,7 +4,7 @@
 >
     <x-page-header
         title="Profil Dinas Pemuda dan Olahraga"
-        description="Visi, misi, pimpinan daerah, dan arsip informasi kelembagaan Dinas Pemuda dan Olahraga Kabupaten Sinjai."
+        description="Visi, misi, pimpinan daerah, dan arsip kelembagaan."
         breadcrumb="Profil"
     />
 

@@ -191,3 +191,96 @@
         transition-duration: 120ms !important;
     }
 }
+
+.rich-editor-shell .ql-toolbar.ql-snow {
+    background-color: var(--color-surface-low);
+    border-color: var(--color-outline);
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    font-family: var(--font-body);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.rich-editor-shell .ql-container.ql-snow {
+    background-color: #FFFFFF;
+    border-color: var(--color-outline);
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    min-height: 280px;
+}
+
+.rich-editor-shell .ql-editor {
+    line-height: 1.7;
+    min-height: 280px;
+    padding: 0.875rem 1rem;
+}
+
+.rich-editor-shell .ql-editor h2,
+.rich-editor-shell .ql-editor h3 {
+    color: var(--color-navy);
+    font-family: var(--font-headline);
+    font-weight: 700;
+}
+
+.rich-editor-shell .ql-editor blockquote {
+    border-left: 4px solid var(--color-navy);
+    background-color: var(--color-surface-low);
+    padding: 0.5rem 1rem;
+    color: var(--color-ink-muted);
+}
+
+.rich-editor-shell .ql-editor img {
+    border: 1px solid var(--color-outline);
+    border-radius: 6px;
+    height: auto;
+    max-width: 100%;
+    margin: 0.75rem auto;
+    display: block;
+}
+
+.rich-editor-shell.rich-editor-invalid .ql-toolbar.ql-snow,
+.rich-editor-shell.rich-editor-invalid .ql-container.ql-snow {
+    border-color: var(--color-danger);
+}
+
+.rich-editor-shell .ql-toolbar.ql-snow .ql-formats {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-right: 0.5rem;
+}
+
+.rich-editor-shell .ql-toolbar.ql-snow button,
+.rich-editor-shell .ql-toolbar.ql-snow .ql-picker-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+}
+
+.rich-editor-shell .ql-toolbar.ql-snow .ql-picker.ql-header {
+    height: 44px;
+}
+
+@media (min-width: 640px) {
+    .rich-editor-shell .ql-container.ql-snow {
+        font-size: 0.9375rem;
+    }
+
+    .rich-editor-shell .ql-toolbar.ql-snow button,
+    .rich-editor-shell .ql-toolbar.ql-snow .ql-picker-label {
+        min-height: 32px;
+        min-width: 32px;
+    }
+
+    .rich-editor-shell .ql-toolbar.ql-snow .ql-picker.ql-header {
+        height: 32px;
+    }
+}

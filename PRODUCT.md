@@ -7,7 +7,7 @@
 web
 
 ## Users
-- **Pengguna utama (ekosistem olahraga & pemuda):** Pemuda, atlet pelajar, pelatih, wasit, dan klub olahraga Kabupaten Sinjai yang mengakses direktori cabang olahraga, atlet, tenaga keolahragaan, rekam jejak prestasi, serta informasi program kepemudaan dan TC.
+- **Pengguna utama (olahraga & pemuda):** Pemuda, atlet pelajar, pelatih, wasit, dan klub olahraga Kabupaten Sinjai yang mengakses direktori cabang olahraga, atlet, tenaga keolahragaan, rekam jejak prestasi, serta informasi program kepemudaan dan TC.
 - **Pengguna utama (masyarakat umum):** Warga dan pemohon layanan yang mengecek lokasi fasilitas olahraga, koordinat, tarif resmi retribusi aktif, serta ringkasan realisasi PAD daerah.
 - **Pengguna pendukung (belum terkonfirmasi sebagai target utama):** Pengurus KONI/NPCI/OKP, pimpinan daerah, dan jurnalis yang memantau data agregat.
 
@@ -26,9 +26,9 @@ Portal ini menarik angka dari satu sumber API resmi (`https://simompo.sinjaikab.
 ## Capabilities and Constraints
 - **Tersedia dari API SI-MOMPO:** Statistik tahunan (`/statistik`), realisasi PAD bulanan/per fasilitas/per kategori/per metode (`/pad/*`), personil per peran (`/personil/per-peran`), klub per cabor (`/klub/per-cabor`), daftar cabor KONI/NPCI (`/cabor`), statistik OKP (`/okp/statistik`), rekap prestasi (`/prestasi/rekap`), katalog fasilitas dan tarif aktif (`/fasilitas`), serta direktori atlet, pelatih, dan wasit (`/atlet`, `/pelatih`, `/wasit`).
 - **Privasi publik ketat:** Direktori tidak boleh menampilkan NIK, tempat/tanggal lahir, alamat pribadi, kontak pribadi, agama, pekerjaan, nomor lisensi/sertifikat, maupun transaksi rinci.
-- **Transparansi hitungan data:** Angka atlet di `/statistik` merupakan orang unik (`355` pada snapshot 2026), sedangkan `pagination.total` di `/atlet` merupakan entri relasi atlet–cabor (`365`). UI wajib menjelaskan perbedaan tersebut.
+- **Transparansi hitungan data:** Angka atlet di `/statistik` menghitung orang unik (`355` pada snapshot 2026), sedangkan `pagination.total` di `/atlet` menghitung entri relasi atlet dan cabor (`365`). UI menjelaskan perbedaan itu secara terbuka.
 - **Normalisasi data sumber:** Field `foto_url`, `lembaga_penerbit`, dan `tahun_terbit` dapat bernilai `null` atau `0`; `lembaga_penerbit` dapat memiliki spasi berlebih; sebagian fasilitas memiliki daftar `tarif` kosong.
-- **Batas ruang lingkup saat ini:** SI-MOMPO adalah **aplikasi internal** instansi sehingga tidak ditautkan sebagai tombol akses publik; portal ini hanya menampilkan data rekap terverifikasi lewat backend API. Portal dilengkapi pengelolaan **Berita & Halaman** serta **panel admin Blade 2-role** (`super_admin` dan `admin`, login username-only di `/admin/login`). Pengajuan peminjaman sarpras, registrasi OKP/klub daring, dan autentikasi pengguna publik belum termasuk dalam portal ini.
+- **Batas ruang lingkup saat ini:** SI-MOMPO adalah **aplikasi internal** instansi, jadi portal ini tidak menautkannya sebagai tombol akses publik dan hanya menampilkan data rekap lewat backend API. Portal menyediakan pengelolaan **Berita & Halaman**, **Pengaturan Kontak & Media Sosial**, serta **panel admin Blade 2-role** (`super_admin` dan `admin`, login username-only di `/admin/login`). Pengajuan peminjaman sarpras, registrasi OKP/klub daring, dan autentikasi pengguna publik belum tersedia.
 
 ## Brand Commitments
 - **Nama resmi:** Dinas Pemuda dan Olahraga Kabupaten Sinjai (Dispora Sinjai).
@@ -42,7 +42,7 @@ Portal ini menarik angka dari satu sumber API resmi (`https://simompo.sinjaikab.
 - **Belum memiliki endpoint API (dilarang mengarang klaim/testimoni baru):** Jadwal rinci program Pemusatan Latihan (TC) serta detail nama/profil pengurus OKP per organisasi.
 
 ## Product Principles
-1. **Satu sumber data resmi:** Semua angka statistik, direktori, medali, fasilitas, dan PAD bersumber langsung dari API SI-MOMPO tanpa angka rekaan.
+1. **Satu sumber data resmi:** Semua angka statistik, direktori, medali, fasilitas, dan PAD ditarik dari API SI-MOMPO tanpa angka rekaan.
 2. **Privasi dan keamanan bawaan:** API key hanya berada di server; seluruh data publik mengikuti batas privasi ketat dari pengelola SI-MOMPO.
 3. **Kejujuran atas kekosongan data:** Ketika API gagal, kosong, atau atribut bernilai `null`, tampilkan fallback jujur tanpa memunculkan error mentah.
 4. **Ramah ponsel dan aksesibel:** Struktur ringan, navigasi jelas, dan mudah dibaca di perangkat layar kecil maupun spesifikasi terbatas.

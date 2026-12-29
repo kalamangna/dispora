@@ -3,14 +3,15 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Page;
 use App\Models\Post;
 use App\Support\HtmlSanitizer;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class PostController extends Controller
@@ -53,7 +54,6 @@ class PostController extends Controller
     {
         $data = $this->validatePost($request);
         $cleanBody = HtmlSanitizer::clean($data['body']);
-        $excerpt = trim((string) ($data['excerpt'] ?? ''));
 
         $featuredImage = null;
         if ($request->hasFile('featured_image')) {
@@ -62,8 +62,8 @@ class PostController extends Controller
 
         Post::create([
             'title' => $data['title'],
-            'slug' => $this->resolveSlug($data['slug'] ?? null, $data['title']),
-            'excerpt' => $excerpt !== '' ? $excerpt : HtmlSanitizer::excerpt($cleanBody),
+            'slug' => $this->resolveSlug($data['title']),
+            'excerpt' => HtmlSanitizer::excerpt($cleanBody),
             'body' => $cleanBody,
             'featured_image' => $featuredImage,
             'published_at' => ($data['published_at'] ?? null) ?: now(),
@@ -85,22 +85,17 @@ class PostController extends Controller
     {
         $data = $this->validatePost($request, $post);
         $cleanBody = HtmlSanitizer::clean($data['body']);
-        $excerpt = trim((string) ($data['excerpt'] ?? ''));
         $featuredImage = $post->featured_image;
         $oldImageToDelete = null;
 
         if ($request->hasFile('featured_image')) {
             $oldImageToDelete = $post->featured_image;
             $featuredImage = $this->storeImage($request->file('featured_image'));
-        } elseif ($request->boolean('remove_featured_image')) {
-            $oldImageToDelete = $post->featured_image;
-            $featuredImage = null;
         }
 
         $post->update([
             'title' => $data['title'],
-            'slug' => $this->resolveSlug($data['slug'] ?? null, $data['title'], $post),
-            'excerpt' => $excerpt !== '' ? $excerpt : HtmlSanitizer::excerpt($cleanBody),
+            'excerpt' => HtmlSanitizer::excerpt($cleanBody),
             'body' => $cleanBody,
             'featured_image' => $featuredImage,
             'published_at' => ($data['published_at'] ?? null) ?: $post->published_at,
@@ -113,6 +108,22 @@ class PostController extends Controller
 
         return redirect()->route('admin.posts.index')
             ->with('success', 'Berita berhasil diperbarui.');
+    }
+
+    public function uploadImage(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        ], [
+            'image.required' => 'Berkas gambar wajib dipilih.',
+            'image.image' => 'Berkas harus berupa gambar.',
+            'image.mimes' => 'Format gambar harus JPG, PNG, atau WebP.',
+            'image.max' => 'Ukuran gambar maksimal 2 MB.',
+        ]);
+
+        return response()->json([
+            'url' => $this->storeImage($validated['image']),
+        ], 201);
     }
 
     public function destroy(Post $post): RedirectResponse
@@ -134,39 +145,28 @@ class PostController extends Controller
      */
     protected function validatePost(Request $request, ?Post $post = null): array
     {
+        $imageRequired = $post === null || empty($post->featured_image);
+
         return $request->validate([
             'title' => ['required', 'string', 'max:255'],
-            'slug' => [
-                'nullable',
-                'string',
-                'max:255',
-                'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/',
-                Rule::unique('posts', 'slug')->ignore($post?->id),
-            ],
-            'excerpt' => ['nullable', 'string', 'max:500'],
-            'body' => ['required', 'string'],
+            'body' => ['required', 'string', 'max:100000'],
             'published_at' => ['nullable', 'date'],
-            'featured_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-            'remove_featured_image' => ['nullable', 'boolean'],
+            'featured_image' => [$imageRequired ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ], [
             'title.required' => 'Judul berita wajib diisi.',
-            'slug.regex' => 'Slug hanya boleh huruf kecil, angka, dan tanda hubung.',
-            'slug.unique' => 'Slug sudah digunakan berita lain.',
+            'title.max' => 'Judul berita maksimal 255 karakter.',
             'body.required' => 'Isi berita wajib diisi.',
+            'body.max' => 'Isi berita terlalu panjang (maksimal 100.000 karakter).',
             'published_at.date' => 'Format tanggal terbit tidak valid.',
+            'featured_image.required' => 'Gambar utama wajib diunggah.',
             'featured_image.image' => 'Berkas harus berupa gambar.',
             'featured_image.mimes' => 'Format gambar harus JPG, PNG, atau WebP.',
             'featured_image.max' => 'Ukuran gambar maksimal 2 MB.',
         ]);
     }
 
-    protected function resolveSlug(?string $slug, string $title, ?Post $ignore = null): string
+    protected function resolveSlug(string $title): string
     {
-        $explicit = trim((string) $slug);
-        if ($explicit !== '') {
-            return $explicit;
-        }
-
         $base = Str::slug($title);
         if ($base === '') {
             $base = 'berita';
@@ -175,12 +175,7 @@ class PostController extends Controller
         $candidate = $base;
         $counter = 2;
 
-        while (
-            Post::query()
-                ->where('slug', $candidate)
-                ->when($ignore !== null, fn ($query) => $query->where('id', '!=', $ignore->id))
-                ->exists()
-        ) {
+        while (Post::query()->where('slug', $candidate)->exists()) {
             $candidate = "{$base}-{$counter}";
             $counter++;
         }
@@ -217,10 +212,20 @@ class PostController extends Controller
             return;
         }
 
+        $likePath = '%'.$path.'%';
         $stillUsed = Post::query()
             ->where('id', '!=', $deletedPostId)
-            ->where('featured_image', $path)
+            ->where(function ($query) use ($path, $likePath): void {
+                $query->where('featured_image', $path)
+                    ->orWhere('body', 'like', $likePath);
+            })
             ->exists();
+
+        if (! $stillUsed) {
+            $stillUsed = Page::query()
+                ->where('body', 'like', $likePath)
+                ->exists();
+        }
 
         if ($stillUsed) {
             return;

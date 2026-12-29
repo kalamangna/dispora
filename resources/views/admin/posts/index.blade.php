@@ -21,7 +21,7 @@
         <x-card class="p-4 mb-5 sm:mb-6">
             <form method="GET" action="{{ route('admin.posts.index') }}" data-prevent-double-submit class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
                 <div class="flex-1">
-                    <label for="q" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">Cari Berita (Judul atau Slug)</label>
+                    <label for="q" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">Cari Berita</label>
                     <input
                         id="q"
                         name="q"
@@ -34,7 +34,7 @@
                 </div>
                 <div class="flex gap-2">
                     <x-button type="submit" variant="secondary" class="flex-1 sm:flex-none">
-                        <span data-submit-label>Cari</span>
+                        <span data-submit-label data-loading-label="Mencari...">Cari</span>
                     </x-button>
                     @if($search !== '')
                         <x-button :href="route('admin.posts.index')" variant="secondary" class="flex-1 sm:flex-none">Reset</x-button>
@@ -54,9 +54,13 @@
                                     alt=""
                                     width="64"
                                     height="48"
+                                    data-fallback-initials
                                     class="w-16 h-12 rounded border border-outline object-cover shrink-0"
                                     loading="lazy"
                                 >
+                                <div data-avatar-fallback class="hidden w-16 h-12 rounded border border-outline bg-surface-low text-ink-muted items-center justify-center shrink-0" aria-hidden="true">
+                                    <span class="material-symbols-outlined text-lg">article</span>
+                                </div>
                             @else
                                 <div class="w-16 h-12 rounded border border-outline bg-surface-low text-ink-muted flex items-center justify-center shrink-0" aria-hidden="true">
                                     <span class="material-symbols-outlined text-lg">article</span>
@@ -131,9 +135,13 @@
                                                     alt=""
                                                     width="64"
                                                     height="48"
+                                                    data-fallback-initials
                                                     class="w-16 h-12 rounded border border-outline object-cover shrink-0"
                                                     loading="lazy"
                                                 >
+                                                <div data-avatar-fallback class="hidden w-16 h-12 rounded border border-outline bg-surface-low text-ink-muted items-center justify-center shrink-0" aria-hidden="true">
+                                                    <span class="material-symbols-outlined text-lg">article</span>
+                                                </div>
                                             @else
                                                 <div class="flex w-16 h-12 rounded border border-outline bg-surface-low text-ink-muted items-center justify-center shrink-0" aria-hidden="true">
                                                     <span class="material-symbols-outlined text-lg">article</span>
@@ -143,7 +151,9 @@
                                                 <a href="{{ route('admin.posts.edit', $post->id) }}" class="font-body text-sm font-bold text-navy hover:text-accent-dark transition-colors line-clamp-2">
                                                     {{ $post->title }}
                                                 </a>
-                                                <p class="font-label text-xs text-ink-muted truncate max-w-md">/berita/{{ $post->slug }}</p>
+                                                @if($post->excerpt)
+                                                    <p class="font-body text-xs text-ink-muted truncate max-w-md mt-0.5">{{ $post->excerpt }}</p>
+                                                @endif
                                             </div>
                                         </div>
                                     </td>
@@ -205,7 +215,7 @@
             <x-empty-state
                 :title="$emptyTitle"
                 :description="$emptyDescription"
-                icon="search_off"
+                :icon="$search !== '' ? 'search_off' : 'article'"
             >
                 @if($search !== '')
                     <x-button :href="route('admin.posts.index')" variant="secondary">Tampilkan Semua Berita</x-button>

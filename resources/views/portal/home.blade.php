@@ -1,4 +1,7 @@
 @php
+    $settings = \App\Models\SiteSetting::allCached();
+    $contactAddress = trim((string) (($settings['contact_address'] ?? '') !== '' ? $settings['contact_address'] : \App\Models\SiteSetting::DEFAULT_ADDRESS));
+
     $orgSchema = [
         '@context' => 'https://schema.org',
         '@type' => 'GovernmentOrganization',
@@ -7,7 +10,7 @@
         'logo' => asset('images/logo.png'),
         'address' => [
             '@type' => 'PostalAddress',
-            'streetAddress' => 'Kawasan Stadion H. Andi Bintang, Jl. Stadion Mini',
+            'streetAddress' => $contactAddress,
             'addressLocality' => 'Sinjai Utara',
             'addressRegion' => 'Sulawesi Selatan',
             'addressCountry' => 'ID',
@@ -30,17 +33,17 @@
     @endphp
 
     <section class="bg-navy text-white border-b-4 border-accent">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-20">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-14 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
                 <div class="lg:col-span-7 flex flex-col gap-4 sm:gap-5">
                     <div>
-                        <x-badge variant="accent-solid">Portal Resmi • Kab. Sinjai {{ $year }}</x-badge>
+                        <x-badge variant="accent-solid">MOMPO PEMUDANA, MANGGOLA OLAHRAGANA</x-badge>
                     </div>
                     <h1 class="font-headline text-3xl sm:text-5xl lg:text-[54px] font-bold leading-[1.08] tracking-tight text-balance">
                         Membangun Generasi Muda Tangguh dan Prestasi Olahraga Sinjai
                     </h1>
                     <p class="font-body text-base sm:text-lg text-navy-muted max-w-2xl text-pretty">
-                        Informasi resmi pembinaan atlet, organisasi kepemudaan, capaian prestasi, serta lokasi dan tarif sarana olahraga Kabupaten Sinjai.
+                        Data pembinaan atlet, kepemudaan, prestasi, dan sarana olahraga.
                     </p>
                     <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-2">
                         <x-button :href="route('sports.index')" variant="accent" class="w-full sm:w-auto">
@@ -48,7 +51,7 @@
                             <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
                         </x-button>
                         <x-button :href="route('facilities.index')" variant="outline-light" class="w-full sm:w-auto">
-                            <span>Sarana &amp; Retribusi</span>
+                            <span>Sarana &amp; Tarif</span>
                         </x-button>
                     </div>
                 </div>
@@ -60,10 +63,10 @@
                             alt="Atlet lari muda Sinjai berlatih di lintasan atletik Stadion H. Andi Bintang pada pagi hari"
                             width="1200"
                             height="670"
-                            class="w-full h-56 sm:h-80 lg:h-[400px] object-cover object-center"
+                            class="w-full aspect-[16/10] object-cover object-center"
                             fetchpriority="high"
                         >
-                        <div class="px-4 py-3 border-t border-white/15 flex items-center justify-between gap-2 text-xs text-navy-muted">
+                        <div class="px-3 sm:px-4 py-2.5 sm:py-3 border-t border-white/15 flex items-center justify-between gap-2 text-xs text-navy-muted">
                             <span class="font-label uppercase tracking-wide">Stadion H. Andi Bintang</span>
                             <span class="font-label uppercase tracking-wide text-gold">Sinjai Utara</span>
                         </div>
@@ -203,7 +206,7 @@
                         </table>
                     </div>
                 @else
-                    <x-empty-state title="Data Cabor Belum Termuat" description="Daftar cabang olahraga sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." />
+                    <x-empty-state title="Data Cabor Belum Termuat" description="Daftar cabang olahraga sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="emoji_events" />
                 @endif
             </x-card>
 
@@ -258,7 +261,7 @@
                     </div>
                     <h2 class="font-headline text-3xl sm:text-4xl font-bold text-navy">Pemberdayaan Pemuda Panrita Kitta</h2>
                     <p class="font-body text-base text-ink-muted text-pretty">
-                        Saat ini tercatat {{ number_format((int) ($kepemudaan['total_okp'] ?? 0), 0, ',', '.') }} organisasi kepemudaan (OKP) dan {{ number_format((int) ($kepemudaan['total_kegiatan_okp'] ?? 0), 0, ',', '.') }} kegiatan terdaftar pada basis data Dispora Sinjai sebagai bagian dari ekosistem kepemudaan Kabupaten Sinjai.
+                        Dispora Sinjai mencatat {{ number_format((int) ($kepemudaan['total_okp'] ?? 0), 0, ',', '.') }} organisasi kepemudaan (OKP) dan {{ number_format((int) ($kepemudaan['total_kegiatan_okp'] ?? 0), 0, ',', '.') }} kegiatan terdaftar di Kabupaten Sinjai.
                     </p>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div class="p-4 rounded bg-surface-low border border-outline">
@@ -293,7 +296,7 @@
                 </div>
                 <h2 class="font-headline text-3xl sm:text-4xl font-bold text-navy">Pembinaan Atlet &amp; Capaian Prestasi Daerah</h2>
                 <p class="font-body text-base text-ink-muted text-pretty">
-                    Program pemusatan latihan memadukan pemantauan teknik atlet, pendampingan pelatih, serta kesiapan wasit berlisensi untuk menghadapi kejuaraan tingkat provinsi dan nasional.
+                    Pemusatan latihan menyiapkan teknik atlet, pendampingan pelatih, dan wasit berlisensi untuk kejuaraan provinsi dan nasional.
                 </p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <x-card variant="tinted" class="p-4">
@@ -308,6 +311,7 @@
                 <div class="flex flex-col sm:flex-row gap-3">
                     <x-button :href="route('coaching.index')" variant="primary" class="w-full sm:w-auto">
                         <span>Lihat Pembinaan &amp; TC</span>
+                        <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
                     </x-button>
                     <x-button :href="route('athletes.index')" variant="secondary" class="w-full sm:w-auto">
                         <span>Direktori Atlet</span>
@@ -338,6 +342,7 @@
                 </div>
                 <x-button :href="route('facilities.index')" variant="secondary" class="w-full sm:w-auto">
                     <span>Semua Fasilitas &amp; Tarif</span>
+                    <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
                 </x-button>
             </div>
 
@@ -345,10 +350,10 @@
                 <div class="lg:col-span-5 rounded-md overflow-hidden border border-outline bg-white">
                     <img
                         src="{{ asset('images/stadion-andi-bintang.jpg') }}"
-                        alt="Stadion H. Andi Bintang Kabupaten Sinjai dengan lapangan hijau dan lintasan lari"
-                        width="1200"
-                        height="670"
-                        class="w-full h-64 object-cover"
+                        alt="Fasad depan Stadion H. Andi Bintang Kabupaten Sinjai"
+                        width="696"
+                        height="496"
+                        class="w-full aspect-[4/3] object-cover object-center"
                         loading="lazy"
                     >
                     <div class="p-5">

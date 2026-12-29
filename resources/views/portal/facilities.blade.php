@@ -6,7 +6,7 @@
 >
     <x-page-header
         title="Sarana Olahraga & Realisasi Retribusi"
-        description="Informasi lokasi, koordinat, dan tarif resmi fasilitas olahraga Kabupaten Sinjai beserta rekapitulasi PAD terverifikasi bendahara tahun {{ $year }}."
+        description="Lokasi, tarif retribusi resmi, dan rekap PAD terverifikasi tahun {{ $year }}."
         breadcrumb="Sarana & Prasarana"
     />
 
@@ -73,7 +73,7 @@
                                         @endforeach
                                     </ul>
                                 @else
-                                    <p class="font-body text-xs text-ink-muted">Tarif diatur sesuai ketentuan Dispora.</p>
+                                    <p class="font-body text-xs text-ink-muted">Tarif mengikuti ketentuan Dispora.</p>
                                 @endif
                             </div>
                         </div>
@@ -117,7 +117,7 @@
 
         <div class="border-t border-outline pt-10">
             <h2 class="font-headline text-3xl font-bold text-navy mb-2">Transparansi PAD Retribusi Tahun {{ $year }}</h2>
-            <p class="font-body text-sm text-ink-muted mb-6">Angka hanya menghitung transaksi yang sudah terverifikasi bendahara.</p>
+            <p class="font-body text-sm text-ink-muted mb-6">Bendahara memverifikasi seluruh transaksi dalam angka ini.</p>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
                 <x-card class="p-4 sm:p-6">
@@ -176,7 +176,7 @@
                             </table>
                         </div>
                     @else
-                        <x-empty-state title="Belum Ada Data Kategori" description="Ringkasan retribusi per kategori sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." />
+                        <x-empty-state title="Belum Ada Data Kategori" description="Ringkasan retribusi per kategori sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="payments" />
                     @endif
                 </x-card>
 

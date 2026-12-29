@@ -3,7 +3,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 sm:mb-6">
             <div>
                 <h1 class="font-headline text-2xl sm:text-3xl font-bold text-navy">Akun Pengelola</h1>
-                <p class="font-body text-sm text-ink-muted mt-1 tabular-nums">Total {{ $users->count() }} akun. Super Admin dapat mengelola akun; Admin hanya mengelola berita dan halaman.</p>
+                <p class="font-body text-sm text-ink-muted mt-1 tabular-nums">Total {{ $users->count() }} akun pengelola aktif.</p>
             </div>
 
             <x-button :href="route('admin.users.create')" variant="primary" class="w-full sm:w-auto">
