@@ -16,6 +16,8 @@ class SimompoClient
 
     protected int $timeout;
 
+    protected bool $connectionFailed = false;
+
     public function __construct()
     {
         $this->baseUrl = rtrim((string) config('services.simompo.base_url', 'https://simompo.sinjaikab.go.id/api/v1'), '/');
@@ -118,13 +120,24 @@ class SimompoClient
             return $cached;
         }
 
+        if ($this->connectionFailed) {
+            return [
+                'ok' => false,
+                'data' => null,
+                'error' => 'connection_error',
+            ];
+        }
+
         try {
             $response = Http::baseUrl($this->baseUrl)
                 ->withHeaders(['X-API-Key' => $this->apiKey])
                 ->acceptJson()
+                ->connectTimeout(min(3, $this->timeout))
                 ->timeout($this->timeout)
                 ->get($endpoint, $query);
         } catch (ConnectionException) {
+            $this->connectionFailed = true;
+
             return [
                 'ok' => false,
                 'data' => null,

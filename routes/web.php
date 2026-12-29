@@ -47,8 +47,10 @@ Route::get('/sitemap.xml', function (): Response {
         ->orderByDesc('published_at')
         ->get(['slug', 'published_at', 'updated_at_source']);
 
-    return response()
-        ->view('sitemap', ['staticUrls' => $staticUrls, 'posts' => $posts])
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n"
+        .view('sitemap', ['staticUrls' => $staticUrls, 'posts' => $posts])->render();
+
+    return response($xml, 200)
         ->header('Content-Type', 'application/xml; charset=UTF-8');
 })->name('sitemap');
 

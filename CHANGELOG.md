@@ -2,6 +2,12 @@
 
 Semua perubahan penting pada portal publik Dinas Pemuda dan Olahraga Kabupaten Sinjai dicatat di berkas ini. Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan penomoran versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-12-29
+
+### Diperbaiki
+- Penulisan deklarasi XML pada route `/sitemap.xml` dipindahkan dari `resources/views/sitemap.blade.php` ke `routes/web.php` agar tidak memicu syntax error ketika `short_open_tag = On` pada PHP produksi (`ea-php85`).
+- Penambahan `connectTimeout` dan penghentian cepat per-request (`$connectionFailed`) di `App\Services\SimompoClient` agar halaman dengan banyak panggilan API tidak menumpuk timeout saat koneksi ke sumber data terputus.
+
 ## [0.2.0] - 2026-12-29
 
 ### Ditambahkan
