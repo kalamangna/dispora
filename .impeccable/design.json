@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T10:02:00+08:00",
+  "title": "Design System: Dispora Sinjai — Sinjai Athletic Identity",
+  "extensions": {
+    "colorMeta": {
+      "navy": {
+        "role": "primary",
+        "displayName": "Deep Navy",
+        "canonical": "#101F3C",
+        "tonalRamp": ["#050A14", "#0A1428", "#101F3C", "#1C3158", "#324A75", "#5C739C", "#94A8C9", "#E8EEF7"]
+      },
+      "navy-container": {
+        "role": "primary",
+        "displayName": "Navy Container",
+        "canonical": "#1C3158",
+        "tonalRamp": ["#070D19", "#101C34", "#1C3158", "#2B4678", "#436094", "#6B86B4", "#A4B8D8", "#E6ECF5"]
+      },
+      "navy-muted": {
+        "role": "primary",
+        "displayName": "Navy Muted",
+        "canonical": "#B8C7E0",
+        "tonalRamp": ["#1C2433", "#2E3B52", "#475978", "#657AA0", "#8CA0C2", "#B8C7E0", "#D7E0F0", "#F0F4FA"]
+      },
+      "accent": {
+        "role": "secondary",
+        "displayName": "Sports Orange",
+        "canonical": "#F05A28",
+        "tonalRamp": ["#3B1104", "#641F08", "#96300E", "#C94215", "#F05A28", "#F4825B", "#F9B49C", "#FFE5DB"]
+      },
+      "accent-dark": {
+        "role": "secondary",
+        "displayName": "Accent Dark",
+        "canonical": "#C94215",
+        "tonalRamp": ["#330E03", "#591A06", "#8A2B0C", "#B03811", "#C94215", "#DE6C46", "#EFA288", "#FCE3DA"]
+      },
+      "accent-soft": {
+        "role": "secondary",
+        "displayName": "Accent Soft",
+        "canonical": "#FFE5DB",
+        "tonalRamp": ["#4A1A09", "#7A2306", "#A83B17", "#D15E38", "#E88B6B", "#F5B8A3", "#FFE5DB", "#FFF5F1"]
+      },
+      "accent-ink": {
+        "role": "secondary",
+        "displayName": "Accent Ink",
+        "canonical": "#7A2306",
+        "tonalRamp": ["#240902", "#471404", "#611C05", "#7A2306", "#A33B17", "#C96644", "#E6A38C", "#FBE8E2"]
+      },
+      "sinjai-green": {
+        "role": "tertiary",
+        "displayName": "Sinjai Green",
+        "canonical": "#1D7659",
+        "tonalRamp": ["#061C15", "#0B2F23", "#0E4432", "#165E46", "#1D7659", "#3B9779", "#79C2AA", "#E1F2EC"]
+      },
+      "sinjai-green-soft": {
+        "role": "tertiary",
+        "displayName": "Sinjai Green Soft",
+        "canonical": "#E1F2EC",
+        "tonalRamp": ["#0B291F", "#124534", "#1D684F", "#338A6D", "#5BAA90", "#95CCB9", "#E1F2EC", "#F2FAF7"]
+      },
+      "sinjai-green-ink": {
+        "role": "tertiary",
+        "displayName": "Sinjai Green Ink",
+        "canonical": "#0E4432",
+        "tonalRamp": ["#04140F", "#07241A", "#0A3325", "#0E4432", "#1A6B50", "#3D9477", "#84C2AD", "#E3F2ED"]
+      },
+      "gold": {
+        "role": "tertiary",
+        "displayName": "Achievement Gold",
+        "canonical": "#E7AE3E",
+        "tonalRamp": ["#332203", "#593D07", "#855C0E", "#B5811B", "#E7AE3E", "#EEBF66", "#F5D79E", "#FDF3DC"]
+      },
+      "gold-soft": {
+        "role": "tertiary",
+        "displayName": "Gold Soft",
+        "canonical": "#FDF3DC",
+        "tonalRamp": ["#3B2B08", "#664809", "#946A14", "#C29230", "#DEB764", "#EDD49D", "#FDF3DC", "#FEFBF3"]
+      },
+      "gold-ink": {
+        "role": "tertiary",
+        "displayName": "Gold Ink",
+        "canonical": "#664809",
+        "tonalRamp": ["#1F1502", "#382704", "#4E3606", "#664809", "#8F6714", "#BA8F38", "#DEBF7E", "#FAF1DC"]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Danger",
+        "canonical": "#BA1A1A",
+        "tonalRamp": ["#360606", "#5E0B0B", "#8A1212", "#BA1A1A", "#D93D3D", "#E66D6D", "#F3A8A8", "#FFDAD6"]
+      },
+      "danger-soft": {
+        "role": "tertiary",
+        "displayName": "Danger Soft",
+        "canonical": "#FFDAD6",
+        "tonalRamp": ["#4A0909", "#7D1212", "#B32424", "#D95252", "#E88282", "#F5B0AB", "#FFDAD6", "#FFF2F0"]
+      },
+      "danger-ink": {
+        "role": "tertiary",
+        "displayName": "Danger Ink",
+        "canonical": "#93000A",
+        "tonalRamp": ["#2B0003", "#520005", "#730008", "#93000A", "#BD1E28", "#DB565E", "#EE999E", "#FCE6E8"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#F4F6F9",
+        "tonalRamp": ["#172033", "#2D3A50", "#4A5A73", "#6E7F99", "#98A6BA", "#C2CBD8", "#E2E7EE", "#F4F6F9"]
+      },
+      "surface-low": {
+        "role": "neutral",
+        "displayName": "Surface Low",
+        "canonical": "#ECEFF4",
+        "tonalRamp": ["#1A2230", "#303D52", "#4E5D75", "#73839C", "#9BA7BA", "#C3CBD8", "#DCE1EA", "#ECEFF4"]
+      },
+      "surface-mid": {
+        "role": "neutral",
+        "displayName": "Surface Mid",
+        "canonical": "#E2E7EE",
+        "tonalRamp": ["#1C2430", "#323F54", "#505F75", "#738299", "#9AA6B8", "#BFC8D6", "#D6DDE8", "#E2E7EE"]
+      },
+      "surface-high": {
+        "role": "neutral",
+        "displayName": "Surface High",
+        "canonical": "#D8DFE8",
+        "tonalRamp": ["#1C2430", "#323F52", "#4E5D73", "#707F96", "#95A2B5", "#BAC3D1", "#CFD6E0", "#D8DFE8"]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#1F242D", "#3B4250", "#5C6575", "#838C9C", "#ABB2BF", "#D1D6DE", "#EBEEF2", "#FFFFFF"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#172033",
+        "tonalRamp": ["#080C14", "#0F1624", "#172033", "#2A3854", "#475775", "#72819E", "#ABB7CC", "#EAEEF5"]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#475569",
+        "tonalRamp": ["#141A21", "#232B36", "#35404F", "#475569", "#64748B", "#8E9DB0", "#C0CAD6", "#EDF1F5"]
+      },
+      "outline": {
+        "role": "neutral",
+        "displayName": "Outline",
+        "canonical": "#CBD5E1",
+        "tonalRamp": ["#1F2933", "#364352", "#526275", "#748599", "#9AA8B8", "#BAC5D4", "#CBD5E1", "#EEF2F6"]
+      },
+      "outline-strong": {
+        "role": "neutral",
+        "displayName": "Outline Strong",
+        "canonical": "#64748B",
+        "tonalRamp": ["#171E26", "#2A3442", "#414E61", "#64748B", "#8291A6", "#A6B2C2", "#CED6E0", "#F0F3F7"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Judul utama hero Beranda." },
+      "headline-lg": { "displayName": "Headline LG", "purpose": "Judul halaman direktori dan angka KPI besar." },
+      "headline-md": { "displayName": "Headline MD", "purpose": "Judul seksi dan kepala panel grafik." },
+      "title-md": { "displayName": "Title MD", "purpose": "Judul kartu cabor, atlet, pelatih, wasit, dan fasilitas." },
+      "body-lg": { "displayName": "Body LG", "purpose": "Paragraf pembuka hero dan page header." },
+      "body-md": { "displayName": "Body MD", "purpose": "Isi kartu dan deskripsi program." },
+      "body-sm": { "displayName": "Body SM", "purpose": "Metadata, alamat lokasi, dan sublabel kartu." },
+      "label-lg": { "displayName": "Label LG", "purpose": "Label tombol, tautan navigasi, dan aksi utama." },
+      "label-md": { "displayName": "Label MD", "purpose": "Lencana status, label kolom formulir, dan kepala tabel." },
+      "label-sm": { "displayName": "Label SM", "purpose": "Label sub-metrik kartu dan tick sumbu grafik." }
+    },
+    "shadows": [
+      { "name": "none", "value": "none", "purpose": "Flat tonal layering tanpa bayangan jatuh atau backdrop-blur." }
+    ],
+    "motion": [
+      { "name": "state-change", "value": "150ms ease-out", "purpose": "Transisi warna hover dan fokus tombol/tautan; dinonaktifkan saat prefers-reduced-motion: reduce." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Aksi utama institusional pada formulir filter dan navigasi dalam portal.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Terapkan Filter</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border: 0; border-radius: 4px; background: #101F3C; color: #FFFFFF; font-family: Lato, system-ui, sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; transition: background-color 150ms ease-out; } .ds-btn-primary:hover { background: #1C3158; } .ds-btn-primary:active { background: #0A1428; } .ds-btn-primary:focus-visible { outline: 2px solid #101F3C; outline-offset: 2px; }"
+    },
+    {
+      "name": "Accent CTA Button",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "Aksi utama berenergi tinggi seperti tautan ke SI-MOMPO dan CTA hero.",
+      "html": "<button type=\"button\" class=\"ds-btn-accent\">Akses SI-MOMPO</button>",
+      "css": ".ds-btn-accent { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border: 0; border-radius: 4px; background: #F05A28; color: #101F3C; font-family: Lato, system-ui, sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; transition: background-color 150ms ease-out, color 150ms ease-out; } .ds-btn-accent:hover { background: #C94215; color: #FFFFFF; } .ds-btn-accent:active { background: #96300E; color: #FFFFFF; } .ds-btn-accent:focus-visible { outline: 2px solid #F05A28; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Aksi pendukung seperti Reset filter dan navigasi pagination.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\">Lihat Direktori</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border: 1px solid #CBD5E1; border-radius: 4px; background: #FFFFFF; color: #101F3C; font-family: Lato, system-ui, sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; transition: background-color 150ms ease-out, border-color 150ms ease-out; } .ds-btn-secondary:hover { background: #E2E7EE; border-color: #101F3C; } .ds-btn-secondary:active { background: #D8DFE8; } .ds-btn-secondary:focus-visible { outline: 2px solid #101F3C; outline-offset: 2px; }"
+    },
+    {
+      "name": "Status Badges",
+      "kind": "chip",
+      "refersTo": "badge-success",
+      "description": "Lencana status dan kategori bernada lembut dengan sudut disiplin 2px.",
+      "html": "<div class=\"ds-badge-row\"><span class=\"ds-badge ds-badge-success\">Berlaku</span><span class=\"ds-badge ds-badge-warning\">Kedaluwarsa</span><span class=\"ds-badge ds-badge-accent\">Turnamen</span><span class=\"ds-badge ds-badge-info\">KONI</span></div>",
+      "css": ".ds-badge-row { display: flex; flex-wrap: wrap; gap: 8px; } .ds-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 2px; font-family: 'Source Code Pro', ui-monospace, monospace; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; } .ds-badge-success { background: #E1F2EC; color: #0E4432; border: 1px solid rgba(29, 118, 89, 0.25); } .ds-badge-warning { background: #FDF3DC; color: #664809; border: 1px solid rgba(231, 174, 62, 0.4); } .ds-badge-accent { background: #FFE5DB; color: #7A2306; border: 1px solid rgba(240, 90, 40, 0.25); } .ds-badge-info { background: #E2E7EE; color: #101F3C; border: 1px solid #CBD5E1; }"
+    },
+    {
+      "name": "Stat Card",
+      "kind": "card",
+      "refersTo": "card-default",
+      "description": "Kartu KPI berbatas atas 2px dengan angka tabular-nums.",
+      "html": "<div class=\"ds-stat-card\"><span class=\"ds-stat-label\">Atlet Unik Terdata</span><span class=\"ds-stat-value\">355</span><span class=\"ds-stat-sub\">31 Pelatih &bull; 19 Wasit</span></div>",
+      "css": ".ds-stat-card { display: flex; flex-direction: column; gap: 6px; padding: 20px; border: 1px solid #CBD5E1; border-top: 2px solid #F05A28; border-radius: 6px; background: #FFFFFF; } .ds-stat-label { font-family: 'Source Code Pro', ui-monospace, monospace; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; } .ds-stat-value { font-family: 'Crimson Pro', Georgia, serif; font-size: 36px; font-weight: 700; line-height: 1; color: #101F3C; font-variant-numeric: tabular-nums; } .ds-stat-sub { font-family: Lato, system-ui, sans-serif; font-size: 12px; color: #475569; }"
+    },
+    {
+      "name": "Filter Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Kolom pencarian dan filter direktori berlabel eksplisit dengan tinggi ramah sentuh 44px.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-q\" class=\"ds-field-label\">Cari Cabang Olahraga</label><input id=\"ds-q\" type=\"search\" class=\"ds-input\" placeholder=\"Misal: Futsal, Atletik\"></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; } .ds-field-label { font-family: 'Source Code Pro', ui-monospace, monospace; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; } .ds-input { min-height: 44px; padding: 0 12px; border: 1px solid #CBD5E1; border-radius: 4px; background: #FFFFFF; color: #172033; font-family: Lato, system-ui, sans-serif; font-size: 14px; } .ds-input:focus-visible { outline: 2px solid #101F3C; outline-offset: 2px; border-color: #101F3C; }"
+    },
+    {
+      "name": "Primary Navigation",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Bar navigasi sticky dengan emblem Dispora Sinjai dan penanda aktif garis bawah Sports Orange.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Contoh Navigasi\"><span class=\"ds-brand\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 40 40\" fill=\"none\" aria-hidden=\"true\"><rect width=\"40\" height=\"40\" rx=\"4\" fill=\"#101F3C\"/><path d=\"M8 29L17 12L23 22L27 16L32 29H8Z\" fill=\"#1D7659\"/><circle cx=\"29\" cy=\"11\" r=\"2.5\" fill=\"#E7AE3E\"/><path d=\"M8 32H32\" stroke=\"#F05A28\" stroke-width=\"2.5\"/></svg><span>DISPORA SINJAI</span></span><div class=\"ds-nav-links\"><a href=\"#beranda\" class=\"ds-nav-link ds-nav-active\">Beranda</a><a href=\"#cabor\" class=\"ds-nav-link\">Cabor</a><a href=\"#atlet\" class=\"ds-nav-link\">Atlet</a></div></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; padding: 0 20px; border-bottom: 1px solid #CBD5E1; background: #FFFFFF; } .ds-brand { display: inline-flex; align-items: center; gap: 10px; font-family: 'Crimson Pro', Georgia, serif; font-size: 18px; font-weight: 700; color: #101F3C; } .ds-nav-links { display: flex; align-items: center; gap: 20px; } .ds-nav-link { padding-bottom: 4px; border-bottom: 2px solid transparent; color: #475569; font-family: Lato, system-ui, sans-serif; font-size: 14px; font-weight: 700; text-decoration: none; } .ds-nav-link:hover { color: #101F3C; border-bottom-color: #64748B; } .ds-nav-active { color: #101F3C; border-bottom-color: #F05A28; } .ds-nav-link:focus-visible { outline: 2px solid #101F3C; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Sinjai Athletic Identity",
+    "overview": "Portal publik Dinas Pemuda dan Olahraga Kabupaten Sinjai memadukan wibawa institusional Deep Navy dengan energi olahraga Sports Orange, identitas daerah Sinjai Green, dan emas prestasi. Sistem ini dirancang agar tampilan tetap tegas, lugas, dan mudah dipindai ketika menyajikan statistik agregat, direktori personil olahraga, rekap medali, serta transparansi retribusi PAD dari API SI-MOMPO.\n\nSetiap keputusan tata letak berpijak pada kejujuran data dan kerapian struktural. Angka selalu tampil sejajar menggunakan tabular-nums, status dan kategori memakai lencana bernada lembut (toned-down), dan hierarki visual dibentuk melalui lapisan warna bidang yang datar serta garis batas 1px–2px.\n\nEfek glassmorphism, bayangan jatuh berat, gradien dekoratif berlebihan, dan sudut kartu yang terlalu membulat tidak digunakan dalam sistem ini.",
+    "keyCharacteristics": [
+      "Wibawa institusional, energetik, dan lugas.",
+      "Transparan, terukur, dan berbasis data dengan tabular-nums.",
+      "Flat tonal layering dengan garis batas struktural 1px–2px tanpa bayangan berat.",
+      "Sudut disiplin 2px–6px yang seragam lintas tombol, kartu, input, dan lencana.",
+      "Ramah perangkat sentuh dengan tinggi minimum 44px pada tombol dan kontrol formulir."
+    ],
+    "rules": [
+      {
+        "name": "The Disciplined Accent Rule",
+        "body": "Gunakan Deep Navy sebagai jangkar dominan; Sports Orange hanya untuk aksi utama dan garis struktural; Sinjai Green khusus kepemudaan, NPCI, dan status aktif; Achievement Gold tidak pernah dipakai sebagai latar bidang luas.",
+        "section": "colors"
+      },
+      {
+        "name": "The Toned-Down Status Rule",
+        "body": "Lencana status selalu memasangkan latar lembut (*-soft) dengan teks gelap berkontras tinggi (*-ink), kecuali lencana penanda di atas hero gelap yang memakai blok solid.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Data Rule",
+        "body": "Seluruh angka statistik, jumlah atlet, perolehan medali, tarif resmi, nilai PAD, dan jumlah transaksi wajib memakai tabular-nums dan font monospace agar kolom mudah dibandingkan.",
+        "section": "typography"
+      },
+      {
+        "name": "The Structural Rule",
+        "body": "Pisahkan kelompok informasi menggunakan warna permukaan bertingkat dan garis 1px–2px, bukan bayangan kabur atau efek kaca.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do gunakan warna Deep Navy (#101F3C) sebagai struktur utama dan Sports Orange (#F05A28) hanya untuk CTA utama atau garis penanda aktif.",
+      "Do terapkan tabular-nums dengan Source Code Pro untuk seluruh statistik, nilai PAD, tarif, dan kolom angka tabel.",
+      "Do pertahankan target sentuh minimum 44px (min-h-11) pada tombol aksi utama, tombol ikon menu, kontrol filter, dan pagination.",
+      "Do pasang pasangan *-soft dan *-ink dari varian terstandar (success, warning, danger, accent, info, neutral) untuk lencana status.",
+      "Do sertakan aria-label pada tombol ikon, aria-expanded/aria-controls pada pemicu drawer, dan rel=\"noopener noreferrer\" pada seluruh tautan eksternal tab baru.",
+      "Do hormati prefers-reduced-motion dengan mematikan transisi dan scroll halus bila diminta perangkat pengguna."
+    ],
+    "donts": [
+      "Don't menambahkan box-shadow berat, efek glassmorphism (backdrop-blur), atau gradien dekoratif pada kartu dan navigasi.",
+      "Don't menggunakan sudut membulat besar (rounded-2xl, rounded-3xl, atau pil penuh) pada kartu dan tombol.",
+      "Don't memakai Achievement Gold (#E7AE3E) sebagai latar bidang besar atau mencampur warna di luar varian status baku.",
+      "Don't menghilangkan garis fokus terlihat (:focus-visible) tanpa pengganti yang kontras.",
+      "Don't menampilkan kredensial, nomor lisensi, NIK, TTL, atau kontak pribadi pada antarmuka publik."
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+@theme {
+    --color-navy: #101F3C;
+    --color-navy-container: #1C3158;
+    --color-navy-muted: #B8C7E0;
+    --color-accent: #F05A28;
+    --color-accent-dark: #C94215;
+    --color-accent-soft: #FFE5DB;
+    --color-accent-ink: #7A2306;
+    --color-sinjai-green: #1D7659;
+    --color-sinjai-green-soft: #E1F2EC;
+    --color-sinjai-green-ink: #0E4432;
+    --color-gold: #E7AE3E;
+    --color-gold-soft: #FDF3DC;
+    --color-gold-ink: #664809;
+    --color-danger: #BA1A1A;
+    --color-danger-soft: #FFDAD6;
+    --color-danger-ink: #93000A;
+    --color-surface: #F4F6F9;
+    --color-surface-low: #ECEFF4;
+    --color-surface-mid: #E2E7EE;
+    --color-surface-high: #D8DFE8;
+    --color-ink: #172033;
+    --color-ink-muted: #475569;
+    --color-outline: #CBD5E1;
+    --color-outline-strong: #64748B;
+
+    --font-headline: 'Crimson Pro', Georgia, serif;
+    --font-body: 'Lato', system-ui, -apple-system, sans-serif;
+    --font-label: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --radius-sm: 2px;
+    --radius-DEFAULT: 4px;
+    --radius-md: 6px;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: var(--font-body);
+        background-color: var(--color-surface);
+        color: var(--color-ink);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2 {
+        font-family: var(--font-headline);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-navy);
+        outline-offset: 2px;
+    }
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition-property: color, background-color, border-color, opacity !important;
+        transition-duration: 120ms !important;
+    }
+}

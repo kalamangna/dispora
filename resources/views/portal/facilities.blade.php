@@ -1,0 +1,195 @@
+<x-layouts.app
+    title="Sarana & Prasarana Olahraga"
+    description="Katalog fasilitas olahraga Kabupaten Sinjai, tarif resmi retribusi aktif, koordinat lokasi, serta transparansi realisasi PAD terverifikasi."
+    :api-status="$apiStatus"
+    :api-error="$apiError"
+>
+    <x-page-header
+        badge="Sarpras & Transparansi PAD"
+        title="Sarana Olahraga & Realisasi Retribusi"
+        description="Informasi lokasi, koordinat, dan tarif resmi fasilitas olahraga Kabupaten Sinjai beserta rekapitulasi PAD terverifikasi bendahara tahun {{ $year }}."
+        breadcrumb="Sarana & Prasarana"
+    />
+
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+            <x-stat-card label="Total Kategori" :value="number_format(count($categories), 0, ',', '.')" rule="navy" />
+            <x-stat-card label="Lokasi Fasilitas" :value="number_format($totalLocations, 0, ',', '.')" rule="accent" />
+            <x-stat-card
+                :label="'PAD Terverifikasi '.$year"
+                :value="'Rp '.number_format($totalPad, 0, ',', '.')"
+                :sublabel="number_format($totalTransactions, 0, ',', '.').' transaksi terverifikasi'"
+                rule="green"
+            />
+        </div>
+
+        @if(count($categories) > 0)
+            <div class="flex flex-wrap items-center gap-2 mb-6" role="navigation" aria-label="Filter kategori fasilitas">
+                <a
+                    href="{{ route('facilities.index') }}"
+                    class="inline-flex items-center min-h-11 px-3.5 rounded font-label text-xs font-semibold uppercase tracking-wide border transition-colors {{ $selectedCategory === '' ? 'bg-navy text-white border-navy' : 'bg-white text-ink-muted border-outline hover:border-navy hover:text-navy' }}"
+                >
+                    Semua ({{ $totalLocations }})
+                </a>
+                @foreach($categories as $category)
+                    @php
+                        $code = strtoupper((string) ($category['kode_kategori'] ?? ''));
+                        $isActive = $selectedCategory === $code;
+                    @endphp
+                    <a
+                        href="{{ route('facilities.index', ['kategori' => $code]) }}"
+                        class="inline-flex items-center min-h-11 px-3.5 rounded font-label text-xs font-semibold uppercase tracking-wide border transition-colors {{ $isActive ? 'bg-navy text-white border-navy' : 'bg-white text-ink-muted border-outline hover:border-navy hover:text-navy' }}"
+                    >
+                        {{ $category['nama_kategori'] ?? $code }} ({{ count($category['lokasi'] ?? []) }})
+                    </a>
+                @endforeach
+            </div>
+        @endif
+
+        @if(count($locations) > 0)
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+                @foreach($locations as $location)
+                    <x-card variant="top-rule" rule="navy" class="p-5 flex flex-col justify-between gap-4">
+                        <div>
+                            <x-badge variant="info">{{ $location['nama_kategori'] }}</x-badge>
+                            <h2 class="font-body text-lg font-bold text-navy mt-2 leading-snug">{{ $location['nama_lokasi'] }}</h2>
+                            <p class="font-body text-sm text-ink-muted mt-1">{{ $location['alamat_lokasi'] }}</p>
+
+                            <div class="mt-4 pt-4 border-t border-outline">
+                                <span class="block font-label text-[11px] font-semibold uppercase tracking-wide text-ink-muted mb-2">Tarif Resmi Aktif</span>
+                                @if(count($location['tarif']) > 0)
+                                    <ul class="space-y-1.5">
+                                        @foreach($location['tarif'] as $tariff)
+                                            <li class="flex items-start justify-between gap-3 text-sm">
+                                                <span class="font-body text-ink">{{ $tariff['nama_tarif'] ?? '-' }}</span>
+                                                <span class="font-label text-xs font-bold text-navy whitespace-nowrap tabular-nums">
+                                                    Rp {{ number_format((int) ($tariff['nominal_tarif'] ?? 0), 0, ',', '.') }}
+                                                    @if(! empty($tariff['satuan_hitung']))
+                                                        <span class="font-normal text-ink-muted">/ {{ $tariff['satuan_hitung'] }}</span>
+                                                    @endif
+                                                </span>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                @else
+                                    <p class="font-body text-xs text-ink-muted">Tarif diatur sesuai ketentuan Dispora.</p>
+                                @endif
+                            </div>
+                        </div>
+
+                        @if($location['latitude'] !== null && $location['longitude'] !== null)
+                            <div class="pt-3 border-t border-outline">
+                                <a
+                                    href="https://www.google.com/maps?q={{ $location['latitude'] }},{{ $location['longitude'] }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-1.5 font-body text-sm font-bold text-accent-dark hover:text-navy transition-colors"
+                                >
+                                    <span class="material-symbols-outlined text-base" aria-hidden="true">location_on</span>
+                                    <span>Buka di Google Maps</span>
+                                    <span class="material-symbols-outlined text-sm" aria-hidden="true">open_in_new</span>
+                                </a>
+                            </div>
+                        @endif
+                    </x-card>
+                @endforeach
+            </div>
+        @else
+            <div class="mb-12">
+                <x-empty-state
+                    title="Fasilitas Olahraga Belum Tersedia"
+                    description="Pilih kategori lain atau periksa kembali koneksi API SI-MOMPO."
+                    icon="stadium"
+                />
+            </div>
+        @endif
+
+        <div class="border-t border-outline pt-10">
+            <h2 class="font-headline text-3xl font-bold text-navy mb-2">Transparansi PAD Retribusi Tahun {{ $year }}</h2>
+            <p class="font-body text-sm text-ink-muted mb-6">Angka hanya menghitung transaksi yang sudah terverifikasi bendahara.</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <x-card class="p-6">
+                    <h3 class="font-body text-lg font-bold text-navy mb-4">Realisasi PAD per Bulan</h3>
+                    @if($monthlyChart)
+                        <div class="relative h-72 w-full">
+                            <canvas
+                                aria-label="Grafik realisasi PAD per bulan"
+                                role="img"
+                                data-chart-config="{{ json_encode($monthlyChart, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) }}"
+                            ></canvas>
+                        </div>
+                    @else
+                        <x-empty-state title="Data PAD Bulanan Belum Tersedia" icon="bar_chart" />
+                    @endif
+                </x-card>
+
+                <x-card class="p-6">
+                    <h3 class="font-body text-lg font-bold text-navy mb-4">Kontribusi PAD per Fasilitas</h3>
+                    @if($facilityChart)
+                        <div class="relative h-72 w-full">
+                            <canvas
+                                aria-label="Grafik kontribusi PAD per fasilitas"
+                                role="img"
+                                data-chart-config="{{ json_encode($facilityChart, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) }}"
+                            ></canvas>
+                        </div>
+                    @else
+                        <x-empty-state title="Data PAD per Fasilitas Belum Tersedia" icon="bar_chart" />
+                    @endif
+                </x-card>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <x-card class="lg:col-span-7 p-6">
+                    <h3 class="font-body text-lg font-bold text-navy mb-4">Ringkasan per Kategori Retribusi</h3>
+                    @if(count($padByCategory) > 0)
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="border-b-2 border-navy font-label text-xs uppercase text-ink-muted">
+                                        <th class="py-2.5 pr-3">Kategori</th>
+                                        <th class="py-2.5 px-2 text-right">Transaksi</th>
+                                        <th class="py-2.5 pl-2 text-right">Total (Rp)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-outline">
+                                    @foreach($padByCategory as $row)
+                                        <tr>
+                                            <td class="py-2.5 pr-3 font-bold text-ink">{{ $row['nama_kategori'] ?? '-' }}</td>
+                                            <td class="py-2.5 px-2 text-right font-label tabular-nums">{{ number_format((int) ($row['jumlah_transaksi'] ?? 0), 0, ',', '.') }}</td>
+                                            <td class="py-2.5 pl-2 text-right font-label font-bold text-navy tabular-nums">Rp {{ number_format((int) ($row['total_rp'] ?? 0), 0, ',', '.') }}</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    @else
+                        <x-empty-state title="Belum Ada Data Kategori" />
+                    @endif
+                </x-card>
+
+                <x-card class="lg:col-span-5 p-6">
+                    <h3 class="font-body text-lg font-bold text-navy mb-4">Metode Pembayaran</h3>
+                    @if(count($padByMethod) > 0)
+                        <ul class="divide-y divide-outline">
+                            @foreach($padByMethod as $row)
+                                <li class="py-3 flex items-center justify-between gap-3">
+                                    <div>
+                                        <p class="font-body text-sm font-bold text-navy">{{ $row['metode_pembayaran'] ?? '-' }}</p>
+                                        <p class="font-body text-xs text-ink-muted tabular-nums">{{ number_format((int) ($row['jumlah_transaksi'] ?? 0), 0, ',', '.') }} transaksi</p>
+                                    </div>
+                                    <span class="font-label text-sm font-bold text-sinjai-green-ink tabular-nums">
+                                        Rp {{ number_format((int) ($row['total_rp'] ?? 0), 0, ',', '.') }}
+                                    </span>
+                                </li>
+                            @endforeach
+                        </ul>
+                    @else
+                        <x-empty-state title="Belum Ada Data Metode Pembayaran" icon="payments" />
+                    @endif
+                </x-card>
+            </div>
+        </div>
+    </section>
+</x-layouts.app>

@@ -1,0 +1,66 @@
+# Portal Publik Dispora Kabupaten Sinjai
+
+Portal web baca-saja milik Dinas Pemuda dan Olahraga Kabupaten Sinjai yang menyajikan data kepemudaan, keolahragaan, prestasi atlet, serta sarana prasarana olahraga dari API SI-MOMPO.
+
+## Fitur Utama
+
+- Ringkasan statistik tahunan pemuda, olahraga, prestasi, dan realisasi PAD terverifikasi di beranda.
+- Direktori cabang olahraga KONI dan NPCI dengan filter induk organisasi dan pencarian nama.
+- Direktori atlet ber-pagination dengan filter cabang olahraga, nama, jenis kelamin, serta keterangan perbedaan hitungan atlet unik dan entri relasi.
+- Rekap prestasi atlet dan grafik Chart.js berdasarkan tingkat kejuaraan, tahun pelaksanaan, dan cabang olahraga.
+- Statistik organisasi kepemudaan (OKP) dan kegiatan tahunan beserta ringkasan program pemberdayaan.
+- Halaman pembinaan dan TC dengan direktori pelatih serta wasit berlisensi yang menampilkan status berlaku tanpa nomor lisensi atau kontak pribadi.
+- Katalog fasilitas olahraga dengan filter kategori, tarif resmi aktif, tautan Google Maps, serta grafik transparansi PAD per bulan, fasilitas, kategori, dan metode pembayaran.
+
+## Prasyarat Sistem
+
+- PHP 8.3 atau lebih baru dengan ekstensi standar Laravel (`curl`, `mbstring`, `openssl`, `pdo_sqlite` atau `pdo_mysql`).
+- Composer 2.
+- Node.js 20 atau lebih baru dan npm.
+- Akses jaringan dari server aplikasi ke API publik SI-MOMPO.
+
+## Langkah Instalasi
+
+1. Masuk ke direktori proyek dan pasang dependensi PHP:
+   ```bash
+   composer install
+   ```
+2. Pasang dependensi frontend:
+   ```bash
+   npm install
+   ```
+3. Salin templat lingkungan bila berkas `.env` belum tersedia, lalu buat kunci aplikasi:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+4. Isi variabel `SIMOMPO_API_BASE_URL` dan `SIMOMPO_API_KEY` pada berkas `.env` dengan nilai yang diperoleh dari pengelola SI-MOMPO.
+5. Siapkan basis data SQLite untuk cache dan sesi, lalu jalankan migrasi:
+   ```bash
+   touch database/database.sqlite
+   php artisan migrate
+   ```
+6. Kompilasi aset frontend:
+   ```bash
+   npm run build
+   ```
+
+## Perintah Operasional Utama
+
+```bash
+# Menjalankan server pengembangan lokal
+php artisan serve
+
+# Mengompilasi aset CSS dan JavaScript untuk produksi
+npm run build
+
+# Memeriksa gaya kode PHP
+./vendor/bin/pint --test
+
+# Menjalankan pengujian otomatis
+php artisan test
+
+# Membersihkan cache konfigurasi dan respons API
+php artisan config:clear
+php artisan cache:clear
+```
