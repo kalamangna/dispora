@@ -12,10 +12,10 @@ web
 - **Pengguna pendukung (belum terkonfirmasi sebagai target utama):** Pengurus KONI/NPCI/OKP, pimpinan daerah, dan jurnalis yang memantau data agregat.
 
 ## Product Purpose
-Menyajikan portal publik baca-saja resmi Dinas Pemuda dan Olahraga Kabupaten Sinjai yang terintegrasi langsung dengan API publik SI-MOMPO (PORABASE). Keberhasilan diukur dari keakuratan angka terhadap data terverifikasi SI-MOMPO, kemudahan warga mencari direktori dan tarif fasilitas dari perangkat ponsel, serta tidak tereksposnya data pribadi maupun kredensial.
+Menyajikan data publik kepemudaan, olahraga, prestasi, sarana prasarana, serta berita dan dokumen resmi Dinas Pemuda dan Olahraga Kabupaten Sinjai. Data olahraga, prestasi, OKP, dan retribusi ditarik langsung dari API publik SI-MOMPO (PORABASE). Keberhasilan diukur dari kecocokan angka dengan sumber resmi, kemudahan warga mencari direktori dan tarif di ponsel, serta tidak bocornya data pribadi atau kredensial.
 
 ## Positioning
-Berfungsi sebagai etalase data terbuka yang menarik angka langsung dari satu sumber resmi — API SI-MOMPO (`https://simompo.sinjaikab.go.id/api/v1`) — dengan caching server-side dan fallback aman. Tidak menggandakan input data internal atau menyimpan transaksi rinci.
+Portal ini menarik angka dari satu sumber API resmi (`https://simompo.sinjaikab.go.id/api/v1`) dengan cache server dan fallback aman. Tidak menggandakan input data olahraga internal atau menyimpan transaksi rinci.
 
 ## Operating Context
 - **Aplikasi web:** Laravel 13, Blade, Tailwind CSS v4 (Vite), dan Chart.js.
@@ -28,17 +28,18 @@ Berfungsi sebagai etalase data terbuka yang menarik angka langsung dari satu sum
 - **Privasi publik ketat:** Direktori tidak boleh menampilkan NIK, tempat/tanggal lahir, alamat pribadi, kontak pribadi, agama, pekerjaan, nomor lisensi/sertifikat, maupun transaksi rinci.
 - **Transparansi hitungan data:** Angka atlet di `/statistik` merupakan orang unik (`355` pada snapshot 2026), sedangkan `pagination.total` di `/atlet` merupakan entri relasi atlet–cabor (`365`). UI wajib menjelaskan perbedaan tersebut.
 - **Normalisasi data sumber:** Field `foto_url`, `lembaga_penerbit`, dan `tahun_terbit` dapat bernilai `null` atau `0`; `lembaga_penerbit` dapat memiliki spasi berlebih; sebagian fasilitas memiliki daftar `tarif` kosong.
-- **Batas ruang lingkup saat ini (baca-saja):** Pengajuan peminjaman sarpras, registrasi OKP/klub daring, autentikasi pengguna publik, dan CMS berita belum termasuk dalam portal ini dan masih mengarah ke layanan terpisah bila tersedia.
+- **Batas ruang lingkup saat ini:** SI-MOMPO adalah **aplikasi internal** instansi sehingga tidak ditautkan sebagai tombol akses publik; portal ini hanya menampilkan data rekap terverifikasi lewat backend API. Portal dilengkapi pengelolaan **Berita & Halaman** serta **panel admin Blade 2-role** (`super_admin` dan `admin`, login username-only di `/admin/login`). Pengajuan peminjaman sarpras, registrasi OKP/klub daring, dan autentikasi pengguna publik belum termasuk dalam portal ini.
 
 ## Brand Commitments
 - **Nama resmi:** Dinas Pemuda dan Olahraga Kabupaten Sinjai (Dispora Sinjai).
-- **Bahasa & istilah:** Bahasa Indonesia baku dengan istilah resmi keolahragaan dan pemerintahan daerah (*Cabor*, *KONI*, *NPCI*, *OKP*, *TC*, *PAD*, *SI-MOMPO*, *PORABASE*).
-- **Aset identitas:** Emblem geometris Dispora Sinjai (disertakan inline SVG pada header, footer, dan favicon).
+- **Bahasa & istilah:** Bahasa Indonesia baku untuk istilah keolahragaan dan pemerintahan daerah (*Cabor*, *KONI*, *NPCI*, *OKP*, *TC*, *PAD*). Nama aplikasi internal *SI-MOMPO* tidak ditampilkan sebagai tautan atau atribusi pada antarmuka publik.
+- **Aset identitas:** Lambang resmi Kabupaten Sinjai pada `public/images/logo.png` (header, footer, favicon, `apple-touch-icon`) dan gambar berbagi sosial default pada `public/images/meta.png` (`og:image`, `twitter:image`).
 
 ## Evidence on Hand
 - **API aktif terverifikasi:** `https://simompo.sinjaikab.go.id/api/v1` (15 endpoint data + `/manual`). Snapshot verifikasi 2026: `36` cabor (`33` KONI, `3` NPCI), `32` klub, `355` atlet unik, `31` pelatih, `19` wasit, `5` OKP, `136` partisipasi prestasi, `7` kategori / `9` lokasi fasilitas, `Rp 21.061.000` PAD terverifikasi (`180` transaksi `QRIS`).
 - **Aset visual lokal (`public/images/`):** `hero-atletik.jpg`, `pemuda-forum.jpg`, `dayung-muara-tangka.jpg`, `stadion-andi-bintang.jpg`, `futsal-gor-sinjai.jpg` (berasal dari proyek Stitch `10863950559608554717`).
-- **Belum memiliki endpoint API (dilarang mengarang klaim/testimoni baru):** Berita dinamis, jadwal rinci program Pemusatan Latihan (TC), serta detail nama/profil pengurus OKP per organisasi.
+- **Konten & dokumen lokal (`public/images/`, `public/documents/`):** 61 berita (`2022–2026`) dan 4 halaman profil/dokumen hasil migrasi WordPress lama beserta 92 gambar berita lokal dan 2 PDF arsip lokal (`2021-LKJ-Dispora.pdf`, `SK-PA-2022.pdf`).
+- **Belum memiliki endpoint API (dilarang mengarang klaim/testimoni baru):** Jadwal rinci program Pemusatan Latihan (TC) serta detail nama/profil pengurus OKP per organisasi.
 
 ## Product Principles
 1. **Satu sumber data resmi:** Semua angka statistik, direktori, medali, fasilitas, dan PAD bersumber langsung dari API SI-MOMPO tanpa angka rekaan.

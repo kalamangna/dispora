@@ -1,6 +1,6 @@
 # Portal Publik Dispora Kabupaten Sinjai
 
-Portal web baca-saja milik Dinas Pemuda dan Olahraga Kabupaten Sinjai yang menyajikan data kepemudaan, keolahragaan, prestasi atlet, serta sarana prasarana olahraga dari API SI-MOMPO.
+Portal web Dinas Pemuda dan Olahraga Kabupaten Sinjai untuk data publik kepemudaan, keolahragaan, prestasi atlet, sarana olahraga, berita, serta panel admin pengelola konten.
 
 ## Fitur Utama
 
@@ -11,6 +11,9 @@ Portal web baca-saja milik Dinas Pemuda dan Olahraga Kabupaten Sinjai yang menya
 - Statistik organisasi kepemudaan (OKP) dan kegiatan tahunan beserta ringkasan program pemberdayaan.
 - Halaman pembinaan dan TC dengan direktori pelatih serta wasit berlisensi yang menampilkan status berlaku tanpa nomor lisensi atau kontak pribadi.
 - Katalog fasilitas olahraga dengan filter kategori, tarif resmi aktif, tautan Google Maps, serta grafik transparansi PAD per bulan, fasilitas, kategori, dan metode pembayaran.
+- Halaman berita, profil kelembagaan, dan dokumen publik beserta arsip PDF lokal.
+- Panel admin Blade dua peran (`super_admin` dan `admin`) dengan login berbasis username untuk mengelola berita, halaman, dan akun pengelola.
+- Peta situs dinamis di `/sitemap.xml` dan pembatasan indeksasi `/admin/` pada `public/robots.txt`.
 
 ## Prasyarat Sistem
 
@@ -59,6 +62,13 @@ npm run build
 
 # Menjalankan pengujian otomatis
 php artisan test
+
+# Mengimpor konten berita dan halaman dari berkas JSON hasil migrasi
+php artisan wp:import database/seeders/data/wordpress-content.json
+
+# Membuat atau memperbarui akun admin panel (password diminta interaktif)
+php artisan admin:create nama_user --role=admin
+php artisan admin:create nama_super_admin --role=super_admin
 
 # Membersihkan cache konfigurasi dan respons API
 php artisan config:clear

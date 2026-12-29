@@ -24,10 +24,11 @@
         </div>
 
         @if(count($categories) > 0)
-            <div class="flex flex-wrap items-center gap-2 mb-6" role="navigation" aria-label="Filter kategori fasilitas">
+            <nav class="flex overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap sm:overflow-visible items-center gap-2 mb-6" aria-label="Filter kategori fasilitas">
                 <a
                     href="{{ route('facilities.index') }}"
-                    class="inline-flex items-center min-h-11 px-3.5 rounded font-label text-xs font-semibold uppercase tracking-wide border transition-colors {{ $selectedCategory === '' ? 'bg-navy text-white border-navy' : 'bg-white text-ink-muted border-outline hover:border-navy hover:text-navy' }}"
+                    @if($selectedCategory === '') aria-current="page" @endif
+                    class="inline-flex items-center shrink-0 whitespace-nowrap min-h-11 px-3.5 rounded font-label text-xs font-semibold uppercase tracking-wide border transition-colors {{ $selectedCategory === '' ? 'bg-navy text-white border-navy' : 'bg-white text-ink-muted border-outline hover:border-navy hover:text-navy' }}"
                 >
                     Semua ({{ $totalLocations }})
                 </a>
@@ -38,12 +39,13 @@
                     @endphp
                     <a
                         href="{{ route('facilities.index', ['kategori' => $code]) }}"
-                        class="inline-flex items-center min-h-11 px-3.5 rounded font-label text-xs font-semibold uppercase tracking-wide border transition-colors {{ $isActive ? 'bg-navy text-white border-navy' : 'bg-white text-ink-muted border-outline hover:border-navy hover:text-navy' }}"
+                        @if($isActive) aria-current="page" @endif
+                        class="inline-flex items-center shrink-0 whitespace-nowrap min-h-11 px-3.5 rounded font-label text-xs font-semibold uppercase tracking-wide border transition-colors {{ $isActive ? 'bg-navy text-white border-navy' : 'bg-white text-ink-muted border-outline hover:border-navy hover:text-navy' }}"
                     >
                         {{ $category['nama_kategori'] ?? $code }} ({{ count($category['lokasi'] ?? []) }})
                     </a>
                 @endforeach
-            </div>
+            </nav>
         @endif
 
         @if(count($locations) > 0)
@@ -83,7 +85,7 @@
                                     href="https://www.google.com/maps?q={{ $location['latitude'] }},{{ $location['longitude'] }}"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-1.5 font-body text-sm font-bold text-accent-dark hover:text-navy transition-colors"
+                                    class="inline-flex items-center gap-1.5 min-h-11 font-body text-sm font-bold text-accent-dark hover:text-navy transition-colors"
                                 >
                                     <span class="material-symbols-outlined text-base" aria-hidden="true">location_on</span>
                                     <span>Buka di Google Maps</span>
@@ -98,7 +100,7 @@
             <div class="mb-12">
                 <x-empty-state
                     title="Fasilitas Olahraga Belum Tersedia"
-                    description="Pilih kategori lain atau periksa kembali koneksi API SI-MOMPO."
+                    description="Pilih kategori lain atau coba kembali beberapa saat lagi."
                     icon="stadium"
                 />
             </div>
@@ -148,9 +150,9 @@
                             <table class="w-full text-left border-collapse text-sm">
                                 <thead>
                                     <tr class="border-b-2 border-navy font-label text-xs uppercase text-ink-muted">
-                                        <th class="py-2.5 pr-3">Kategori</th>
-                                        <th class="py-2.5 px-2 text-right">Transaksi</th>
-                                        <th class="py-2.5 pl-2 text-right">Total (Rp)</th>
+                                        <th scope="col" class="py-2.5 pr-3">Kategori</th>
+                                        <th scope="col" class="py-2.5 px-2 text-right">Transaksi</th>
+                                        <th scope="col" class="py-2.5 pl-2 text-right">Total (Rp)</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-outline">

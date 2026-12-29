@@ -2,12 +2,15 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class PortalPagesTest extends TestCase
 {
+    use RefreshDatabase;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -253,7 +256,11 @@ class PortalPagesTest extends TestCase
         $this->get(route('home'))
             ->assertOk()
             ->assertSee('Membangun Generasi Muda Tangguh dan Prestasi Olahraga Sinjai')
-            ->assertSee('21.061.000');
+            ->assertSee('21.061.000')
+            ->assertSee(asset('images/logo.png'), false)
+            ->assertSee(asset('images/meta.png'), false)
+            ->assertSee(asset('images/bupati_wakil_sinjai.png'), false)
+            ->assertSee(asset('images/kadispora.jpg'), false);
 
         $this->get(route('sports.index'))
             ->assertOk()
@@ -315,7 +322,7 @@ class PortalPagesTest extends TestCase
 
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('Kunci API SI-MOMPO belum dikonfigurasi pada server.');
+            ->assertSee('Koneksi layanan data belum dikonfigurasi pada server.');
 
         config()->set('services.simompo.api_key', 'test-key');
         Http::fake([
@@ -324,6 +331,6 @@ class PortalPagesTest extends TestCase
 
         $this->get(route('athletes.index'))
             ->assertOk()
-            ->assertSee('Sebagian data langsung dari SI-MOMPO sedang tidak terjangkau.');
+            ->assertSee('Sebagian data langsung sedang tidak terjangkau.');
     }
 }

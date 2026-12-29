@@ -1,8 +1,26 @@
+@php
+    $orgSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'GovernmentOrganization',
+        'name' => 'Dinas Pemuda dan Olahraga Kabupaten Sinjai',
+        'url' => url('/'),
+        'logo' => asset('images/logo.png'),
+        'address' => [
+            '@type' => 'PostalAddress',
+            'streetAddress' => 'Kawasan Stadion H. Andi Bintang, Jl. Stadion Mini',
+            'addressLocality' => 'Sinjai Utara',
+            'addressRegion' => 'Sulawesi Selatan',
+            'addressCountry' => 'ID',
+        ],
+    ];
+@endphp
+
 <x-layouts.app
     title="Portal Resmi Dispora Kabupaten Sinjai"
-    description="Portal informasi dan data publik kepemudaan, cabang olahraga, atlet berprestasi, dan sarana prasarana olahraga Kabupaten Sinjai terintegrasi SI-MOMPO."
+    description="Portal informasi dan data publik kepemudaan, cabang olahraga, atlet berprestasi, dan sarana prasarana olahraga Dinas Pemuda dan Olahraga Kabupaten Sinjai."
     :api-status="$apiStatus"
     :api-error="$apiError"
+    :json-ld="$orgSchema"
 >
     @php
         $olahraga = $stats['olahraga'] ?? [];
@@ -22,7 +40,7 @@
                         Membangun Generasi Muda Tangguh dan Prestasi Olahraga Sinjai
                     </h1>
                     <p class="font-body text-base sm:text-lg text-navy-muted max-w-2xl text-pretty">
-                        Dinas Pemuda dan Olahraga Kabupaten Sinjai mengintegrasikan pembinaan atlet daerah, pemberdayaan organisasi kepemudaan, dan keterbukaan informasi sarana olahraga publik melalui SI-MOMPO.
+                        Dinas Pemuda dan Olahraga Kabupaten Sinjai mengintegrasikan pembinaan atlet daerah, pemberdayaan organisasi kepemudaan, dan keterbukaan informasi sarana olahraga publik Kabupaten Sinjai.
                     </p>
                     <div class="flex flex-wrap items-center gap-3 pt-2">
                         <x-button :href="route('sports.index')" variant="accent">
@@ -59,13 +77,13 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <x-card variant="top-rule" rule="accent" class="p-5 flex flex-col justify-between gap-4">
                 <div class="flex flex-col gap-1.5">
-                    <span class="font-label text-xs font-semibold uppercase tracking-wide text-accent-ink">Layanan Utama</span>
-                    <h2 class="font-body text-base font-bold text-navy">SI-MOMPO Sinjai</h2>
-                    <p class="font-body text-sm text-ink-muted">Basis data personil olahraga, OKP, dan pemantauan retribusi daerah.</p>
+                    <span class="font-label text-xs font-semibold uppercase tracking-wide text-accent-ink">Informasi Resmi</span>
+                    <h2 class="font-body text-base font-bold text-navy">Berita &amp; Kegiatan</h2>
+                    <p class="font-body text-sm text-ink-muted">Liputan kegiatan kepemudaan, turnamen, dan pengumuman resmi Dispora Sinjai.</p>
                 </div>
-                <a href="https://simompo.sinjaikab.go.id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-body text-sm font-bold text-navy hover:text-accent-dark transition-colors">
-                    <span>Buka SI-MOMPO</span>
-                    <span class="material-symbols-outlined text-base" aria-hidden="true">open_in_new</span>
+                <a href="{{ route('posts.index') }}" class="inline-flex items-center gap-1.5 min-h-11 font-body text-sm font-bold text-navy hover:text-accent-dark transition-colors">
+                    <span>Baca Berita</span>
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
                 </a>
             </x-card>
 
@@ -75,7 +93,7 @@
                     <h2 class="font-body text-base font-bold text-navy">Sarana &amp; Tarif Resmi</h2>
                     <p class="font-body text-sm text-ink-muted">Katalog lokasi sarana olahraga lengkap dengan koordinat dan tarif.</p>
                 </div>
-                <a href="{{ route('facilities.index') }}" class="inline-flex items-center gap-1.5 font-body text-sm font-bold text-navy hover:text-accent-dark transition-colors">
+                <a href="{{ route('facilities.index') }}" class="inline-flex items-center gap-1.5 min-h-11 font-body text-sm font-bold text-navy hover:text-accent-dark transition-colors">
                     <span>Lihat Sarana</span>
                     <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
                 </a>
@@ -87,7 +105,7 @@
                     <h2 class="font-body text-base font-bold text-navy">Direktori OKP</h2>
                     <p class="font-body text-sm text-ink-muted">Statistik organisasi kepemudaan dan program pemberdayaan daerah.</p>
                 </div>
-                <a href="{{ route('youth.index') }}" class="inline-flex items-center gap-1.5 font-body text-sm font-bold text-navy hover:text-accent-dark transition-colors">
+                <a href="{{ route('youth.index') }}" class="inline-flex items-center gap-1.5 min-h-11 font-body text-sm font-bold text-navy hover:text-accent-dark transition-colors">
                     <span>Lihat Kepemudaan</span>
                     <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
                 </a>
@@ -99,7 +117,7 @@
                     <h2 class="font-body text-base font-bold text-navy">Rekap Prestasi</h2>
                     <p class="font-body text-sm text-ink-muted">Rekam jejak medali dan partisipasi kejuaraan atlet Kabupaten Sinjai.</p>
                 </div>
-                <a href="{{ route('achievements.index') }}" class="inline-flex items-center gap-1.5 font-body text-sm font-bold text-navy hover:text-accent-dark transition-colors">
+                <a href="{{ route('achievements.index') }}" class="inline-flex items-center gap-1.5 min-h-11 font-body text-sm font-bold text-navy hover:text-accent-dark transition-colors">
                     <span>Lihat Prestasi</span>
                     <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
                 </a>
@@ -110,13 +128,13 @@
     <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 lg:py-18">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-                <span class="font-label text-xs font-semibold uppercase tracking-wider text-accent-dark">Data Terbuka SI-MOMPO</span>
+                <span class="font-label text-xs font-semibold uppercase tracking-wider text-accent-dark">Data Terbuka Dispora</span>
                 <h2 class="font-headline text-3xl sm:text-4xl font-bold text-navy mt-1">Ringkasan Data Publik Pemuda &amp; Olahraga</h2>
             </div>
             <span class="font-label text-xs uppercase tracking-wide text-ink-muted">Tahun Berjalan {{ $year }}</span>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             <x-stat-card
                 label="Cabang Olahraga"
                 :value="isset($olahraga['total_cabor']) ? number_format((int) $olahraga['total_cabor'], 0, ',', '.') : '-'"
@@ -150,7 +168,7 @@
                         <h3 class="font-body text-lg font-bold text-navy">Pratinjau Cabang Olahraga</h3>
                         <p class="font-body text-xs text-ink-muted">Enam cabang olahraga dengan atlet terdaftar terbanyak.</p>
                     </div>
-                    <a href="{{ route('sports.index') }}" class="font-body text-sm font-bold text-accent-dark hover:text-navy whitespace-nowrap">Semua &rarr;</a>
+                    <a href="{{ route('sports.index') }}" class="inline-flex items-center min-h-11 px-2 -mr-2 font-body text-sm font-bold text-accent-dark hover:text-navy whitespace-nowrap">Semua &rarr;</a>
                 </div>
 
                 @if(count($topSports) > 0)
@@ -158,10 +176,10 @@
                         <table class="w-full text-left border-collapse text-sm">
                             <thead>
                                 <tr class="border-b-2 border-navy text-ink-muted font-label text-xs uppercase">
-                                    <th class="py-2.5 pr-3">Cabor</th>
-                                    <th class="py-2.5 px-2">Induk</th>
-                                    <th class="py-2.5 px-2 text-right">Atlet</th>
-                                    <th class="py-2.5 pl-2 text-right">Klub</th>
+                                    <th scope="col" class="py-2.5 pr-3">Cabor</th>
+                                    <th scope="col" class="py-2.5 px-2">Induk</th>
+                                    <th scope="col" class="py-2.5 px-2 text-right">Atlet</th>
+                                    <th scope="col" class="py-2.5 pl-2 text-right">Klub</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-outline">
@@ -185,7 +203,7 @@
                         </table>
                     </div>
                 @else
-                    <x-empty-state title="Data Cabor Belum Termuat" description="Daftar cabang olahraga akan tampil setelah koneksi API SI-MOMPO tersedia." />
+                    <x-empty-state title="Data Cabor Belum Termuat" description="Daftar cabang olahraga akan tampil setelah layanan data tersedia." />
                 @endif
             </x-card>
 
@@ -195,7 +213,7 @@
                         <h3 class="font-body text-lg font-bold text-navy">Realisasi PAD Retribusi {{ $year }}</h3>
                         <p class="font-body text-xs text-ink-muted">Akumulasi bulanan transaksi terverifikasi bendahara.</p>
                     </div>
-                    <a href="{{ route('facilities.index') }}" class="font-body text-sm font-bold text-accent-dark hover:text-navy whitespace-nowrap">Detail &rarr;</a>
+                    <a href="{{ route('facilities.index') }}" class="inline-flex items-center min-h-11 px-2 -mr-2 font-body text-sm font-bold text-accent-dark hover:text-navy whitespace-nowrap">Detail &rarr;</a>
                 </div>
 
                 @if($padChart)
@@ -207,13 +225,19 @@
                         ></canvas>
                     </div>
                 @else
-                    <x-empty-state title="Grafik PAD Belum Termuat" description="Data bulanan retribusi fasilitas akan muncul saat API SI-MOMPO aktif." icon="bar_chart" />
+                    <x-empty-state title="Grafik PAD Belum Termuat" description="Data bulanan retribusi fasilitas akan muncul saat layanan data tersedia." icon="bar_chart" />
                 @endif
             </x-card>
         </div>
     </section>
 
     <section class="bg-white border-y border-outline py-14 lg:py-18">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            <x-leadership-section :show-link="true" />
+        </div>
+    </section>
+
+    <section class="bg-surface border-b border-outline py-14 lg:py-18">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-5">
@@ -234,7 +258,7 @@
                     </div>
                     <h2 class="font-headline text-3xl sm:text-4xl font-bold text-navy">Pemberdayaan Pemuda Panrita Kitta</h2>
                     <p class="font-body text-base text-ink-muted text-pretty">
-                        Saat ini tercatat {{ number_format((int) ($kepemudaan['total_okp'] ?? 0), 0, ',', '.') }} organisasi kepemudaan (OKP) dan {{ number_format((int) ($kepemudaan['total_kegiatan_okp'] ?? 0), 0, ',', '.') }} kegiatan terdaftar di basis data SI-MOMPO sebagai bagian dari ekosistem kepemudaan Kabupaten Sinjai.
+                        Saat ini tercatat {{ number_format((int) ($kepemudaan['total_okp'] ?? 0), 0, ',', '.') }} organisasi kepemudaan (OKP) dan {{ number_format((int) ($kepemudaan['total_kegiatan_okp'] ?? 0), 0, ',', '.') }} kegiatan terdaftar pada basis data Dispora Sinjai sebagai bagian dari ekosistem kepemudaan Kabupaten Sinjai.
                     </p>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div class="p-4 rounded bg-surface-low border border-outline">
@@ -348,7 +372,7 @@
                         </x-card>
                     @empty
                         <div class="sm:col-span-2">
-                            <x-empty-state title="Daftar Fasilitas Belum Termuat" description="Lokasi sarana olahraga akan ditampilkan saat koneksi SI-MOMPO aktif." icon="stadium" />
+                            <x-empty-state title="Daftar Fasilitas Belum Termuat" description="Lokasi sarana olahraga akan ditampilkan saat layanan data tersedia." icon="stadium" />
                         </div>
                     @endforelse
                 </div>
@@ -357,59 +381,65 @@
     </section>
 
     <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 lg:py-16">
-        <div class="mb-8">
-            <span class="font-label text-xs font-semibold uppercase tracking-wider text-accent-dark">Warta &amp; Agenda</span>
-            <h2 class="font-headline text-3xl sm:text-4xl font-bold text-navy mt-1">Sorotan Kegiatan Kepemudaan &amp; Olahraga</h2>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="font-label text-xs font-semibold uppercase tracking-wider text-accent-dark">Warta &amp; Agenda</span>
+                <h2 class="font-headline text-3xl sm:text-4xl font-bold text-navy mt-1">Berita &amp; Kegiatan Terbaru</h2>
+            </div>
+            <x-button :href="route('posts.index')" variant="secondary">
+                <span>Semua Berita</span>
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+            </x-button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <x-card class="overflow-hidden flex flex-col">
-                <img
-                    src="{{ asset('images/futsal-gor-sinjai.jpg') }}"
-                    alt="Pertandingan turnamen futsal pelajar di GOR Sinjai"
-                    width="960"
-                    height="717"
-                    class="w-full h-48 object-cover"
-                    loading="lazy"
-                >
-                <div class="p-5 flex flex-col gap-2">
-                    <x-badge variant="accent">Turnamen</x-badge>
-                    <h3 class="font-body text-base font-bold text-navy">Kompetisi Futsal Pelajar Dorong Regenerasi Atlet Daerah</h3>
-                    <p class="font-body text-sm text-ink-muted">Pembinaan usia dini cabang futsal terus diperkuat melalui kompetisi antar pelajar di GOR Sinjai.</p>
-                </div>
-            </x-card>
-
-            <x-card class="overflow-hidden flex flex-col">
-                <img
-                    src="{{ asset('images/dayung-muara-tangka.jpg') }}"
-                    alt="Atlet dayung berlatih di Muara Sungai Tangka"
-                    width="960"
-                    height="717"
-                    class="w-full h-48 object-cover"
-                    loading="lazy"
-                >
-                <div class="p-5 flex flex-col gap-2">
-                    <x-badge variant="info">Pembinaan</x-badge>
-                    <h3 class="font-body text-base font-bold text-navy">Pemantauan Kesiapan Atlet Dayung di Muara Sungai Tangka</h3>
-                    <p class="font-body text-sm text-ink-muted">Tim monitoring meninjau program latihan rutin serta kesiapan sarana pendukung cabang olahraga air.</p>
-                </div>
-            </x-card>
-
-            <x-card class="overflow-hidden flex flex-col">
-                <img
-                    src="{{ asset('images/pemuda-forum.jpg') }}"
-                    alt="Forum diskusi pemuda Kabupaten Sinjai"
-                    width="960"
-                    height="717"
-                    class="w-full h-48 object-cover"
-                    loading="lazy"
-                >
-                <div class="p-5 flex flex-col gap-2">
-                    <x-badge variant="success">Kepemudaan</x-badge>
-                    <h3 class="font-body text-base font-bold text-navy">Penguatan Data Organisasi Kepemudaan Terintegrasi</h3>
-                    <p class="font-body text-sm text-ink-muted">Sinkronisasi data kegiatan OKP melalui SI-MOMPO mendukung perencanaan program kepemudaan berbasis data.</p>
-                </div>
-            </x-card>
-        </div>
+        @if(isset($latestPosts) && $latestPosts->count() > 0)
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                @foreach($latestPosts as $post)
+                    <x-card class="overflow-hidden flex flex-col">
+                        <a href="{{ route('posts.show', $post) }}" class="block bg-surface-low border-b border-outline">
+                            @if($post->featured_image)
+                                <img
+                                    src="{{ $post->featured_image }}"
+                                    alt="{{ $post->title }}"
+                                    width="960"
+                                    height="640"
+                                    data-fallback-initials="1"
+                                    class="w-full h-48 object-cover"
+                                    loading="lazy"
+                                >
+                                <div data-avatar-fallback class="hidden w-full h-48 bg-navy-container text-navy-muted items-center justify-center" aria-hidden="true">
+                                    <span class="material-symbols-outlined text-4xl">article</span>
+                                </div>
+                            @else
+                                <div class="w-full h-48 bg-navy-container text-navy-muted flex items-center justify-center" aria-hidden="true">
+                                    <span class="material-symbols-outlined text-4xl">article</span>
+                                </div>
+                            @endif
+                        </a>
+                        <div class="p-5 flex flex-col flex-1 gap-2">
+                            @if($post->published_at)
+                                <time datetime="{{ $post->published_at->toDateString() }}" class="font-label text-xs font-semibold uppercase tracking-wide text-ink-muted">
+                                    {{ $post->published_at->locale('id')->translatedFormat('d F Y') }}
+                                </time>
+                            @endif
+                            <h3 class="font-body text-base font-bold text-navy leading-snug">
+                                <a href="{{ route('posts.show', $post) }}" class="hover:text-accent-dark transition-colors">
+                                    {{ $post->title }}
+                                </a>
+                            </h3>
+                            @if($post->excerpt)
+                                <p class="font-body text-sm text-ink-muted line-clamp-3">{{ $post->excerpt }}</p>
+                            @endif
+                        </div>
+                    </x-card>
+                @endforeach
+            </div>
+        @else
+            <x-empty-state
+                title="Berita Belum Tersedia"
+                description="Belum ada berita yang dipublikasikan. Silakan kunjungi kembali beberapa saat lagi."
+                icon="article"
+            />
+        @endif
     </section>
 </x-layouts.app>

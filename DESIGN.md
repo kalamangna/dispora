@@ -1,6 +1,6 @@
 ---
-name: "Dispora Sinjai — Sinjai Athletic Identity"
-description: "Sistem desain portal publik dan data terbuka Dinas Pemuda dan Olahraga Kabupaten Sinjai yang memadukan wibawa institusional Deep Navy, energi Sports Orange, identitas daerah Sinjai Green, dan emas prestasi."
+name: "Dispora Sinjai (Sinjai Athletic Identity)"
+description: "Sistem desain portal publik dan panel admin Dinas Pemuda dan Olahraga Kabupaten Sinjai berbasis Deep Navy, Sports Orange, Sinjai Green, dan emas medali."
 colors:
   navy: "#101F3C"
   navy-container: "#1C3158"
@@ -183,16 +183,14 @@ components:
     height: "44px"
 ---
 
-# Design System: Dispora Sinjai — Sinjai Athletic Identity
+# Design System: Dispora Sinjai (Sinjai Athletic Identity)
 
 ## Overview
 **Creative North Star: "Sinjai Athletic Identity"**
 
-Portal publik Dinas Pemuda dan Olahraga Kabupaten Sinjai memadukan wibawa institusional Deep Navy dengan energi olahraga Sports Orange, identitas daerah Sinjai Green, dan emas prestasi. Sistem ini dirancang agar tampilan tetap tegas, lugas, dan mudah dipindai ketika menyajikan statistik agregat, direktori personil olahraga, rekap medali, serta transparansi retribusi PAD dari API SI-MOMPO.
+Portal Dinas Pemuda dan Olahraga Kabupaten Sinjai memakai Deep Navy sebagai struktur utama, Sports Orange untuk aksi utama dan garis penanda aktif, Sinjai Green untuk modul kepemudaan dan NPCI, serta emas untuk capaian medali. Tata letak ini memprioritaskan keterbacaan angka statistik, direktori personil, rekap medali, dan retribusi PAD.
 
-Setiap keputusan tata letak berpijak pada kejujuran data dan kerapian struktural. Angka selalu tampil sejajar menggunakan `tabular-nums`, status dan kategori memakai lencana bernada lembut (*toned-down*), dan hierarki visual dibentuk melalui lapisan warna bidang yang datar serta garis batas 1px–2px.
-
-Efek *glassmorphism*, bayangan jatuh berat, gradien dekoratif berlebihan, dan sudut kartu yang terlalu membulat tidak digunakan dalam sistem ini.
+Semua angka memakai `tabular-nums`, lencana status memakai pasangan warna lembut (`*-soft` dan `*-ink`), dan pemisah bagian memakai permukaan datar serta garis 1px sampai 2px. Sistem ini tidak memakai *glassmorphism*, bayangan jatuh, gradien dekoratif, atau sudut membulat besar.
 
 **Key Characteristics:**
 - Wibawa institusional, energetik, dan lugas.
@@ -210,7 +208,7 @@ Palet menggabungkan dominasi biru tua resmi dengan tiga aksen fungsional yang di
 - **Navy Muted** (`#B8C7E0`): Teks deskripsi, breadcrumb tidak aktif, dan tautan footer di atas latar Deep Navy.
 
 ### Secondary
-- **Sports Orange** (`#F05A28`): Aksen energi olahraga untuk tombol CTA utama (*Akses SI-MOMPO*), garis pembatas bawah hero/header/footer, garis aktif navigasi, dan sorotan metrik.
+- **Sports Orange** (`#F05A28`): Aksen energi olahraga untuk tombol CTA utama hero, garis pembatas bawah hero/header/footer, garis aktif navigasi, dan sorotan metrik.
 - **Accent Dark** (`#C94215`): Warna hover tombol aksen serta seri perunggu pada grafik prestasi.
 - **Accent Soft** (`#FFE5DB`) & **Accent Ink** (`#7A2306`): Pasangan latar dan teks *toned-down* untuk lencana kategori turnamen, keolahragaan, dan penanda aksi oranye.
 
@@ -256,7 +254,7 @@ Palet menggabungkan dominasi biru tua resmi dengan tiga aksen fungsional yang di
 ## Layout
 Tata letak memakai kontainer terpusat maksimal `1280px` (`max-w-7xl`) dengan padding horizontal adaptif: `20px` pada layar ponsel, `32px` pada breakpoint `sm` (`640px`), dan `48px` pada `lg` (`1024px`).
 
-- **Header Sticky:** Tinggi tetap `72px` (`h-18`) dengan logo di kiri, 7 tautan navigasi horizontal mulai `xl` (`1280px`), tombol CTA SI-MOMPO mulai `sm` (`640px`), dan tombol drawer menu di bawah `xl`.
+- **Header Sticky:** Tinggi tetap `72px` (`h-18`) dengan lambang resmi Kabupaten Sinjai (`public/images/logo.png`) di kiri, 10 tautan navigasi horizontal (`Beranda`, `Cabor`, `Atlet`, `Prestasi`, `Kepemudaan`, `Pembinaan`, `Sarana`, `Berita`, `Profil`, `Dokumen`) mulai `xl` (`1280px`, `gap-4 2xl:gap-5`), dan tombol drawer menu di bawah `xl`. Tidak ada tombol CTA eksternal ke SI-MOMPO karena SI-MOMPO merupakan aplikasi internal.
 - **Grid Beranda & Direktori:** Menggunakan CSS Grid 12 kolom untuk hero (`7/5`), grafik pasangan (`6/6` atau `7/5`), filter form responsif (`12` kolom), serta grid kartu 1–4 kolom (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-3/4`).
 - **Jarak Bagian:** Antara seksi utama memakai padding vertikal `40px`–`72px` dengan jarak kartu `16px`–`24px`.
 

@@ -67,7 +67,7 @@
 
                 <div class="lg:col-span-3 flex gap-2">
                     <x-button type="submit" variant="primary" class="flex-1">
-                        <span data-submit-label>Filter</span>
+                        <span data-submit-label>Terapkan Filter</span>
                     </x-button>
                     @if($filters['q'] !== '' || $filters['id_cabor'] > 0 || $filters['jk'] !== '')
                         <x-button :href="route('athletes.index')" variant="secondary">Reset</x-button>
@@ -86,7 +86,7 @@
                         $medals = $athlete['ringkasan_medali'] ?? [];
                         $genderLabel = ($athlete['jenis_kelamin'] ?? '') === 'P' ? 'Perempuan' : 'Laki-laki';
                     @endphp
-                    <x-card class="p-5 flex flex-col justify-between gap-4">
+                    <x-card class="p-4 sm:p-5 flex flex-col justify-between gap-4">
                         <div class="flex items-start gap-3.5">
                             @if(! empty($athlete['foto_url']))
                                 <img
@@ -118,21 +118,21 @@
                             </div>
                         </div>
 
-                        <dl class="grid grid-cols-4 gap-2 pt-3 border-t border-outline text-center">
-                            <div>
-                                <dt class="font-label text-[11px] uppercase text-ink-muted">Emas</dt>
+                        <dl class="grid grid-cols-4 gap-1 sm:gap-2 pt-3 border-t border-outline text-center">
+                            <div class="min-w-0">
+                                <dt class="font-label text-[11px] uppercase tracking-tight sm:tracking-normal text-ink-muted truncate">Emas</dt>
                                 <dd class="font-label text-sm font-bold text-gold-ink tabular-nums">{{ (int) ($medals['emas'] ?? 0) }}</dd>
                             </div>
-                            <div>
-                                <dt class="font-label text-[11px] uppercase text-ink-muted">Perak</dt>
+                            <div class="min-w-0">
+                                <dt class="font-label text-[11px] uppercase tracking-tight sm:tracking-normal text-ink-muted truncate">Perak</dt>
                                 <dd class="font-label text-sm font-bold text-ink tabular-nums">{{ (int) ($medals['perak'] ?? 0) }}</dd>
                             </div>
-                            <div>
-                                <dt class="font-label text-[11px] uppercase text-ink-muted">Perunggu</dt>
+                            <div class="min-w-0">
+                                <dt class="font-label text-[11px] uppercase tracking-tight sm:tracking-normal text-ink-muted truncate">Perunggu</dt>
                                 <dd class="font-label text-sm font-bold text-accent-ink tabular-nums">{{ (int) ($medals['perunggu'] ?? 0) }}</dd>
                             </div>
-                            <div>
-                                <dt class="font-label text-[11px] uppercase text-ink-muted">Event</dt>
+                            <div class="min-w-0">
+                                <dt class="font-label text-[11px] uppercase tracking-tight sm:tracking-normal text-ink-muted truncate">Event</dt>
                                 <dd class="font-label text-sm font-bold text-navy tabular-nums">{{ (int) ($medals['total_partisipasi'] ?? 0) }}</dd>
                             </div>
                         </dl>
@@ -144,9 +144,13 @@
         @else
             <x-empty-state
                 title="Data Atlet Tidak Ditemukan"
-                description="Belum ada atlet yang sesuai filter pencarian atau API SI-MOMPO sedang tidak terjangkau."
+                description="Belum ada atlet yang sesuai filter pencarian atau layanan data sedang tidak terjangkau."
                 icon="person_search"
-            />
+            >
+                @if($filters['q'] !== '' || $filters['id_cabor'] > 0 || $filters['jk'] !== '')
+                    <x-button :href="route('athletes.index')" variant="secondary">Reset Filter</x-button>
+                @endif
+            </x-empty-state>
         @endif
     </section>
 </x-layouts.app>

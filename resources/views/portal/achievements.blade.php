@@ -5,7 +5,7 @@
     :api-error="$apiError"
 >
     <x-page-header
-        badge="Capaian Prestasi • SI-MOMPO"
+        badge="Capaian Prestasi • Data Resmi"
         title="Rekam Jejak Prestasi & Perolehan Medali"
         description="Statistik agregat partisipasi dan capaian medali atlet Kabupaten Sinjai lintas tingkat kejuaraan, tahun pelaksanaan, dan cabang olahraga."
         breadcrumb="Prestasi Olahraga"
@@ -77,11 +77,11 @@
                         <table class="w-full text-left border-collapse text-sm">
                             <thead>
                                 <tr class="border-b-2 border-navy font-label text-xs uppercase text-ink-muted">
-                                    <th class="py-2.5 pr-3">Tingkat</th>
-                                    <th class="py-2.5 px-2 text-right">Emas</th>
-                                    <th class="py-2.5 px-2 text-right">Perak</th>
-                                    <th class="py-2.5 px-2 text-right">Perunggu</th>
-                                    <th class="py-2.5 pl-2 text-right">Event</th>
+                                    <th scope="col" class="py-2.5 pr-3">Tingkat</th>
+                                    <th scope="col" class="py-2.5 px-2 text-right">Emas</th>
+                                    <th scope="col" class="py-2.5 px-2 text-right">Perak</th>
+                                    <th scope="col" class="py-2.5 px-2 text-right">Perunggu</th>
+                                    <th scope="col" class="py-2.5 pl-2 text-right">Event</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-outline">
@@ -109,11 +109,11 @@
                         <table class="w-full text-left border-collapse text-sm">
                             <thead>
                                 <tr class="border-b-2 border-navy font-label text-xs uppercase text-ink-muted">
-                                    <th class="py-2.5 pr-3">Cabang Olahraga</th>
-                                    <th class="py-2.5 px-2 text-right">Emas</th>
-                                    <th class="py-2.5 px-2 text-right">Perak</th>
-                                    <th class="py-2.5 px-2 text-right">Perunggu</th>
-                                    <th class="py-2.5 pl-2 text-right">Partisipasi</th>
+                                    <th scope="col" class="py-2.5 pr-3">Cabang Olahraga</th>
+                                    <th scope="col" class="py-2.5 px-2 text-right">Emas</th>
+                                    <th scope="col" class="py-2.5 px-2 text-right">Perak</th>
+                                    <th scope="col" class="py-2.5 px-2 text-right">Perunggu</th>
+                                    <th scope="col" class="py-2.5 pl-2 text-right">Partisipasi</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-outline">

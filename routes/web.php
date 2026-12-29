@@ -1,12 +1,20 @@
 <?php
 
 use App\Http\Controllers\AchievementsController;
+use App\Http\Controllers\Admin\AuthController as AdminAuthController;
+use App\Http\Controllers\Admin\PageController as AdminPageController;
+use App\Http\Controllers\Admin\PostController as AdminPostController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AthletesDirectoryController;
 use App\Http\Controllers\CoachingController;
 use App\Http\Controllers\FacilitiesController;
+use App\Http\Controllers\PagesController;
 use App\Http\Controllers\PortalController;
+use App\Http\Controllers\PostsController;
 use App\Http\Controllers\SportsDirectoryController;
 use App\Http\Controllers\YouthOrganizationsController;
+use App\Models\Post;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PortalController::class, 'home'])->name('home');
@@ -16,3 +24,65 @@ Route::get('/prestasi-olahraga', [AchievementsController::class, 'index'])->name
 Route::get('/organisasi-kepemudaan', [YouthOrganizationsController::class, 'index'])->name('youth.index');
 Route::get('/pembinaan-olahraga', [CoachingController::class, 'index'])->name('coaching.index');
 Route::get('/sarana-prasarana', [FacilitiesController::class, 'index'])->name('facilities.index');
+Route::get('/berita', [PostsController::class, 'index'])->name('posts.index');
+Route::get('/berita/{post:slug}', [PostsController::class, 'show'])->name('posts.show');
+Route::get('/profil', [PagesController::class, 'profile'])->name('pages.profile');
+Route::get('/dokumen', [PagesController::class, 'documents'])->name('pages.documents');
+
+Route::get('/sitemap.xml', function (): Response {
+    $staticUrls = [
+        route('home'),
+        route('sports.index'),
+        route('athletes.index'),
+        route('achievements.index'),
+        route('youth.index'),
+        route('coaching.index'),
+        route('facilities.index'),
+        route('posts.index'),
+        route('pages.profile'),
+        route('pages.documents'),
+    ];
+
+    $posts = Post::query()
+        ->orderByDesc('published_at')
+        ->get(['slug', 'published_at', 'updated_at_source']);
+
+    return response()
+        ->view('sitemap', ['staticUrls' => $staticUrls, 'posts' => $posts])
+        ->header('Content-Type', 'application/xml; charset=UTF-8');
+})->name('sitemap');
+
+Route::middleware('guest')->prefix('admin')->group(function (): void {
+    Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AdminAuthController::class, 'login'])
+        ->middleware('throttle:5,1')
+        ->name('admin.login.store');
+});
+
+Route::middleware('auth')->prefix('admin')->name('admin.')->group(function (): void {
+    Route::redirect('/', '/admin/berita')->name('dashboard');
+    Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
+
+    Route::get('/berita', [AdminPostController::class, 'index'])->name('posts.index');
+    Route::get('/berita/tambah', [AdminPostController::class, 'create'])->name('posts.create');
+    Route::post('/berita', [AdminPostController::class, 'store'])->name('posts.store');
+    Route::get('/berita/{post:id}/edit', [AdminPostController::class, 'edit'])->name('posts.edit');
+    Route::put('/berita/{post:id}', [AdminPostController::class, 'update'])->name('posts.update');
+    Route::delete('/berita/{post:id}', [AdminPostController::class, 'destroy'])->name('posts.destroy');
+
+    Route::get('/halaman', [AdminPageController::class, 'index'])->name('pages.index');
+    Route::get('/halaman/tambah', [AdminPageController::class, 'create'])->name('pages.create');
+    Route::post('/halaman', [AdminPageController::class, 'store'])->name('pages.store');
+    Route::get('/halaman/{page:id}/edit', [AdminPageController::class, 'edit'])->name('pages.edit');
+    Route::put('/halaman/{page:id}', [AdminPageController::class, 'update'])->name('pages.update');
+    Route::delete('/halaman/{page:id}', [AdminPageController::class, 'destroy'])->name('pages.destroy');
+
+    Route::middleware('super_admin')->group(function (): void {
+        Route::get('/akun', [AdminUserController::class, 'index'])->name('users.index');
+        Route::get('/akun/tambah', [AdminUserController::class, 'create'])->name('users.create');
+        Route::post('/akun', [AdminUserController::class, 'store'])->name('users.store');
+        Route::get('/akun/{user:id}/edit', [AdminUserController::class, 'edit'])->name('users.edit');
+        Route::put('/akun/{user:id}', [AdminUserController::class, 'update'])->name('users.update');
+        Route::delete('/akun/{user:id}', [AdminUserController::class, 'destroy'])->name('users.destroy');
+    });
+});

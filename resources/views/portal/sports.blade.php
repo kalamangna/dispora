@@ -1,11 +1,11 @@
 <x-layouts.app
     title="Direktori Cabang Olahraga"
-    description="Daftar cabang olahraga binaan KONI dan NPCI Kabupaten Sinjai beserta jumlah atlet, pelatih, wasit, dan klub dari API SI-MOMPO."
+    description="Daftar cabang olahraga binaan KONI dan NPCI Kabupaten Sinjai beserta jumlah atlet, pelatih, wasit, dan klub dari basis data resmi Dispora Sinjai."
     :api-status="$apiStatus"
     :api-error="$apiError"
 >
     <x-page-header
-        badge="Keolahragaan • SI-MOMPO"
+        badge="Keolahragaan • Data Resmi"
         title="Direktori Cabang Olahraga & Klub Binaan"
         description="Rekap resmi cabang olahraga di bawah naungan KONI dan NPCI Kabupaten Sinjai beserta sebaran atlet, pelatih, wasit, dan klub."
         breadcrumb="Cabang Olahraga"
@@ -67,7 +67,7 @@
 
                 <div class="md:col-span-3 flex gap-2">
                     <x-button type="submit" variant="primary" class="flex-1">
-                        <span data-submit-label>Terapkan</span>
+                        <span data-submit-label>Terapkan Filter</span>
                     </x-button>
                     @if($search !== '' || $parentFilter !== '')
                         <x-button :href="route('sports.index')" variant="secondary">Reset</x-button>
@@ -82,29 +82,29 @@
                     @php
                         $isNpci = strtoupper((string) ($sport['kategori_induk'] ?? '')) === 'NPCI';
                     @endphp
-                    <x-card variant="top-rule" :rule="$isNpci ? 'green' : 'navy'" class="p-5 flex flex-col justify-between gap-4">
+                    <x-card variant="top-rule" :rule="$isNpci ? 'green' : 'navy'" class="p-4 sm:p-5 flex flex-col justify-between gap-4">
                         <div>
                             <div class="flex items-start justify-between gap-3">
                                 <h2 class="font-body text-lg font-bold text-navy leading-snug">{{ $sport['nama_cabor'] ?? '-' }}</h2>
                                 <x-badge :variant="$isNpci ? 'success' : 'info'">{{ $sport['kategori_induk'] ?? '-' }}</x-badge>
                             </div>
 
-                            <dl class="grid grid-cols-4 gap-2 mt-4 pt-4 border-t border-outline text-center">
+                            <dl class="grid grid-cols-4 gap-1.5 sm:gap-2 mt-4 pt-4 border-t border-outline text-center">
                                 <div>
-                                    <dt class="font-label text-xs uppercase text-ink-muted">Atlet</dt>
-                                    <dd class="font-label text-base font-bold text-navy tabular-nums mt-0.5">{{ number_format((int) ($sport['jumlah_atlet'] ?? 0), 0, ',', '.') }}</dd>
+                                    <dt class="font-label text-[11px] sm:text-xs uppercase text-ink-muted">Atlet</dt>
+                                    <dd class="font-label text-sm sm:text-base font-bold text-navy tabular-nums mt-0.5">{{ number_format((int) ($sport['jumlah_atlet'] ?? 0), 0, ',', '.') }}</dd>
                                 </div>
                                 <div>
-                                    <dt class="font-label text-xs uppercase text-ink-muted">Pelatih</dt>
-                                    <dd class="font-label text-base font-bold text-navy tabular-nums mt-0.5">{{ number_format((int) ($sport['jumlah_pelatih'] ?? 0), 0, ',', '.') }}</dd>
+                                    <dt class="font-label text-[11px] sm:text-xs uppercase text-ink-muted">Pelatih</dt>
+                                    <dd class="font-label text-sm sm:text-base font-bold text-navy tabular-nums mt-0.5">{{ number_format((int) ($sport['jumlah_pelatih'] ?? 0), 0, ',', '.') }}</dd>
                                 </div>
                                 <div>
-                                    <dt class="font-label text-xs uppercase text-ink-muted">Wasit</dt>
-                                    <dd class="font-label text-base font-bold text-navy tabular-nums mt-0.5">{{ number_format((int) ($sport['jumlah_wasit'] ?? 0), 0, ',', '.') }}</dd>
+                                    <dt class="font-label text-[11px] sm:text-xs uppercase text-ink-muted">Wasit</dt>
+                                    <dd class="font-label text-sm sm:text-base font-bold text-navy tabular-nums mt-0.5">{{ number_format((int) ($sport['jumlah_wasit'] ?? 0), 0, ',', '.') }}</dd>
                                 </div>
                                 <div>
-                                    <dt class="font-label text-xs uppercase text-ink-muted">Klub</dt>
-                                    <dd class="font-label text-base font-bold text-navy tabular-nums mt-0.5">{{ number_format((int) ($sport['jumlah_klub'] ?? 0), 0, ',', '.') }}</dd>
+                                    <dt class="font-label text-[11px] sm:text-xs uppercase text-ink-muted">Klub</dt>
+                                    <dd class="font-label text-sm sm:text-base font-bold text-navy tabular-nums mt-0.5">{{ number_format((int) ($sport['jumlah_klub'] ?? 0), 0, ',', '.') }}</dd>
                                 </div>
                             </dl>
                         </div>
@@ -112,14 +112,14 @@
                         <div class="pt-3 border-t border-outline flex items-center justify-between gap-2">
                             <a
                                 href="{{ route('athletes.index', ['id_cabor' => $sport['id_cabor'] ?? null]) }}"
-                                class="inline-flex items-center gap-1 font-body text-sm font-bold text-accent-dark hover:text-navy transition-colors"
+                                class="inline-flex items-center gap-1 min-h-11 font-body text-sm font-bold text-accent-dark hover:text-navy transition-colors"
                             >
                                 <span>Lihat Atlet</span>
                                 <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
                             </a>
                             <a
                                 href="{{ route('coaching.index', ['id_cabor' => $sport['id_cabor'] ?? null]) }}"
-                                class="font-body text-xs font-bold text-ink-muted hover:text-navy transition-colors"
+                                class="inline-flex items-center min-h-11 px-2 -mr-2 font-body text-xs font-bold text-ink-muted hover:text-navy transition-colors whitespace-nowrap"
                             >
                                 Pelatih &amp; Wasit
                             </a>
@@ -132,7 +132,11 @@
                 title="Cabang Olahraga Tidak Ditemukan"
                 description="Coba ubah kata kunci pencarian atau filter induk organisasi KONI/NPCI."
                 icon="search_off"
-            />
+            >
+                @if($search !== '' || $parentFilter !== '')
+                    <x-button :href="route('sports.index')" variant="secondary">Tampilkan Semua Cabor</x-button>
+                @endif
+            </x-empty-state>
         @endif
     </section>
 </x-layouts.app>

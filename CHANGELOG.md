@@ -2,6 +2,36 @@
 
 Semua perubahan penting pada portal publik Dinas Pemuda dan Olahraga Kabupaten Sinjai dicatat di berkas ini. Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan penomoran versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-29
+
+### Ditambahkan
+- Tabel `posts` dan `pages` (`database/migrations/2026_12_29_101800_create_posts_table.php`, `database/migrations/2026_12_29_101801_create_pages_table.php`), model `Post` dan `Page`, serta sanitasi HTML `App\Support\HtmlSanitizer`.
+- Perintah `php artisan wp:import` (`app/Console/Commands/ImportWordPressContent.php`) untuk mengimpor 61 berita (`2022–2026`) dan 4 halaman profil/dokumen dari `database/seeders/data/wordpress-content.json` secara idempoten dengan fallback gambar utama dari `<img>` pertama dalam konten.
+- Rute publik `/berita`, `/berita/{post:slug}`, `/profil`, `/dokumen`, dan `/sitemap.xml` beserta controller dan tampilan Blade, serta bagian berita terbaru pada beranda.
+- Aset lokal resmi di `public/images/` (`logo.png`, `meta.png`, `kadispora.jpg`, `bupati_wakil_sinjai.png` yang dikompresi), 92 gambar berita di `public/images/posts/`, dan 2 PDF arsip di `public/documents/` (`2021-LKJ-Dispora.pdf`, `SK-PA-2022.pdf`).
+- Komponen reusable `resources/views/components/leadership-section.blade.php` yang menampilkan pimpinan daerah Kabupaten Sinjai dan Kepala Dinas Pemuda dan Olahraga dengan penulisan gelar sesuai EYD V.
+- Panel admin Blade dua peran (`super_admin` dan `admin`) tanpa dependensi baru: login berbasis `username` (`/admin/login` dengan throttle `5,1`), CRUD berita (`/admin/berita` dengan upload gambar utama bervalidasi MIME ke `public/images/posts/`), CRUD halaman (`/admin/halaman`), dan CRUD akun pengelola (`/admin/akun`, dilindungi middleware `EnsureSuperAdmin`).
+- Migrasi `2026_12_29_111700_add_username_and_role_to_users_table.php` dan `2026_12_29_112100_drop_email_from_users_table.php`, serta perintah interaktif `php artisan admin:create`.
+- Pengujian unit dan fitur `tests/Unit/HtmlSanitizerTest.php`, `tests/Feature/ContentPagesTest.php`, dan `tests/Feature/AdminPanelTest.php`.
+
+### Diubah
+- Branding header, footer, favicon, `apple-touch-icon`, dan gambar berbagi sosial default (`og:image`, `twitter:image`) kini memakai `public/images/logo.png` dan `public/images/meta.png` dengan URL absolut.
+- Navigasi utama dirapikan menjadi 10 tautan (`Beranda`, `Cabor`, `Atlet`, `Prestasi`, `Kepemudaan`, `Pembinaan`, `Sarana`, `Berita`, `Profil`, `Dokumen`) tanpa tombol CTA eksternal maupun tautan publik ke aplikasi internal SI-MOMPO.
+- Seluruh sebutan teks `SI-MOMPO` pada antarmuka publik (`resources/views/`) diganti istilah umum seperti `Data Resmi`, `layanan data`, dan `basis data resmi Dispora Sinjai`.
+- Tampilan pagination pada `/berita` dan `/admin/berita` disatukan memakai komponen `<x-pagination>` berbahasa Indonesia (`min-h-11`).
+- Konfigurasi metadata diperluas dengan canonical paginasi (`?page=N`), `og:image:alt`, `twitter:image:alt`, timestamp artikel (`article:published_time`, `article:modified_time`), JSON-LD `NewsArticle` dan `GovernmentOrganization`, serta `Disallow: /admin/` dan `Sitemap:` di `public/robots.txt`.
+- Responsivitas ditingkatkan pada kartu KPI beranda (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-4`), grid nama pimpinan (`grid-cols-1 sm:grid-cols-2`), `stat-card` (`text-2xl sm:text-3xl lg:text-4xl`), strip filter horizontal di ponsel, target sentuh `min-h-11`, `viewport-fit=cover` dengan safe-area inset bottom, header dan tabel admin pada layar `320px`.
+- Dialog konfirmasi hapus di panel admin menyebut nama objek nyata dengan `Illuminate\Support\Js::from()`, dan pesan empty state publik bebas dari jargon CLI `wp:import`.
+- Dokumentasi `PRODUCT.md`, `DESIGN.md`, `.impeccable/design.json`, dan `README.md` disinkronkan dengan fitur berita, panel admin, aset resmi, dan gaya penulisan lugas.
+
+### Diperbaiki
+- Penanganan kunci opsional `published_at` pada `Admin\PostController` (`store` dan `update`) agar tidak melempar `Undefined array key "published_at"` saat kolom dikosongkan.
+- Penambahan aturan `.bg-navy :focus-visible { outline-color: #FFFFFF; }` di `resources/css/app.css` agar cincin fokus keyboard tetap terlihat di atas latar Deep Navy.
+- Perbaikan semantik aksesibilitas dengan mengganti `<div role="navigation">` pada filter fasilitas menjadi `<nav>` ber-`aria-current="page"`, serta menambahkan `scope="col"` pada 28 elemen `<th>` di 6 tampilan tabel.
+- Penambahan fallback gambar `data-fallback-initials` pada kartu dan halaman detail berita saat berkas gambar gagal dimuat.
+- Penghapusan tautan arsip rusak `?page_id=1304` pada halaman `dokumen-publik-2024` dan konversi dua PNG besar di `public/images/posts/` menjadi JPG terkompresi (hemat sekitar 740 KB).
+- Penghapusan berkas `public/hot` yang tertinggal agar aplikasi tidak memuat aset dari port Vite dev server.
+
 ## [0.1.0] - 2026-12-29
 
 ### Ditambahkan

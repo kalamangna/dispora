@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Post;
 use App\Services\SimompoClient;
 use Illuminate\View\View;
 
@@ -55,6 +56,12 @@ class PortalController extends Controller
             ];
         }
 
+        $latestPosts = Post::query()
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->limit(3)
+            ->get();
+
         $apiError = $statsResult['error'] ?? $sportsResult['error'] ?? $facilitiesResult['error'] ?? $padResult['error'];
 
         return view('portal.home', [
@@ -63,6 +70,7 @@ class PortalController extends Controller
             'topSports' => $topSports,
             'previewFacilities' => $previewFacilities,
             'padChart' => $padChart,
+            'latestPosts' => $latestPosts,
             'apiStatus' => $statsResult['ok'],
             'apiError' => $apiError,
         ]);

@@ -5,7 +5,7 @@
     :api-error="$apiError"
 >
     <x-page-header
-        badge="Kepemudaan • SI-MOMPO"
+        badge="Kepemudaan • Data Resmi"
         title="Organisasi Kepemudaan & Partisipasi Komunitas"
         description="Pemetaan organisasi kepemudaan (OKP) aktif, rekap kegiatan tahunan, serta agenda pemberdayaan generasi muda di Kabupaten Sinjai."
         breadcrumb="Organisasi Kepemudaan"
@@ -21,7 +21,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
             <x-card class="lg:col-span-7 p-6">
                 <h2 class="font-headline text-2xl font-bold text-navy mb-1">Kegiatan OKP per Tahun</h2>
-                <p class="font-body text-xs text-ink-muted mb-4">Perkembangan jumlah kegiatan kepemudaan yang tercatat pada basis data SI-MOMPO.</p>
+                <p class="font-body text-xs text-ink-muted mb-4">Perkembangan jumlah kegiatan kepemudaan yang tercatat pada basis data Dispora Sinjai.</p>
                 @if($activityChart)
                     <div class="relative h-64 w-full">
                         <canvas

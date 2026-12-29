@@ -193,8 +193,8 @@
       "name": "Accent CTA Button",
       "kind": "button",
       "refersTo": "button-accent",
-      "description": "Aksi utama berenergi tinggi seperti tautan ke SI-MOMPO dan CTA hero.",
-      "html": "<button type=\"button\" class=\"ds-btn-accent\">Akses SI-MOMPO</button>",
+      "description": "Aksi utama berenergi tinggi pada hero dan sorotan CTA dalam portal.",
+      "html": "<button type=\"button\" class=\"ds-btn-accent\">Jelajahi Data Olahraga</button>",
       "css": ".ds-btn-accent { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border: 0; border-radius: 4px; background: #F05A28; color: #101F3C; font-family: Lato, system-ui, sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; transition: background-color 150ms ease-out, color 150ms ease-out; } .ds-btn-accent:hover { background: #C94215; color: #FFFFFF; } .ds-btn-accent:active { background: #96300E; color: #FFFFFF; } .ds-btn-accent:focus-visible { outline: 2px solid #F05A28; outline-offset: 2px; }"
     },
     {
@@ -233,8 +233,8 @@
       "name": "Primary Navigation",
       "kind": "nav",
       "refersTo": "button-primary",
-      "description": "Bar navigasi sticky dengan emblem Dispora Sinjai dan penanda aktif garis bawah Sports Orange.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Contoh Navigasi\"><span class=\"ds-brand\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 40 40\" fill=\"none\" aria-hidden=\"true\"><rect width=\"40\" height=\"40\" rx=\"4\" fill=\"#101F3C\"/><path d=\"M8 29L17 12L23 22L27 16L32 29H8Z\" fill=\"#1D7659\"/><circle cx=\"29\" cy=\"11\" r=\"2.5\" fill=\"#E7AE3E\"/><path d=\"M8 32H32\" stroke=\"#F05A28\" stroke-width=\"2.5\"/></svg><span>DISPORA SINJAI</span></span><div class=\"ds-nav-links\"><a href=\"#beranda\" class=\"ds-nav-link ds-nav-active\">Beranda</a><a href=\"#cabor\" class=\"ds-nav-link\">Cabor</a><a href=\"#atlet\" class=\"ds-nav-link\">Atlet</a></div></nav>",
+      "description": "Bar navigasi sticky dengan lambang resmi Kabupaten Sinjai dan penanda aktif garis bawah Sports Orange.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Contoh Navigasi\"><span class=\"ds-brand\"><img src=\"/images/logo.png\" alt=\"Lambang Pemerintah Kabupaten Sinjai\" width=\"32\" height=\"32\"><span>DISPORA SINJAI</span></span><div class=\"ds-nav-links\"><a href=\"#beranda\" class=\"ds-nav-link ds-nav-active\">Beranda</a><a href=\"#cabor\" class=\"ds-nav-link\">Cabor</a><a href=\"#atlet\" class=\"ds-nav-link\">Atlet</a><a href=\"#berita\" class=\"ds-nav-link\">Berita</a></div></nav>",
       "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; padding: 0 20px; border-bottom: 1px solid #CBD5E1; background: #FFFFFF; } .ds-brand { display: inline-flex; align-items: center; gap: 10px; font-family: 'Crimson Pro', Georgia, serif; font-size: 18px; font-weight: 700; color: #101F3C; } .ds-nav-links { display: flex; align-items: center; gap: 20px; } .ds-nav-link { padding-bottom: 4px; border-bottom: 2px solid transparent; color: #475569; font-family: Lato, system-ui, sans-serif; font-size: 14px; font-weight: 700; text-decoration: none; } .ds-nav-link:hover { color: #101F3C; border-bottom-color: #64748B; } .ds-nav-active { color: #101F3C; border-bottom-color: #F05A28; } .ds-nav-link:focus-visible { outline: 2px solid #101F3C; outline-offset: 2px; }"
     }
   ],

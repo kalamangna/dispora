@@ -1,6 +1,6 @@
 <x-layouts.app
     title="Pembinaan Olahraga & TC"
-    description="Informasi program pemusatan latihan (TC) serta direktori publik pelatih dan wasit berlisensi Kabupaten Sinjai dari API SI-MOMPO."
+    description="Informasi program pemusatan latihan (TC) serta direktori publik pelatih dan wasit berlisensi Kabupaten Sinjai dari basis data resmi Dispora Sinjai."
     :api-status="$apiStatus"
     :api-error="$apiError"
 >
@@ -42,21 +42,21 @@
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
                 <div>
                     <h2 class="font-headline text-3xl font-bold text-navy">Direktori Publik Pelatih &amp; Wasit</h2>
-                    <p class="font-body text-sm text-ink-muted mt-1">Data lisensi bersumber langsung dari API SI-MOMPO.</p>
+                    <p class="font-body text-sm text-ink-muted mt-1">Data lisensi bersumber langsung dari basis data resmi Dispora Sinjai.</p>
                 </div>
 
-                <nav class="inline-flex rounded border border-outline bg-white p-1" aria-label="Pilih peran tenaga keolahragaan">
+                <nav class="flex sm:inline-flex w-full sm:w-auto rounded border border-outline bg-white p-1" aria-label="Pilih peran tenaga keolahragaan">
                     <a
                         href="{{ route('coaching.index', array_merge(request()->except('page'), ['peran' => 'pelatih'])) }}"
                         @if($role === 'pelatih') aria-current="page" @endif
-                        class="inline-flex items-center justify-center min-h-11 px-4 rounded-sm font-body text-sm font-bold transition-colors {{ $role === 'pelatih' ? 'bg-navy text-white' : 'text-ink-muted hover:text-navy' }}"
+                        class="flex-1 sm:flex-none inline-flex items-center justify-center min-h-11 px-4 rounded-sm font-body text-sm font-bold transition-colors {{ $role === 'pelatih' ? 'bg-navy text-white' : 'text-ink-muted hover:text-navy' }}"
                     >
                         Pelatih
                     </a>
                     <a
                         href="{{ route('coaching.index', array_merge(request()->except('page'), ['peran' => 'wasit'])) }}"
                         @if($role === 'wasit') aria-current="page" @endif
-                        class="inline-flex items-center justify-center min-h-11 px-4 rounded-sm font-body text-sm font-bold transition-colors {{ $role === 'wasit' ? 'bg-navy text-white' : 'text-ink-muted hover:text-navy' }}"
+                        class="flex-1 sm:flex-none inline-flex items-center justify-center min-h-11 px-4 rounded-sm font-body text-sm font-bold transition-colors {{ $role === 'wasit' ? 'bg-navy text-white' : 'text-ink-muted hover:text-navy' }}"
                     >
                         Wasit
                     </a>
@@ -110,7 +110,7 @@
 
                     <div class="lg:col-span-3 flex gap-2">
                         <x-button type="submit" variant="primary" class="flex-1">
-                            <span data-submit-label>Filter</span>
+                            <span data-submit-label>Terapkan Filter</span>
                         </x-button>
                         @if($filters['q'] !== '' || $filters['id_cabor'] > 0 || $filters['jk'] !== '')
                             <x-button :href="route('coaching.index', ['peran' => $role])" variant="secondary">Reset</x-button>
@@ -197,7 +197,11 @@
                     :title="'Data '.ucfirst($role).' Tidak Ditemukan'"
                     description="Silakan ubah kata kunci pencarian atau pilih cabang olahraga lainnya."
                     icon="badge"
-                />
+                >
+                    @if($filters['q'] !== '' || $filters['id_cabor'] > 0 || $filters['jk'] !== '')
+                        <x-button :href="route('coaching.index', ['peran' => $role])" variant="secondary">Reset Filter</x-button>
+                    @endif
+                </x-empty-state>
             @endif
         </div>
     </section>
