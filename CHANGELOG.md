@@ -2,6 +2,21 @@
 
 Semua perubahan penting pada portal publik Dinas Pemuda dan Olahraga Kabupaten Sinjai dicatat di berkas ini. Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan penomoran versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [0.3.1] - 2026-12-29
+
+### Ditambahkan
+- Perintah `php artisan posts:prune-images` (`app/Console/Commands/PruneUnusedPostImages.php`) untuk mencari atau menghapus gambar yatim di `public/images/posts/` (mode default dry-run, `--delete` untuk hapus permanen, `--min-age=24` jam untuk melindungi unggahan aktif di editor Quill).
+
+### Diubah
+- Gambar berbagi sosial default `public/images/meta.png` diperbarui menjadi desain ringkas `1200×630` (`192 KB`) menampilkan logo Kabupaten Sinjai, judul Dinas Pemuda dan Olahraga Kabupaten Sinjai, domain `dispora.sinjaikab.go.id`, dan foto resmi Kepala Dinas (`Dr. Mansyur, S.Pd., M.Si.`).
+- Layout publik `resources/views/components/layouts/app.blade.php` menambahkan parameter `?v={filemtime}` pada `meta.png` default, memperbarui `og:image:alt` serta dimensi `1200×630`, dan mendeteksi otomatis `og:image:type`, `og:image:width`, serta `og:image:height` untuk gambar berita lokal.
+- JSON-LD `NewsArticle` (`resources/views/portal/posts/show.blade.php`) menambahkan `author` dan `mainEntityOfPage` berbentuk objek `WebPage`; JSON-LD `GovernmentOrganization` (`resources/views/portal/home.blade.php`) menyertakan `telephone`, `email`, dan `sameAs` dari `SiteSetting`.
+- Deskripsi meta pada `resources/views/portal/sports.blade.php` dan `resources/views/portal/coaching.blade.php` dipersingkat agar tidak mengulang frasa sumber data.
+
+### Diperbaiki
+- Deskripsi meta dan JSON-LD pada detail berita kini memakai `HtmlSanitizer::excerpt(..., 155)` dengan fallback ke isi berita lalu judul berita sehingga 2 berita tanpa teks deskripsi tidak menghasilkan meta kosong dan 57 ringkasan panjang tidak melebihi batas.
+- Tag `canonical` pada `resources/views/components/layouts/app.blade.php` kini hanya menambahkan `?page=N` bila tidak ada query filter lain yang aktif.
+
 ## [0.3.0] - 2026-12-29
 
 ### Ditambahkan

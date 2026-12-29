@@ -1,6 +1,6 @@
 <x-layouts.app
     title="Cabang Olahraga"
-    description="Daftar cabang olahraga binaan KONI dan NPCI Kabupaten Sinjai beserta jumlah atlet, pelatih, wasit, dan klub dari basis data resmi Dispora Sinjai."
+    description="Daftar cabang olahraga binaan KONI dan NPCI Kabupaten Sinjai beserta jumlah atlet, pelatih, wasit, dan klub."
     :api-status="$apiStatus"
     :api-error="$apiError"
 >

@@ -16,6 +16,25 @@
             'addressCountry' => 'ID',
         ],
     ];
+
+    if (($settings['contact_phone'] ?? '') !== '') {
+        $orgSchema['telephone'] = $settings['contact_phone'];
+    }
+
+    if (($settings['contact_email'] ?? '') !== '') {
+        $orgSchema['email'] = $settings['contact_email'];
+    }
+
+    $sameAs = [];
+    foreach (array_keys(\App\Models\SiteSetting::SOCIAL_PLATFORMS) as $socialKey) {
+        $safeUrl = \App\Models\SiteSetting::safeUrl($settings[$socialKey] ?? null);
+        if ($safeUrl !== null) {
+            $sameAs[] = $safeUrl;
+        }
+    }
+    if ($sameAs !== []) {
+        $orgSchema['sameAs'] = $sameAs;
+    }
 @endphp
 
 <x-layouts.app

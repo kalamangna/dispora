@@ -49,17 +49,41 @@
         : "{$title} | Dispora Sinjai";
 
     $currentPageNum = max(1, (int) request()->query('page', 1));
-    $canonicalUrl = $currentPageNum > 1
+    $hasFilterQuery = collect(request()->query())
+        ->except('page')
+        ->filter(fn ($value) => is_string($value) ? trim($value) !== '' : ! empty($value))
+        ->isNotEmpty();
+    $canonicalUrl = (! $hasFilterQuery && $currentPageNum > 1)
         ? url()->current().'?page='.$currentPageNum
         : url()->current();
     $isDefaultOgImage = empty($ogImage);
+    $defaultMetaPath = public_path('images/meta.png');
+    $defaultMetaVersion = is_file($defaultMetaPath) ? '?v='.filemtime($defaultMetaPath) : '';
     $socialImage = match (true) {
-        $isDefaultOgImage => asset('images/meta.png'),
+        $isDefaultOgImage => asset('images/meta.png').$defaultMetaVersion,
         str_starts_with($ogImage, 'http://') || str_starts_with($ogImage, 'https://') => $ogImage,
         default => url($ogImage),
     };
+    $socialImageWidth = null;
+    $socialImageHeight = null;
+    $socialImageMime = null;
+    if ($isDefaultOgImage) {
+        $socialImageWidth = 1200;
+        $socialImageHeight = 630;
+        $socialImageMime = 'image/png';
+    } elseif (str_starts_with($ogImage, '/') && ! str_starts_with($ogImage, '//') && ! str_contains($ogImage, '..')) {
+        $localImagePath = public_path(ltrim($ogImage, '/'));
+        if (is_file($localImagePath)) {
+            $imageInfo = @getimagesize($localImagePath);
+            if (is_array($imageInfo)) {
+                $socialImageWidth = $imageInfo[0] ?? null;
+                $socialImageHeight = $imageInfo[1] ?? null;
+                $socialImageMime = $imageInfo['mime'] ?? null;
+            }
+        }
+    }
     $socialImageAlt = $ogImageAlt ?? ($isDefaultOgImage
-        ? 'Lambang Pemerintah Kabupaten Sinjai, Dinas Pemuda dan Olahraga'
+        ? 'Dinas Pemuda dan Olahraga Kabupaten Sinjai, Dr. Mansyur, S.Pd., M.Si. (Kepala Dinas)'
         : $title);
     $logoUrl = asset('images/logo.png');
 
@@ -112,9 +136,12 @@
     <meta property="og:description" content="{{ $description }}">
     <meta property="og:url" content="{{ $canonicalUrl }}">
     <meta property="og:image" content="{{ $socialImage }}">
-    @if($isDefaultOgImage)
-        <meta property="og:image:width" content="1640">
-        <meta property="og:image:height" content="924">
+    @if($socialImageMime)
+        <meta property="og:image:type" content="{{ $socialImageMime }}">
+    @endif
+    @if($socialImageWidth && $socialImageHeight)
+        <meta property="og:image:width" content="{{ $socialImageWidth }}">
+        <meta property="og:image:height" content="{{ $socialImageHeight }}">
     @endif
     <meta property="og:image:alt" content="{{ $socialImageAlt }}">
     <meta property="og:site_name" content="Dispora Kabupaten Sinjai">

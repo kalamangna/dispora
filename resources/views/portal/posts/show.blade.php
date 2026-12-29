@@ -3,13 +3,26 @@
         ? (str_starts_with($post->featured_image, 'http') ? $post->featured_image : url($post->featured_image))
         : asset('images/meta.png');
 
+    $rawExcerpt = trim((string) $post->excerpt);
+    $metaDescription = \App\Support\HtmlSanitizer::excerpt($rawExcerpt !== '' ? $rawExcerpt : (string) $post->body, 155);
+    if ($metaDescription === '') {
+        $metaDescription = $post->title;
+    }
+
     $articleSchema = [
         '@context' => 'https://schema.org',
         '@type' => 'NewsArticle',
         'headline' => $post->title,
-        'description' => $post->excerpt ?? $post->title,
+        'description' => $metaDescription,
         'image' => [$articleImage],
-        'mainEntityOfPage' => url()->current(),
+        'mainEntityOfPage' => [
+            '@type' => 'WebPage',
+            '@id' => route('posts.show', $post),
+        ],
+        'author' => [
+            '@type' => 'Organization',
+            'name' => 'Dinas Pemuda dan Olahraga Kabupaten Sinjai',
+        ],
         'publisher' => [
             '@type' => 'GovernmentOrganization',
             'name' => 'Dinas Pemuda dan Olahraga Kabupaten Sinjai',
@@ -37,7 +50,7 @@
 
 <x-layouts.app
     :title="$post->title"
-    :description="$post->excerpt ?? $post->title"
+    :description="$metaDescription"
     :og-image="$post->featured_image"
     :og-image-alt="$post->title"
     og-type="article"

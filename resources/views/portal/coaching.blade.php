@@ -1,6 +1,6 @@
 <x-layouts.app
     title="Pembinaan Olahraga & TC"
-    description="Informasi program pemusatan latihan (TC) serta direktori publik pelatih dan wasit berlisensi Kabupaten Sinjai dari basis data resmi Dispora Sinjai."
+    description="Program pemusatan latihan (TC) serta direktori publik pelatih dan wasit berlisensi Kabupaten Sinjai."
     :api-status="$apiStatus"
     :api-error="$apiError"
 >
