@@ -5,25 +5,24 @@
     :api-error="$apiError"
 >
     <x-page-header
-        badge="Kepemudaan • Data Resmi"
         title="Organisasi Kepemudaan & Partisipasi Komunitas"
         description="Pemetaan organisasi kepemudaan (OKP) aktif, rekap kegiatan tahunan, serta agenda pemberdayaan generasi muda di Kabupaten Sinjai."
         breadcrumb="Organisasi Kepemudaan"
     />
 
-    <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+    <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-10">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-8">
             <x-stat-card label="Total OKP Terdaftar" :value="number_format($totalOkp, 0, ',', '.')" rule="green" />
             <x-stat-card label="Total Kegiatan OKP" :value="number_format($totalActivities, 0, ',', '.')" rule="navy" />
             <x-stat-card label="Anggota OKP Terdata" :value="number_format($memberCount, 0, ',', '.')" rule="accent" />
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
-            <x-card class="lg:col-span-7 p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 mb-8 sm:mb-10">
+            <x-card class="lg:col-span-7 p-4 sm:p-6">
                 <h2 class="font-headline text-2xl font-bold text-navy mb-1">Kegiatan OKP per Tahun</h2>
                 <p class="font-body text-xs text-ink-muted mb-4">Perkembangan jumlah kegiatan kepemudaan yang tercatat pada basis data Dispora Sinjai.</p>
                 @if($activityChart)
-                    <div class="relative h-64 w-full">
+                    <div class="relative h-56 sm:h-64 w-full">
                         <canvas
                             aria-label="Grafik jumlah kegiatan OKP per tahun"
                             role="img"
@@ -31,11 +30,11 @@
                         ></canvas>
                     </div>
                 @else
-                    <x-empty-state title="Grafik Kegiatan Belum Tersedia" icon="bar_chart" />
+                    <x-empty-state title="Grafik Kegiatan Belum Tersedia" description="Data kegiatan OKP per tahun sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="bar_chart" />
                 @endif
             </x-card>
 
-            <x-card class="lg:col-span-5 p-6">
+            <x-card class="lg:col-span-5 p-4 sm:p-6">
                 <h2 class="font-headline text-2xl font-bold text-navy mb-4">Distribusi Jenis OKP</h2>
                 @if(count($byType) > 0)
                     <ul class="divide-y divide-outline">
@@ -47,7 +46,7 @@
                         @endforeach
                     </ul>
                 @else
-                    <x-empty-state title="Data Jenis OKP Belum Tersedia" icon="groups" />
+                    <x-empty-state title="Data Jenis OKP Belum Tersedia" description="Sebaran jenis organisasi kepemudaan sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="groups" />
                 @endif
 
                 @if(count($activitiesByYear) > 0)
@@ -74,22 +73,18 @@
                         alt="Pemuda Kabupaten Sinjai dalam diskusi program kepemudaan"
                         width="960"
                         height="717"
-                        class="w-full h-72 object-cover"
+                        class="w-full h-56 sm:h-72 object-cover"
                         loading="lazy"
                     >
                 </div>
             </div>
 
             <div class="lg:col-span-7 flex flex-col gap-4">
-                <div>
-                    <x-badge variant="success">Program Pemberdayaan</x-badge>
-                    <h2 class="font-headline text-3xl font-bold text-navy mt-2">Agenda Strategis Pemuda Sinjai</h2>
-                </div>
+                <h2 class="font-headline text-3xl font-bold text-navy">Agenda Strategis Pemuda Sinjai</h2>
                 <div class="grid grid-cols-1 gap-4">
                     @foreach($programs as $program)
-                        <x-card variant="top-rule" rule="green" class="p-5">
-                            <span class="font-label text-xs font-semibold uppercase tracking-wide text-sinjai-green-ink">{{ $program['badge'] }}</span>
-                            <h3 class="font-body text-lg font-bold text-navy mt-1">{{ $program['title'] }}</h3>
+                        <x-card variant="top-rule" rule="green" class="p-4 sm:p-5">
+                            <h3 class="font-body text-lg font-bold text-navy">{{ $program['title'] }}</h3>
                             <p class="font-body text-sm text-ink-muted mt-1">{{ $program['description'] }}</p>
                         </x-card>
                     @endforeach

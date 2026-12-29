@@ -4,7 +4,7 @@
     'icon' => 'inventory_2',
 ])
 
-<div {{ $attributes->merge(['class' => 'bg-white border border-outline rounded-md p-8 sm:p-10 text-center flex flex-col items-center gap-3']) }}>
+<div {{ $attributes->merge(['class' => 'bg-white border border-outline rounded-md p-6 sm:p-10 text-center flex flex-col items-center gap-3']) }}>
     <span class="inline-flex items-center justify-center w-12 h-12 rounded bg-surface-low text-navy" aria-hidden="true">
         <span class="material-symbols-outlined text-2xl">{{ $icon }}</span>
     </span>

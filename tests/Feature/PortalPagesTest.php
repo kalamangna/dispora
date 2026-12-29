@@ -322,7 +322,7 @@ class PortalPagesTest extends TestCase
 
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('Koneksi layanan data belum dikonfigurasi pada server.');
+            ->assertSee('Data statistik dan direktori langsung belum tersedia sementara.');
 
         config()->set('services.simompo.api_key', 'test-key');
         Http::fake([
@@ -331,6 +331,6 @@ class PortalPagesTest extends TestCase
 
         $this->get(route('athletes.index'))
             ->assertOk()
-            ->assertSee('Sebagian data langsung sedang tidak terjangkau.');
+            ->assertSee('Sebagian data langsung sedang tidak tersedia.');
     }
 }

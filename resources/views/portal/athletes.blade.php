@@ -5,13 +5,12 @@
     :api-error="$apiError"
 >
     <x-page-header
-        badge="Direktori Publik • Privasi Terjaga"
         title="Direktori Atlet Kabupaten Sinjai"
         description="Daftar atlet terdata berdasarkan cabang olahraga beserta ringkasan medali. Tidak menampilkan NIK, alamat, kontak, atau tanggal lahir."
         breadcrumb="Direktori Atlet"
     />
 
-    <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10">
+    <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-10">
         @if($uniqueAthletes !== null && isset($pagination['total']))
             <div class="mb-6 p-4 rounded-md bg-surface-mid border border-outline flex items-start gap-3">
                 <span class="material-symbols-outlined text-navy text-xl shrink-0 mt-0.5" aria-hidden="true">info</span>
@@ -31,8 +30,9 @@
                         name="q"
                         type="search"
                         value="{{ $filters['q'] }}"
-                        placeholder="Masukkan nama atlet..."
-                        class="w-full min-h-11 px-3 rounded border border-outline bg-white text-sm text-ink focus:border-navy focus:ring-0"
+                        placeholder="Contoh: Andi, Ahmad, Nur"
+                        enterkeyhint="search"
+                        class="w-full min-h-11 px-3 rounded border border-outline bg-white text-base sm:text-sm text-ink focus:border-navy focus:ring-0"
                     >
                 </div>
 
@@ -41,7 +41,7 @@
                     <select
                         id="id_cabor"
                         name="id_cabor"
-                        class="w-full min-h-11 px-3 rounded border border-outline bg-white text-sm text-ink focus:border-navy focus:ring-0"
+                        class="w-full min-h-11 px-3 rounded border border-outline bg-white text-base sm:text-sm text-ink focus:border-navy focus:ring-0"
                     >
                         <option value="">Semua Cabang Olahraga</option>
                         @foreach($sports as $sport)
@@ -57,7 +57,7 @@
                     <select
                         id="jk"
                         name="jk"
-                        class="w-full min-h-11 px-3 rounded border border-outline bg-white text-sm text-ink focus:border-navy focus:ring-0"
+                        class="w-full min-h-11 px-3 rounded border border-outline bg-white text-base sm:text-sm text-ink focus:border-navy focus:ring-0"
                     >
                         <option value="">Semua</option>
                         <option value="L" @selected($filters['jk'] === 'L')>Laki-laki</option>
@@ -142,12 +142,19 @@
 
             <x-pagination :pagination="$pagination" />
         @else
+            @php
+                $hasFilter = $filters['q'] !== '' || $filters['id_cabor'] > 0 || $filters['jk'] !== '';
+                $emptyTitle = $hasFilter ? 'Atlet Tidak Ditemukan' : 'Data Atlet Belum Tersedia';
+                $emptyDescription = $hasFilter
+                    ? 'Tidak ada atlet yang cocok dengan filter saat ini. Ubah kata kunci atau reset filter.'
+                    : 'Daftar atlet sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi.';
+            @endphp
             <x-empty-state
-                title="Data Atlet Tidak Ditemukan"
-                description="Belum ada atlet yang sesuai filter pencarian atau layanan data sedang tidak terjangkau."
+                :title="$emptyTitle"
+                :description="$emptyDescription"
                 icon="person_search"
             >
-                @if($filters['q'] !== '' || $filters['id_cabor'] > 0 || $filters['jk'] !== '')
+                @if($hasFilter)
                     <x-button :href="route('athletes.index')" variant="secondary">Reset Filter</x-button>
                 @endif
             </x-empty-state>

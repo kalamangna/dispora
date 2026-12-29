@@ -3,7 +3,7 @@
 ])
 
 @php
-    $pageTitle = "{$title} — Admin Dispora Sinjai";
+    $pageTitle = "{$title} | Admin Dispora Sinjai";
     $logoUrl = asset('images/logo.png');
     $navItems = [
         ['label' => 'Berita', 'route' => 'admin.posts.index', 'match' => 'admin.posts.*'],
@@ -38,26 +38,26 @@
     </a>
 
     @auth
-        <header class="sticky top-0 z-40 bg-navy text-white border-b-4 border-accent">
-            <div class="max-w-7xl mx-auto px-3 sm:px-8 lg:px-12 h-18 flex items-center justify-between gap-2 sm:gap-4">
+        <header class="sticky top-0 z-40 bg-navy text-white border-b-4 border-accent pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-16 sm:h-18 flex items-center justify-between gap-3 sm:gap-4">
                 <div class="flex items-center gap-3 sm:gap-6 min-w-0">
-                    <a href="{{ route('admin.posts.index') }}" class="flex items-center gap-3 shrink-0 rounded">
+                    <a href="{{ route('admin.posts.index') }}" class="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink rounded">
                         <div class="w-9 h-9 rounded bg-white p-1 flex items-center justify-center shrink-0">
                             <img
                                 src="{{ $logoUrl }}"
-                                alt="Lambang Pemerintah Kabupaten Sinjai"
+                                alt=""
                                 width="28"
                                 height="28"
                                 class="w-7 h-7 object-contain"
                             >
                         </div>
-                        <div class="hidden sm:flex flex-col leading-tight">
-                            <span class="font-headline text-base font-bold tracking-tight text-white">ADMIN DISPORA</span>
-                            <span class="font-label text-[11px] uppercase tracking-wider text-navy-muted">Kelola Konten</span>
+                        <div class="flex flex-col leading-tight min-w-0">
+                            <span class="font-headline text-sm sm:text-base font-bold tracking-tight text-white truncate">ADMIN DISPORA</span>
+                            <span class="font-label text-[10px] sm:text-[11px] uppercase tracking-wider text-navy-muted truncate">Kelola Konten</span>
                         </div>
                     </a>
 
-                    <nav aria-label="Navigasi Admin" class="flex items-center gap-2 sm:gap-4">
+                    <nav aria-label="Navigasi Admin" class="hidden sm:flex items-center gap-3 md:gap-4">
                         @foreach($navItems as $item)
                             @php
                                 $active = request()->routeIs($item['match']);
@@ -73,14 +73,24 @@
                     </nav>
                 </div>
 
-                <div class="flex items-center gap-3 shrink-0">
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <a
+                        href="{{ route('home') }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Lihat portal publik di tab baru"
+                        class="inline-flex md:hidden items-center justify-center min-h-11 min-w-11 rounded border border-white/25 text-white hover:bg-white/10 transition-colors"
+                    >
+                        <span class="material-symbols-outlined text-lg" aria-hidden="true">open_in_new</span>
+                    </a>
+
                     <a
                         href="{{ route('home') }}"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="hidden md:inline-flex items-center gap-1.5 min-h-11 px-3 rounded border border-white/25 text-xs font-bold text-white hover:bg-white/10 transition-colors"
                     >
-                        <span>Lihat Portal</span>
+                        <span>Lihat Portal<span class="sr-only"> (buka di tab baru)</span></span>
                         <span class="material-symbols-outlined text-base" aria-hidden="true">open_in_new</span>
                     </a>
 
@@ -96,6 +106,7 @@
                         <button
                             type="submit"
                             aria-label="Keluar dari panel admin"
+                            data-loading-label="Keluar..."
                             class="inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 px-2.5 sm:px-3 rounded border border-white/25 bg-transparent text-white text-xs font-bold hover:bg-white/10 transition-colors cursor-pointer"
                         >
                             <span class="material-symbols-outlined text-base" aria-hidden="true">logout</span>
@@ -104,12 +115,29 @@
                     </form>
                 </div>
             </div>
+
+            <nav aria-label="Navigasi Admin Seluler" class="sm:hidden border-t border-white/15">
+                <div class="max-w-7xl mx-auto px-4 flex items-center gap-2 overflow-x-auto">
+                    @foreach($navItems as $item)
+                        @php
+                            $active = request()->routeIs($item['match']);
+                        @endphp
+                        <a
+                            href="{{ route($item['route']) }}"
+                            @if($active) aria-current="page" @endif
+                            class="inline-flex items-center min-h-11 px-2 border-b-2 font-body text-sm font-bold transition-colors whitespace-nowrap shrink-0 {{ $active ? 'text-white border-accent' : 'text-navy-muted border-transparent hover:text-white' }}"
+                        >
+                            {{ $item['label'] }}
+                        </a>
+                    @endforeach
+                </div>
+            </nav>
         </header>
     @endauth
 
     <main id="main-content" class="flex-1">
         @if(session('success'))
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-6">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-4 sm:pt-6">
                 <div role="status" class="flex items-start gap-3 px-4 py-3 rounded border border-sinjai-green/25 bg-sinjai-green-soft text-sinjai-green-ink">
                     <span class="material-symbols-outlined text-xl shrink-0" aria-hidden="true">check_circle</span>
                     <p class="font-body text-sm font-bold">{{ session('success') }}</p>
@@ -118,7 +146,7 @@
         @endif
 
         @if(session('error'))
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-6">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-4 sm:pt-6">
                 <div role="alert" class="flex items-start gap-3 px-4 py-3 rounded border border-danger/25 bg-danger-soft text-danger-ink">
                     <span class="material-symbols-outlined text-xl shrink-0" aria-hidden="true">error</span>
                     <p class="font-body text-sm font-bold">{{ session('error') }}</p>
@@ -129,10 +157,10 @@
         {{ $slot }}
     </main>
 
-    <footer class="border-t border-outline bg-white mt-12">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-muted">
-            <p>&copy; {{ now()->year }} Dispora Kabupaten Sinjai — Panel Pengelola Konten</p>
-            <a href="{{ route('home') }}" class="font-bold text-navy hover:text-accent-dark transition-colors">Kembali ke Portal Publik</a>
+    <footer class="border-t border-outline bg-white mt-8 sm:mt-12 pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-3 sm:py-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pb-[max(1rem,env(safe-area-inset-bottom))] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:gap-2 text-xs text-ink-muted">
+            <p>&copy; {{ now()->year }} Dispora Sinjai | Panel Admin</p>
+            <a href="{{ route('home') }}" class="inline-flex items-center min-h-11 lg:min-h-0 font-bold text-navy hover:text-accent-dark transition-colors">Kembali ke Portal Publik</a>
         </div>
     </footer>
 </body>

@@ -32,7 +32,7 @@ class AuthController extends Controller
 
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
             return back()
-                ->withErrors(['username' => 'Username atau kata sandi tidak sesuai.'])
+                ->withErrors(['username' => 'Username atau kata sandi tidak sesuai. Periksa kembali penulisan huruf besar dan kecil.'])
                 ->onlyInput('username');
         }
 

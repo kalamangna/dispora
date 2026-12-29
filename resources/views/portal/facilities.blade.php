@@ -5,14 +5,13 @@
     :api-error="$apiError"
 >
     <x-page-header
-        badge="Sarpras & Transparansi PAD"
         title="Sarana Olahraga & Realisasi Retribusi"
         description="Informasi lokasi, koordinat, dan tarif resmi fasilitas olahraga Kabupaten Sinjai beserta rekapitulasi PAD terverifikasi bendahara tahun {{ $year }}."
         breadcrumb="Sarana & Prasarana"
     />
 
-    <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+    <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-10">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-8">
             <x-stat-card label="Total Kategori" :value="number_format(count($categories), 0, ',', '.')" rule="navy" />
             <x-stat-card label="Lokasi Fasilitas" :value="number_format($totalLocations, 0, ',', '.')" rule="accent" />
             <x-stat-card
@@ -51,7 +50,7 @@
         @if(count($locations) > 0)
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
                 @foreach($locations as $location)
-                    <x-card variant="top-rule" rule="navy" class="p-5 flex flex-col justify-between gap-4">
+                    <x-card variant="top-rule" rule="navy" class="p-4 sm:p-5 flex flex-col justify-between gap-4">
                         <div>
                             <x-badge variant="info">{{ $location['nama_kategori'] }}</x-badge>
                             <h2 class="font-body text-lg font-bold text-navy mt-2 leading-snug">{{ $location['nama_lokasi'] }}</h2>
@@ -62,7 +61,7 @@
                                 @if(count($location['tarif']) > 0)
                                     <ul class="space-y-1.5">
                                         @foreach($location['tarif'] as $tariff)
-                                            <li class="flex items-start justify-between gap-3 text-sm">
+                                            <li class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-0.5 sm:gap-3 text-sm">
                                                 <span class="font-body text-ink">{{ $tariff['nama_tarif'] ?? '-' }}</span>
                                                 <span class="font-label text-xs font-bold text-navy whitespace-nowrap tabular-nums">
                                                     Rp {{ number_format((int) ($tariff['nominal_tarif'] ?? 0), 0, ',', '.') }}
@@ -85,6 +84,7 @@
                                     href="https://www.google.com/maps?q={{ $location['latitude'] }},{{ $location['longitude'] }}"
                                     target="_blank"
                                     rel="noopener noreferrer"
+                                    aria-label="Buka lokasi {{ $location['nama_lokasi'] }} di Google Maps (tab baru)"
                                     class="inline-flex items-center gap-1.5 min-h-11 font-body text-sm font-bold text-accent-dark hover:text-navy transition-colors"
                                 >
                                     <span class="material-symbols-outlined text-base" aria-hidden="true">location_on</span>
@@ -98,11 +98,20 @@
             </div>
         @else
             <div class="mb-12">
+                @php
+                    $emptyFacilityDescription = $selectedCategory !== ''
+                        ? 'Tidak ada fasilitas pada kategori ini. Pilih kategori lain atau tampilkan semua lokasi.'
+                        : 'Katalog sarana olahraga sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi.';
+                @endphp
                 <x-empty-state
                     title="Fasilitas Olahraga Belum Tersedia"
-                    description="Pilih kategori lain atau coba kembali beberapa saat lagi."
+                    :description="$emptyFacilityDescription"
                     icon="stadium"
-                />
+                >
+                    @if($selectedCategory !== '')
+                        <x-button :href="route('facilities.index')" variant="secondary">Tampilkan Semua Kategori</x-button>
+                    @endif
+                </x-empty-state>
             </div>
         @endif
 
@@ -111,10 +120,10 @@
             <p class="font-body text-sm text-ink-muted mb-6">Angka hanya menghitung transaksi yang sudah terverifikasi bendahara.</p>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-                <x-card class="p-6">
+                <x-card class="p-4 sm:p-6">
                     <h3 class="font-body text-lg font-bold text-navy mb-4">Realisasi PAD per Bulan</h3>
                     @if($monthlyChart)
-                        <div class="relative h-72 w-full">
+                        <div class="relative h-60 sm:h-72 w-full">
                             <canvas
                                 aria-label="Grafik realisasi PAD per bulan"
                                 role="img"
@@ -122,14 +131,14 @@
                             ></canvas>
                         </div>
                     @else
-                        <x-empty-state title="Data PAD Bulanan Belum Tersedia" icon="bar_chart" />
+                        <x-empty-state title="Data PAD Bulanan Belum Tersedia" description="Realisasi bulanan sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="bar_chart" />
                     @endif
                 </x-card>
 
-                <x-card class="p-6">
+                <x-card class="p-4 sm:p-6">
                     <h3 class="font-body text-lg font-bold text-navy mb-4">Kontribusi PAD per Fasilitas</h3>
                     @if($facilityChart)
-                        <div class="relative h-72 w-full">
+                        <div class="relative h-60 sm:h-72 w-full">
                             <canvas
                                 aria-label="Grafik kontribusi PAD per fasilitas"
                                 role="img"
@@ -137,13 +146,13 @@
                             ></canvas>
                         </div>
                     @else
-                        <x-empty-state title="Data PAD per Fasilitas Belum Tersedia" icon="bar_chart" />
+                        <x-empty-state title="Data PAD per Fasilitas Belum Tersedia" description="Kontribusi per fasilitas sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="bar_chart" />
                     @endif
                 </x-card>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <x-card class="lg:col-span-7 p-6">
+                <x-card class="lg:col-span-7 p-4 sm:p-6">
                     <h3 class="font-body text-lg font-bold text-navy mb-4">Ringkasan per Kategori Retribusi</h3>
                     @if(count($padByCategory) > 0)
                         <div class="overflow-x-auto">
@@ -167,11 +176,11 @@
                             </table>
                         </div>
                     @else
-                        <x-empty-state title="Belum Ada Data Kategori" />
+                        <x-empty-state title="Belum Ada Data Kategori" description="Ringkasan retribusi per kategori sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." />
                     @endif
                 </x-card>
 
-                <x-card class="lg:col-span-5 p-6">
+                <x-card class="lg:col-span-5 p-4 sm:p-6">
                     <h3 class="font-body text-lg font-bold text-navy mb-4">Metode Pembayaran</h3>
                     @if(count($padByMethod) > 0)
                         <ul class="divide-y divide-outline">
@@ -188,7 +197,7 @@
                             @endforeach
                         </ul>
                     @else
-                        <x-empty-state title="Belum Ada Data Metode Pembayaran" icon="payments" />
+                        <x-empty-state title="Belum Ada Data Metode Pembayaran" description="Rekap metode pembayaran sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="payments" />
                     @endif
                 </x-card>
             </div>

@@ -4,7 +4,7 @@
 
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
     <div class="lg:col-span-7 bg-navy text-white border border-navy-container border-b-4 border-b-accent rounded-md overflow-hidden flex flex-col justify-between">
-        <div class="p-6 sm:p-8 flex flex-col gap-3">
+        <div class="p-5 sm:p-8 flex flex-col gap-3">
             <div>
                 <x-badge variant="accent-solid">Pemerintah Kabupaten Sinjai</x-badge>
             </div>
@@ -39,7 +39,7 @@
         </div>
     </div>
 
-    <x-card variant="top-rule" rule="green" class="lg:col-span-5 p-6 flex flex-col justify-between gap-5">
+    <x-card variant="top-rule" rule="green" class="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between gap-5">
         <div class="flex flex-col items-center text-center gap-4">
             <x-badge variant="success">Kepala Dinas</x-badge>
             <div class="w-44 aspect-[2/3] rounded-md overflow-hidden border border-outline bg-surface-low">

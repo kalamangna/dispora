@@ -1,27 +1,20 @@
 @props([
     'title',
     'description' => null,
-    'badge' => null,
     'breadcrumb' => null,
 ])
 
 <section class="bg-navy text-white border-b-4 border-accent">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12">
         <nav aria-label="Breadcrumb" class="mb-4">
             <ol class="flex flex-wrap items-center gap-2 font-label text-xs uppercase tracking-wide text-navy-muted">
                 <li>
-                    <a href="{{ route('home') }}" class="hover:text-white transition-colors">Beranda</a>
+                    <a href="{{ route('home') }}" class="inline-flex items-center py-1 hover:text-white transition-colors">Beranda</a>
                 </li>
                 <li aria-hidden="true">/</li>
                 <li class="text-white" aria-current="page">{{ $breadcrumb ?? $title }}</li>
             </ol>
         </nav>
-
-        @if($badge)
-            <div class="mb-3">
-                <x-badge variant="accent-solid">{{ $badge }}</x-badge>
-            </div>
-        @endif
 
         <h1 class="font-headline text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-balance max-w-4xl">
             {{ $title }}

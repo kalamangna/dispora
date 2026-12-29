@@ -195,6 +195,14 @@ function initMobileDrawer() {
     closeBtn?.addEventListener('click', () => setOpen(false, true));
     backdrop?.addEventListener('click', () => setOpen(false, true));
 
+    // Tutup drawer jika layar membesar melewati breakpoint xl agar aria-hidden tidak tertahan.
+    const desktopMedia = window.matchMedia('(min-width: 1280px)');
+    desktopMedia.addEventListener('change', (event) => {
+        if (event.matches && toggle.getAttribute('aria-expanded') === 'true') {
+            setOpen(false, false);
+        }
+    });
+
     document.addEventListener('keydown', (event) => {
         if (toggle.getAttribute('aria-expanded') !== 'true') {
             return;
@@ -242,7 +250,11 @@ function initImageFallbacks() {
 
 function initDoubleSubmitGuard() {
     document.querySelectorAll('form[data-prevent-double-submit]').forEach((form) => {
-        form.addEventListener('submit', () => {
+        form.addEventListener('submit', (event) => {
+            if (event.defaultPrevented) {
+                return;
+            }
+
             const button = form.querySelector('button[type="submit"]');
             if (!button || button.disabled) {
                 return;
@@ -252,7 +264,7 @@ function initDoubleSubmitGuard() {
             button.setAttribute('aria-busy', 'true');
             const label = button.querySelector('[data-submit-label]');
             if (label) {
-                label.textContent = 'Memuat...';
+                label.textContent = button.getAttribute('data-loading-label') || label.getAttribute('data-loading-label') || 'Memuat...';
             }
         });
     });

@@ -16,7 +16,7 @@
 @endphp
 
 <x-layouts.app
-    title="Portal Resmi Dispora Kabupaten Sinjai"
+    title="Dinas Pemuda dan Olahraga | Kabupaten Sinjai"
     description="Portal informasi dan data publik kepemudaan, cabang olahraga, atlet berprestasi, dan sarana prasarana olahraga Dinas Pemuda dan Olahraga Kabupaten Sinjai."
     :api-status="$apiStatus"
     :api-error="$apiError"
@@ -30,24 +30,24 @@
     @endphp
 
     <section class="bg-navy text-white border-b-4 border-accent">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 lg:py-20">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                <div class="lg:col-span-7 flex flex-col gap-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div class="lg:col-span-7 flex flex-col gap-4 sm:gap-5">
                     <div>
                         <x-badge variant="accent-solid">Portal Resmi • Kab. Sinjai {{ $year }}</x-badge>
                     </div>
-                    <h1 class="font-headline text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.08] tracking-tight text-balance">
+                    <h1 class="font-headline text-3xl sm:text-5xl lg:text-[54px] font-bold leading-[1.08] tracking-tight text-balance">
                         Membangun Generasi Muda Tangguh dan Prestasi Olahraga Sinjai
                     </h1>
                     <p class="font-body text-base sm:text-lg text-navy-muted max-w-2xl text-pretty">
-                        Dinas Pemuda dan Olahraga Kabupaten Sinjai mengintegrasikan pembinaan atlet daerah, pemberdayaan organisasi kepemudaan, dan keterbukaan informasi sarana olahraga publik Kabupaten Sinjai.
+                        Informasi resmi pembinaan atlet, organisasi kepemudaan, capaian prestasi, serta lokasi dan tarif sarana olahraga Kabupaten Sinjai.
                     </p>
-                    <div class="flex flex-wrap items-center gap-3 pt-2">
-                        <x-button :href="route('sports.index')" variant="accent">
-                            <span>Jelajahi Data Olahraga</span>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-2">
+                        <x-button :href="route('sports.index')" variant="accent" class="w-full sm:w-auto">
+                            <span>Lihat Cabang Olahraga</span>
                             <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
                         </x-button>
-                        <x-button :href="route('facilities.index')" variant="outline-light">
+                        <x-button :href="route('facilities.index')" variant="outline-light" class="w-full sm:w-auto">
                             <span>Sarana &amp; Retribusi</span>
                         </x-button>
                     </div>
@@ -60,7 +60,7 @@
                             alt="Atlet lari muda Sinjai berlatih di lintasan atletik Stadion H. Andi Bintang pada pagi hari"
                             width="1200"
                             height="670"
-                            class="w-full h-72 sm:h-96 lg:h-[400px] object-cover object-center"
+                            class="w-full h-56 sm:h-80 lg:h-[400px] object-cover object-center"
                             fetchpriority="high"
                         >
                         <div class="px-4 py-3 border-t border-white/15 flex items-center justify-between gap-2 text-xs text-navy-muted">
@@ -73,7 +73,7 @@
         </div>
     </section>
 
-    <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 -mt-6 relative z-10">
+    <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 mt-4 sm:-mt-6 relative z-10">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <x-card variant="top-rule" rule="accent" class="p-5 flex flex-col justify-between gap-4">
                 <div class="flex flex-col gap-1.5">
@@ -94,7 +94,7 @@
                     <p class="font-body text-sm text-ink-muted">Katalog lokasi sarana olahraga lengkap dengan koordinat dan tarif.</p>
                 </div>
                 <a href="{{ route('facilities.index') }}" class="inline-flex items-center gap-1.5 min-h-11 font-body text-sm font-bold text-navy hover:text-accent-dark transition-colors">
-                    <span>Lihat Sarana</span>
+                    <span>Lihat Sarana &amp; Tarif</span>
                     <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
                 </a>
             </x-card>
@@ -106,7 +106,7 @@
                     <p class="font-body text-sm text-ink-muted">Statistik organisasi kepemudaan dan program pemberdayaan daerah.</p>
                 </div>
                 <a href="{{ route('youth.index') }}" class="inline-flex items-center gap-1.5 min-h-11 font-body text-sm font-bold text-navy hover:text-accent-dark transition-colors">
-                    <span>Lihat Kepemudaan</span>
+                    <span>Lihat OKP &amp; Pemuda</span>
                     <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
                 </a>
             </x-card>
@@ -125,7 +125,7 @@
         </div>
     </section>
 
-    <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 lg:py-18">
+    <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-18">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
                 <span class="font-label text-xs font-semibold uppercase tracking-wider text-accent-dark">Data Terbuka Dispora</span>
@@ -156,7 +156,7 @@
             <x-stat-card
                 label="PAD Terverifikasi"
                 :value="isset($saranaPad['pad_total_terverifikasi_rp']) ? 'Rp '.number_format((int) $saranaPad['pad_total_terverifikasi_rp'], 0, ',', '.') : '-'"
-                :sublabel="isset($saranaPad['pad_transaksi_terverifikasi']) ? number_format((int) $saranaPad['pad_transaksi_terverifikasi'], 0, ',', '.').' transaksi terverifikasi' : null"
+                :sublabel="isset($saranaPad['pad_transaksi_terverifikasi']) ? number_format((int) $saranaPad['pad_transaksi_terverifikasi'], 0, ',', '.').' transaksi retribusi' : null"
                 rule="green"
             />
         </div>
@@ -168,7 +168,7 @@
                         <h3 class="font-body text-lg font-bold text-navy">Pratinjau Cabang Olahraga</h3>
                         <p class="font-body text-xs text-ink-muted">Enam cabang olahraga dengan atlet terdaftar terbanyak.</p>
                     </div>
-                    <a href="{{ route('sports.index') }}" class="inline-flex items-center min-h-11 px-2 -mr-2 font-body text-sm font-bold text-accent-dark hover:text-navy whitespace-nowrap">Semua &rarr;</a>
+                    <a href="{{ route('sports.index') }}" class="inline-flex items-center min-h-11 px-2 -mr-2 font-body text-sm font-bold text-accent-dark hover:text-navy whitespace-nowrap">Semua Cabor &rarr;</a>
                 </div>
 
                 @if(count($topSports) > 0)
@@ -203,7 +203,7 @@
                         </table>
                     </div>
                 @else
-                    <x-empty-state title="Data Cabor Belum Termuat" description="Daftar cabang olahraga akan tampil setelah layanan data tersedia." />
+                    <x-empty-state title="Data Cabor Belum Termuat" description="Daftar cabang olahraga sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." />
                 @endif
             </x-card>
 
@@ -213,7 +213,7 @@
                         <h3 class="font-body text-lg font-bold text-navy">Realisasi PAD Retribusi {{ $year }}</h3>
                         <p class="font-body text-xs text-ink-muted">Akumulasi bulanan transaksi terverifikasi bendahara.</p>
                     </div>
-                    <a href="{{ route('facilities.index') }}" class="inline-flex items-center min-h-11 px-2 -mr-2 font-body text-sm font-bold text-accent-dark hover:text-navy whitespace-nowrap">Detail &rarr;</a>
+                    <a href="{{ route('facilities.index') }}" class="inline-flex items-center min-h-11 px-2 -mr-2 font-body text-sm font-bold text-accent-dark hover:text-navy whitespace-nowrap">Detail PAD &rarr;</a>
                 </div>
 
                 @if($padChart)
@@ -225,20 +225,20 @@
                         ></canvas>
                     </div>
                 @else
-                    <x-empty-state title="Grafik PAD Belum Termuat" description="Data bulanan retribusi fasilitas akan muncul saat layanan data tersedia." icon="bar_chart" />
+                    <x-empty-state title="Grafik PAD Belum Termuat" description="Data bulanan retribusi sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="bar_chart" />
                 @endif
             </x-card>
         </div>
     </section>
 
-    <section class="bg-white border-y border-outline py-14 lg:py-18">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+    <section class="bg-white border-y border-outline py-10 sm:py-14 lg:py-18">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
             <x-leadership-section :show-link="true" />
         </div>
     </section>
 
-    <section class="bg-surface border-b border-outline py-14 lg:py-18">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+    <section class="bg-surface border-b border-outline py-10 sm:py-14 lg:py-18">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-5">
                     <div class="rounded-md overflow-hidden border border-outline">
@@ -285,7 +285,7 @@
         </div>
     </section>
 
-    <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 lg:py-18">
+    <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-18">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-7 flex flex-col gap-5 order-2 lg:order-1">
                 <div>
@@ -305,11 +305,11 @@
                         <p class="font-body text-xs text-ink-muted mt-1">Pembinaan fisik dasar atletik serta evaluasi berkala atlet kontingen daerah.</p>
                     </x-card>
                 </div>
-                <div class="flex flex-wrap gap-3">
-                    <x-button :href="route('coaching.index')" variant="primary">
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <x-button :href="route('coaching.index')" variant="primary" class="w-full sm:w-auto">
                         <span>Lihat Pembinaan &amp; TC</span>
                     </x-button>
-                    <x-button :href="route('athletes.index')" variant="secondary">
+                    <x-button :href="route('athletes.index')" variant="secondary" class="w-full sm:w-auto">
                         <span>Direktori Atlet</span>
                     </x-button>
                 </div>
@@ -329,14 +329,14 @@
         </div>
     </section>
 
-    <section class="bg-surface-low border-y border-outline py-14 lg:py-18">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+    <section class="bg-surface-low border-y border-outline py-10 sm:py-14 lg:py-18">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                 <div>
                     <span class="font-label text-xs font-semibold uppercase tracking-wider text-navy">Sarana Publik</span>
                     <h2 class="font-headline text-3xl sm:text-4xl font-bold text-navy mt-1">Fasilitas Olahraga Kabupaten Sinjai</h2>
                 </div>
-                <x-button :href="route('facilities.index')" variant="secondary">
+                <x-button :href="route('facilities.index')" variant="secondary" class="w-full sm:w-auto">
                     <span>Semua Fasilitas &amp; Tarif</span>
                 </x-button>
             </div>
@@ -372,7 +372,7 @@
                         </x-card>
                     @empty
                         <div class="sm:col-span-2">
-                            <x-empty-state title="Daftar Fasilitas Belum Termuat" description="Lokasi sarana olahraga akan ditampilkan saat layanan data tersedia." icon="stadium" />
+                            <x-empty-state title="Daftar Fasilitas Belum Termuat" description="Lokasi sarana olahraga sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="stadium" />
                         </div>
                     @endforelse
                 </div>
@@ -380,13 +380,13 @@
         </div>
     </section>
 
-    <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 lg:py-16">
+    <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
                 <span class="font-label text-xs font-semibold uppercase tracking-wider text-accent-dark">Warta &amp; Agenda</span>
                 <h2 class="font-headline text-3xl sm:text-4xl font-bold text-navy mt-1">Berita &amp; Kegiatan Terbaru</h2>
             </div>
-            <x-button :href="route('posts.index')" variant="secondary">
+            <x-button :href="route('posts.index')" variant="secondary" class="w-full sm:w-auto">
                 <span>Semua Berita</span>
                 <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
             </x-button>

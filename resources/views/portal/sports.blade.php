@@ -5,14 +5,13 @@
     :api-error="$apiError"
 >
     <x-page-header
-        badge="Keolahragaan • Data Resmi"
         title="Direktori Cabang Olahraga & Klub Binaan"
         description="Rekap resmi cabang olahraga di bawah naungan KONI dan NPCI Kabupaten Sinjai beserta sebaran atlet, pelatih, wasit, dan klub."
         breadcrumb="Cabang Olahraga"
     />
 
-    <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-10">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
             <x-stat-card
                 label="Total Cabor"
                 :value="number_format($summary['total'], 0, ',', '.')"
@@ -25,9 +24,9 @@
                 rule="green"
             />
             <x-stat-card
-                label="Total Relasi Atlet"
+                label="Entri Atlet per Cabor"
                 :value="number_format($summary['athletes'], 0, ',', '.')"
-                sublabel="Akumulasi per cabang olahraga"
+                sublabel="Atlet lintas cabor dihitung di tiap cabang"
                 rule="accent"
             />
             <x-stat-card
@@ -47,8 +46,9 @@
                         name="q"
                         type="search"
                         value="{{ $search }}"
-                        placeholder="Misal: Futsal, Atletik, Menembak"
-                        class="w-full min-h-11 px-3 rounded border border-outline bg-white text-sm text-ink focus:border-navy focus:ring-0"
+                        placeholder="Contoh: Futsal, Atletik, Menembak"
+                        enterkeyhint="search"
+                        class="w-full min-h-11 px-3 rounded border border-outline bg-white text-base sm:text-sm text-ink focus:border-navy focus:ring-0"
                     >
                 </div>
 
@@ -57,7 +57,7 @@
                     <select
                         id="induk"
                         name="induk"
-                        class="w-full min-h-11 px-3 rounded border border-outline bg-white text-sm text-ink focus:border-navy focus:ring-0"
+                        class="w-full min-h-11 px-3 rounded border border-outline bg-white text-base sm:text-sm text-ink focus:border-navy focus:ring-0"
                     >
                         <option value="">Semua Induk</option>
                         <option value="KONI" @selected($parentFilter === 'KONI')>KONI</option>
@@ -112,6 +112,7 @@
                         <div class="pt-3 border-t border-outline flex items-center justify-between gap-2">
                             <a
                                 href="{{ route('athletes.index', ['id_cabor' => $sport['id_cabor'] ?? null]) }}"
+                                aria-label="Lihat atlet {{ $sport['nama_cabor'] ?? 'cabang ini' }}"
                                 class="inline-flex items-center gap-1 min-h-11 font-body text-sm font-bold text-accent-dark hover:text-navy transition-colors"
                             >
                                 <span>Lihat Atlet</span>
@@ -119,6 +120,7 @@
                             </a>
                             <a
                                 href="{{ route('coaching.index', ['id_cabor' => $sport['id_cabor'] ?? null]) }}"
+                                aria-label="Lihat pelatih dan wasit {{ $sport['nama_cabor'] ?? 'cabang ini' }}"
                                 class="inline-flex items-center min-h-11 px-2 -mr-2 font-body text-xs font-bold text-ink-muted hover:text-navy transition-colors whitespace-nowrap"
                             >
                                 Pelatih &amp; Wasit
@@ -128,12 +130,19 @@
                 @endforeach
             </div>
         @else
+            @php
+                $hasFilter = $search !== '' || $parentFilter !== '';
+                $emptyTitle = $hasFilter ? 'Cabang Olahraga Tidak Ditemukan' : 'Data Cabang Olahraga Belum Tersedia';
+                $emptyDescription = $hasFilter
+                    ? 'Tidak ada cabang olahraga yang cocok dengan filter saat ini. Ubah kata kunci atau tampilkan semua cabor.'
+                    : 'Daftar cabang olahraga sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi.';
+            @endphp
             <x-empty-state
-                title="Cabang Olahraga Tidak Ditemukan"
-                description="Coba ubah kata kunci pencarian atau filter induk organisasi KONI/NPCI."
+                :title="$emptyTitle"
+                :description="$emptyDescription"
                 icon="search_off"
             >
-                @if($search !== '' || $parentFilter !== '')
+                @if($hasFilter)
                     <x-button :href="route('sports.index')" variant="secondary">Tampilkan Semua Cabor</x-button>
                 @endif
             </x-empty-state>

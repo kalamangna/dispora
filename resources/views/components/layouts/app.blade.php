@@ -1,5 +1,5 @@
 @props([
-    'title' => 'Portal Resmi Dispora Kabupaten Sinjai',
+    'title' => 'Dinas Pemuda dan Olahraga | Kabupaten Sinjai',
     'description' => 'Portal layanan dan data publik kepemudaan, keolahragaan, prestasi atlet, serta sarana prasarana olahraga Dinas Pemuda dan Olahraga Kabupaten Sinjai.',
     'apiStatus' => true,
     'apiError' => null,
@@ -25,9 +25,9 @@
         ['label' => 'Dokumen', 'route' => 'pages.documents', 'match' => 'pages.documents'],
     ];
 
-    $pageTitle = $title === 'Portal Resmi Dispora Kabupaten Sinjai'
+    $pageTitle = $title === 'Dinas Pemuda dan Olahraga | Kabupaten Sinjai'
         ? $title
-        : "{$title} — Dispora Kabupaten Sinjai";
+        : "{$title} | Dispora Sinjai";
 
     $currentPageNum = max(1, (int) request()->query('page', 1));
     $canonicalUrl = $currentPageNum > 1
@@ -45,10 +45,10 @@
     $logoUrl = asset('images/logo.png');
 
     $apiErrorMessage = match ($apiError) {
-        'missing_key' => 'Koneksi layanan data belum dikonfigurasi pada server. Data langsung sementara belum dapat dimuat.',
-        'unauthorized' => 'Layanan data sedang tidak dapat diakses sementara. Silakan muat ulang halaman beberapa saat lagi.',
-        'rate_limited' => 'Permintaan ke layanan data mencapai batas sementara. Silakan muat ulang beberapa saat lagi.',
-        default => 'Sebagian data langsung sedang tidak terjangkau. Silakan coba kembali beberapa saat lagi.',
+        'missing_key' => 'Data statistik dan direktori langsung belum tersedia sementara. Berita, profil, dan dokumen tetap dapat diakses.',
+        'unauthorized' => 'Sebagian data langsung sedang tidak dapat diakses. Muat ulang halaman beberapa saat lagi; berita, profil, dan dokumen tetap dapat diakses.',
+        'rate_limited' => 'Layanan data sedang ramai diakses. Tunggu beberapa saat lalu muat ulang halaman.',
+        default => 'Sebagian data langsung sedang tidak tersedia. Muat ulang halaman beberapa saat lagi; berita, profil, dan dokumen tetap dapat diakses.',
     };
 @endphp
 
@@ -105,19 +105,19 @@
         Lewati ke konten utama
     </a>
 
-    <header class="sticky top-0 z-40 bg-white border-b border-outline">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 2xl:px-12 h-18 flex items-center justify-between gap-4">
-            <a href="{{ route('home') }}" class="flex items-center gap-3 rounded shrink-0">
+    <header class="sticky top-0 z-40 bg-white border-b border-outline pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 2xl:px-12 h-16 sm:h-18 flex items-center justify-between gap-3 sm:gap-4">
+            <a href="{{ route('home') }}" class="flex items-center gap-2.5 sm:gap-3 rounded min-w-0 shrink">
                 <img
                     src="{{ $logoUrl }}"
                     alt="Lambang Pemerintah Kabupaten Sinjai"
                     width="40"
                     height="40"
-                    class="w-10 h-10 object-contain shrink-0"
+                    class="w-9 h-9 sm:w-10 sm:h-10 object-contain shrink-0"
                 >
-                <div class="flex flex-col leading-tight">
-                    <span class="font-headline text-lg font-bold tracking-tight text-navy">DISPORA SINJAI</span>
-                    <span class="font-label text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Pemuda &amp; Olahraga</span>
+                <div class="flex flex-col leading-tight min-w-0">
+                    <span class="font-headline text-base sm:text-lg font-bold tracking-tight text-navy truncate">DISPORA SINJAI</span>
+                    <span class="font-label text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-ink-muted truncate">Pemuda &amp; Olahraga</span>
                 </div>
             </a>
 
@@ -142,18 +142,18 @@
                 aria-label="Buka menu navigasi"
                 aria-expanded="false"
                 aria-controls="mobile-menu-drawer"
-                class="xl:hidden inline-flex items-center justify-center min-h-11 min-w-11 rounded border border-outline bg-white text-navy hover:bg-surface-mid transition-colors cursor-pointer"
+                class="xl:hidden shrink-0 inline-flex items-center justify-center min-h-11 min-w-11 rounded border border-outline bg-white text-navy hover:bg-surface-mid transition-colors cursor-pointer"
             >
                 <span class="material-symbols-outlined text-2xl" aria-hidden="true">menu</span>
             </button>
         </div>
     </header>
 
-    <div id="mobile-menu-drawer" class="hidden fixed inset-0 z-50 xl:hidden" role="dialog" aria-modal="true" aria-label="Menu Navigasi">
+    <div id="mobile-menu-drawer" class="hidden fixed inset-0 z-50 xl:hidden" role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title">
         <div id="mobile-menu-backdrop" class="fixed inset-0 bg-navy/60"></div>
-        <div class="fixed top-0 right-0 bottom-0 w-full max-w-xs bg-white border-l border-outline flex flex-col">
-            <div class="flex items-center justify-between px-5 h-18 border-b border-outline">
-                <span class="font-headline text-lg font-bold text-navy">Navigasi Portal</span>
+        <div class="fixed top-0 right-0 bottom-0 w-full max-w-xs bg-white border-l border-outline flex flex-col pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)]">
+            <div class="flex items-center justify-between px-4 sm:px-5 h-16 sm:h-18 border-b border-outline shrink-0">
+                <h2 id="mobile-menu-title" class="font-headline text-lg font-bold text-navy">Menu Navigasi</h2>
                 <button
                     id="mobile-menu-close"
                     type="button"
@@ -163,7 +163,7 @@
                     <span class="material-symbols-outlined text-2xl" aria-hidden="true">close</span>
                 </button>
             </div>
-            <nav aria-label="Navigasi Seluler" class="flex-1 overflow-y-auto p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] flex flex-col gap-1">
+            <nav aria-label="Navigasi Seluler" class="flex-1 overflow-y-auto overscroll-y-contain p-4 sm:p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] flex flex-col gap-1">
                 @foreach($navItems as $item)
                     @php
                         $active = request()->routeIs($item['match']);
@@ -171,9 +171,12 @@
                     <a
                         href="{{ route($item['route']) }}"
                         @if($active) aria-current="page" @endif
-                        class="flex items-center min-h-11 px-3 rounded font-body text-sm font-bold transition-colors {{ $active ? 'bg-surface-mid text-navy border-l-4 border-accent' : 'text-ink-muted hover:bg-surface-low hover:text-navy' }}"
+                        class="flex items-center gap-2.5 min-h-11 px-3 rounded font-body text-sm font-bold transition-colors {{ $active ? 'bg-surface-mid text-navy' : 'text-ink-muted hover:bg-surface-low hover:text-navy' }}"
                     >
-                        {{ $item['label'] }}
+                        @if($active)
+                            <span class="w-1 h-5 rounded-sm bg-accent shrink-0" aria-hidden="true"></span>
+                        @endif
+                        <span>{{ $item['label'] }}</span>
                     </a>
                 @endforeach
             </nav>
@@ -181,8 +184,8 @@
     </div>
 
     @if(! $apiStatus)
-        <div role="status" class="bg-gold-soft border-b border-gold/50">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-3 flex items-start gap-3">
+        <div role="status" class="bg-gold-soft border-b border-gold/50 pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-3 flex items-start gap-3">
                 <span class="material-symbols-outlined text-gold-ink text-xl shrink-0 mt-0.5" aria-hidden="true">info</span>
                 <p class="font-body text-sm text-gold-ink">{{ $apiErrorMessage }}</p>
             </div>
@@ -193,55 +196,57 @@
         {{ $slot }}
     </main>
 
-    <footer class="bg-navy text-surface border-t-4 border-accent mt-16">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 lg:py-16 pb-[max(3rem,env(safe-area-inset-bottom))]">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-                <div class="lg:col-span-5 flex flex-col gap-4">
+    <footer class="bg-navy text-surface border-t-4 border-accent mt-10 sm:mt-16 pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-12 lg:py-16 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:pb-[max(3rem,env(safe-area-inset-bottom))]">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10">
+                <div class="md:col-span-2 lg:col-span-5 flex flex-col gap-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-11 h-11 rounded bg-white p-1 flex items-center justify-center shrink-0">
+                        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded bg-white p-1 flex items-center justify-center shrink-0">
                             <img
                                 src="{{ $logoUrl }}"
-                                alt="Lambang Pemerintah Kabupaten Sinjai"
+                                alt=""
                                 width="36"
                                 height="36"
-                                class="w-9 h-9 object-contain"
+                                class="w-8 h-8 sm:w-9 sm:h-9 object-contain"
                                 loading="lazy"
                             >
                         </div>
-                        <div>
-                            <p class="font-headline text-xl font-bold text-white leading-tight">Dinas Pemuda dan Olahraga</p>
+                        <div class="min-w-0">
+                            <p class="font-headline text-lg sm:text-xl font-bold text-white leading-tight">Dinas Pemuda dan Olahraga</p>
                             <p class="font-label text-xs uppercase tracking-wider text-navy-muted">Kabupaten Sinjai</p>
                         </div>
                     </div>
                     <p class="font-body text-sm text-navy-muted max-w-md text-pretty">
-                        Portal publik informasi kepemudaan, pembinaan cabang olahraga, rekam jejak prestasi atlet, serta pengelolaan sarana olahraga daerah Kabupaten Sinjai.
+                        Informasi publik kepemudaan, cabang olahraga, prestasi atlet, dan sarana olahraga Kabupaten Sinjai.
                     </p>
                 </div>
 
                 <div class="lg:col-span-3 flex flex-col gap-3">
                     <h2 class="font-label text-xs font-semibold uppercase tracking-wider text-gold">Direktori Publik</h2>
-                    <ul class="grid grid-cols-2 gap-x-4 gap-y-1 sm:gap-y-2 font-body text-sm text-navy-muted">
+                    <ul class="grid grid-cols-2 gap-x-3 sm:gap-x-4 gap-y-0.5 lg:gap-y-2 font-body text-sm text-navy-muted">
                         @foreach($navItems as $item)
                             <li>
-                                <a href="{{ route($item['route']) }}" class="inline-flex items-center min-h-11 sm:min-h-0 hover:text-white transition-colors">{{ $item['label'] }}</a>
+                                <a href="{{ route($item['route']) }}" class="inline-flex items-center min-h-11 lg:min-h-0 hover:text-white transition-colors">{{ $item['label'] }}</a>
                             </li>
                         @endforeach
                     </ul>
                 </div>
 
                 <div class="lg:col-span-4 flex flex-col gap-3">
-                    <h2 class="font-label text-xs font-semibold uppercase tracking-wider text-gold">Layanan &amp; Lokasi</h2>
+                    <h2 class="font-label text-xs font-semibold uppercase tracking-wider text-gold">Alamat Kantor</h2>
                     <address class="not-italic font-body text-sm text-navy-muted flex flex-col gap-2">
                         <p>Kawasan Stadion H. Andi Bintang, Jl. Stadion Mini, Kecamatan Sinjai Utara, Kabupaten Sinjai, Sulawesi Selatan.</p>
                     </address>
                 </div>
             </div>
 
-            <div class="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-navy-muted">
+            <div class="mt-8 sm:mt-10 pt-5 sm:pt-6 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-3 text-xs text-navy-muted">
                 <p>&copy; {{ now()->year }} Dinas Pemuda dan Olahraga Kabupaten Sinjai.</p>
-                <p class="font-label uppercase tracking-wide">Rekap Data Publik Dispora Sinjai</p>
+                <p class="font-label uppercase tracking-wide">Pemerintah Kabupaten Sinjai</p>
             </div>
         </div>
     </footer>
+
+    <script src="https://cdn.jsdelivr.net/gh/kalamangna/a11y-sinjaikab@main/dist/widget.min.js" defer></script>
 </body>
 </html>

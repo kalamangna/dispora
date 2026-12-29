@@ -5,14 +5,13 @@
     :api-error="$apiError"
 >
     <x-page-header
-        badge="Pembinaan & SDM Olahraga"
         title="Pemusatan Latihan (TC) & Tenaga Keolahragaan"
         description="Program sentra pembinaan atlet daerah serta direktori publik pelatih dan wasit bersertifikat tanpa menampilkan nomor lisensi maupun kontak pribadi."
         breadcrumb="Pembinaan & TC"
     />
 
-    <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10">
-        <div class="mb-12">
+    <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-10">
+        <div class="mb-10 sm:mb-12">
             <h2 class="font-headline text-3xl font-bold text-navy mb-2">Program TC &amp; Pemantauan Berkala</h2>
             <p class="font-body text-sm text-ink-muted mb-6">Tiga fokus utama pembinaan prestasi olahraga Kabupaten Sinjai.</p>
 
@@ -28,7 +27,6 @@
                             loading="lazy"
                         >
                         <div class="p-5 flex flex-col gap-2 flex-1">
-                            <x-badge variant="info" class="self-start">{{ $tc['badge'] }}</x-badge>
                             <h3 class="font-body text-lg font-bold text-navy">{{ $tc['title'] }}</h3>
                             <p class="font-label text-xs uppercase text-ink-muted">{{ $tc['location'] }}</p>
                             <p class="font-body text-sm text-ink-muted mt-1">{{ $tc['description'] }}</p>
@@ -74,8 +72,9 @@
                             name="q"
                             type="search"
                             value="{{ $filters['q'] }}"
-                            placeholder="Masukkan nama..."
-                            class="w-full min-h-11 px-3 rounded border border-outline bg-white text-sm text-ink focus:border-navy focus:ring-0"
+                            placeholder="Contoh: Budi, Rahmat, Sri"
+                            enterkeyhint="search"
+                            class="w-full min-h-11 px-3 rounded border border-outline bg-white text-base sm:text-sm text-ink focus:border-navy focus:ring-0"
                         >
                     </div>
 
@@ -84,7 +83,7 @@
                         <select
                             id="id_cabor"
                             name="id_cabor"
-                            class="w-full min-h-11 px-3 rounded border border-outline bg-white text-sm text-ink focus:border-navy focus:ring-0"
+                            class="w-full min-h-11 px-3 rounded border border-outline bg-white text-base sm:text-sm text-ink focus:border-navy focus:ring-0"
                         >
                             <option value="">Semua Cabang Olahraga</option>
                             @foreach($sports as $sport)
@@ -100,7 +99,7 @@
                         <select
                             id="jk"
                             name="jk"
-                            class="w-full min-h-11 px-3 rounded border border-outline bg-white text-sm text-ink focus:border-navy focus:ring-0"
+                            class="w-full min-h-11 px-3 rounded border border-outline bg-white text-base sm:text-sm text-ink focus:border-navy focus:ring-0"
                         >
                             <option value="">Semua</option>
                             <option value="L" @selected($filters['jk'] === 'L')>Laki-laki</option>
@@ -129,7 +128,7 @@
                             $genderLabel = ($person['jenis_kelamin'] ?? '') === 'P' ? 'Perempuan' : 'Laki-laki';
                             $licenses = is_array($person['lisensi'] ?? null) ? $person['lisensi'] : [];
                         @endphp
-                        <x-card class="p-5 flex flex-col gap-4">
+                        <x-card class="p-4 sm:p-5 flex flex-col gap-4">
                             <div class="flex items-start gap-3.5">
                                 @if(! empty($person['foto_url']))
                                     <img
@@ -166,7 +165,7 @@
                                         $status = (string) ($license['status_berlaku'] ?? '');
                                         $variant = $status === 'Berlaku' ? 'success' : 'warning';
                                     @endphp
-                                    <div class="p-2.5 rounded bg-surface-low border border-outline flex items-start justify-between gap-2">
+                                    <div class="p-2.5 rounded bg-surface-low border border-outline flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                                         <div class="min-w-0">
                                             <p class="font-body text-xs font-bold text-ink">{{ $license['nama_lisensi'] ?? $license['jenis_lisensi'] ?? '-' }}</p>
                                             <p class="font-body text-[11px] text-ink-muted">
@@ -193,12 +192,21 @@
 
                 <x-pagination :pagination="$pagination" />
             @else
+                @php
+                    $hasFilter = $filters['q'] !== '' || $filters['id_cabor'] > 0 || $filters['jk'] !== '';
+                    $emptyTitle = $hasFilter
+                        ? 'Data '.ucfirst($role).' Tidak Ditemukan'
+                        : 'Data '.ucfirst($role).' Belum Tersedia';
+                    $emptyDescription = $hasFilter
+                        ? 'Tidak ada '.strtolower($role).' yang cocok dengan filter saat ini. Ubah kata kunci atau reset filter.'
+                        : 'Daftar '.strtolower($role).' sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi.';
+                @endphp
                 <x-empty-state
-                    :title="'Data '.ucfirst($role).' Tidak Ditemukan'"
-                    description="Silakan ubah kata kunci pencarian atau pilih cabang olahraga lainnya."
+                    :title="$emptyTitle"
+                    :description="$emptyDescription"
                     icon="badge"
                 >
-                    @if($filters['q'] !== '' || $filters['id_cabor'] > 0 || $filters['jk'] !== '')
+                    @if($hasFilter)
                         <x-button :href="route('coaching.index', ['peran' => $role])" variant="secondary">Reset Filter</x-button>
                     @endif
                 </x-empty-state>

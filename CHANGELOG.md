@@ -2,6 +2,25 @@
 
 Semua perubahan penting pada portal publik Dinas Pemuda dan Olahraga Kabupaten Sinjai dicatat di berkas ini. Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan penomoran versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [0.2.2] - 2026-12-29
+
+### Ditambahkan
+- Integrasi widget aksesibilitas `a11y-sinjaikab` (`https://cdn.jsdelivr.net/gh/kalamangna/a11y-sinjaikab@main/dist/widget.min.js`) dengan atribut `defer` pada layout publik `resources/views/components/layouts/app.blade.php`.
+
+### Diubah
+- Format `<title>` halaman publik diperbarui menjadi `Dinas Pemuda dan Olahraga | Kabupaten Sinjai` pada beranda dan akhiran `| Dispora Sinjai` pada halaman lainnya; pemisah judul panel admin diselaraskan menjadi `| Admin Dispora Sinjai`.
+- Seluruh 7 halaman panel admin dan 11 halaman publik diadaptasi untuk layar ponsel dan tablet: padding `px-4 sm:px-8 lg:px-12`, kelas input `text-base sm:text-sm` guna mencegah zoom otomatis iOS Safari, atribut papan ketik seluler (`enterkeyhint`, `autocapitalize="none"`, `autocorrect="off"`, `spellcheck="false"`), transformasi tabel daftar admin menjadi kartu bertumpuk di bawah breakpoint `md`, tombol CTA lebar penuh di `<sm`, serta penyesuaian tinggi grafik dan gambar.
+- Header dan footer publik maupun admin diadaptasi dengan safe-area inset horizontal/bawah (`env(safe-area-inset-*)`), pemisahan navigasi tab seluler `<sm` pada header admin, penyesuaian grid tablet pada footer publik (`md:col-span-2 lg:col-span-5`), dan target sentuh `min-h-11` hingga breakpoint `lg` pada tautan footer.
+- Mikrocopy publik dan admin diperjelas: pesan error layanan data tidak lagi membocorkan istilah konfigurasi server dan menyebut bagian yang tetap dapat diakses, judul drawer seluler diselaraskan menjadi `Menu Navigasi`, judul kolom alamat footer diganti menjadi `Alamat Kantor`, tautan `Lihat Portal` mengumumkan pembukaan tab baru bagi pembaca layar, dan tombol keluar menampilkan `Keluar...` saat diproses.
+- Label kicker di atas judul pada `page-header.blade.php`, 9 subhalaman portal, `youth.blade.php`, `coaching.blade.php`, dan `documents.blade.php` dihapus sementara label pada beranda dipertahankan.
+- Konsistensi komponen ditingkatkan pada `pagination.blade.php` (padding tombol nonaktif disamakan `px-5 py-2.5` agar lebar tidak berubah antar halaman), `empty-state.blade.php`, dan `leadership-section.blade.php`.
+
+### Diperbaiki
+- Penjaga double-submit di `resources/js/app.js` kini menghormati `event.defaultPrevented` (tombol hapus tetap aktif saat dialog konfirmasi dibatalkan) serta mendukung atribut `data-loading-label`.
+- Penambahan listener `matchMedia('(min-width: 1280px)')` di `resources/js/app.js` untuk menutup drawer navigasi seluler otomatis saat layar membesar melewati breakpoint `xl`, mencegah `overflow-hidden` dan `aria-hidden` tertahan.
+- Penyelesaian `ParseError` pada `resources/views/admin/posts/index.blade.php` dengan memindahkan teks empty state ke blok `@php`.
+- Pembaruan assertion pesan error layanan data pada `tests/Feature/PortalPagesTest.php` agar sesuai teks fallback baru.
+
 ## [0.2.1] - 2026-12-29
 
 ### Diperbaiki

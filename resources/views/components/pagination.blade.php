@@ -15,14 +15,14 @@
             Halaman {{ $currentPage }} dari {{ $totalPages }} • Total {{ number_format($total, 0, ',', '.') }} data
         </p>
 
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center justify-center gap-2">
             @if($currentPage > 1)
                 <x-button :href="request()->fullUrlWithQuery(array_merge($query, ['page' => $currentPage - 1]))" variant="secondary">
                     <span class="material-symbols-outlined text-lg" aria-hidden="true">chevron_left</span>
                     <span>Sebelumnya</span>
                 </x-button>
             @else
-                <span class="inline-flex items-center gap-2 min-h-11 px-4 rounded border border-outline bg-surface-low text-ink-muted text-sm font-bold opacity-60 cursor-not-allowed" aria-disabled="true">
+                <span class="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded border border-outline bg-surface-low text-ink-muted text-sm font-bold opacity-60 cursor-not-allowed" aria-disabled="true">
                     <span class="material-symbols-outlined text-lg" aria-hidden="true">chevron_left</span>
                     <span>Sebelumnya</span>
                 </span>
@@ -34,7 +34,7 @@
                     <span class="material-symbols-outlined text-lg" aria-hidden="true">chevron_right</span>
                 </x-button>
             @else
-                <span class="inline-flex items-center gap-2 min-h-11 px-4 rounded border border-outline bg-surface-low text-ink-muted text-sm font-bold opacity-60 cursor-not-allowed" aria-disabled="true">
+                <span class="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded border border-outline bg-surface-low text-ink-muted text-sm font-bold opacity-60 cursor-not-allowed" aria-disabled="true">
                     <span>Berikutnya</span>
                     <span class="material-symbols-outlined text-lg" aria-hidden="true">chevron_right</span>
                 </span>
