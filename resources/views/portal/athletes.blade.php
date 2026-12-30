@@ -12,7 +12,7 @@
 
     <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-10">
         @if($uniqueAthletes !== null && isset($pagination['total']))
-            <div class="mb-6 p-4 rounded-md bg-surface-mid border border-outline flex items-start gap-3">
+            <div class="mb-5 sm:mb-6 p-3.5 sm:p-4 rounded-md bg-surface-mid border border-outline flex items-start gap-3">
                 <span class="material-symbols-outlined text-navy text-xl shrink-0 mt-0.5" aria-hidden="true">info</span>
                 <p class="font-body text-sm text-ink">
                     Ringkasan statistik mencatat <strong class="tabular-nums">{{ number_format((int) $uniqueAthletes, 0, ',', '.') }} atlet unik</strong>, sedangkan direktori ini menampilkan
@@ -21,9 +21,9 @@
             </div>
         @endif
 
-        <x-card class="p-5 mb-6">
-            <form method="GET" action="{{ route('athletes.index') }}" data-prevent-double-submit class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
-                <div class="lg:col-span-4">
+        <x-card class="p-4 sm:p-5 mb-6">
+            <form method="GET" action="{{ route('athletes.index') }}" data-prevent-double-submit class="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-end">
+                <div class="sm:col-span-6 lg:col-span-4">
                     <label for="q" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">Cari Nama Atlet</label>
                     <input
                         id="q"
@@ -36,7 +36,7 @@
                     >
                 </div>
 
-                <div class="lg:col-span-3">
+                <div class="sm:col-span-6 lg:col-span-3">
                     <label for="id_cabor" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">Cabang Olahraga</label>
                     <select
                         id="id_cabor"
@@ -52,7 +52,7 @@
                     </select>
                 </div>
 
-                <div class="lg:col-span-2">
+                <div class="sm:col-span-5 lg:col-span-2">
                     <label for="jk" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">Jenis Kelamin</label>
                     <select
                         id="jk"
@@ -65,12 +65,12 @@
                     </select>
                 </div>
 
-                <div class="lg:col-span-3 flex gap-2">
-                    <x-button type="submit" variant="primary" class="flex-1">
-                        <span data-submit-label>Terapkan Filter</span>
+                <div class="sm:col-span-7 lg:col-span-3 flex gap-2">
+                    <x-button type="submit" variant="primary" class="flex-1 whitespace-nowrap">
+                        <span data-submit-label>Terapkan</span>
                     </x-button>
                     @if($filters['q'] !== '' || $filters['id_cabor'] > 0 || $filters['jk'] !== '')
-                        <x-button :href="route('athletes.index')" variant="secondary">Reset</x-button>
+                        <x-button :href="route('athletes.index')" variant="secondary" class="whitespace-nowrap">Reset</x-button>
                     @endif
                 </div>
             </form>

@@ -49,6 +49,46 @@ function formatCompactRupiah(value, formatter) {
     return `${sign}Rp ${formatter.format(abs)}`;
 }
 
+const ID_MONTH_ABBR = {
+    januari: 'Jan',
+    februari: 'Feb',
+    maret: 'Mar',
+    april: 'Apr',
+    mei: 'Mei',
+    juni: 'Jun',
+    juli: 'Jul',
+    agustus: 'Agu',
+    september: 'Sep',
+    oktober: 'Okt',
+    november: 'Nov',
+    desember: 'Des',
+};
+
+function formatChartCategoryLabel(label, { isDesktop, isHorizontal }) {
+    const text = String(label ?? '').trim();
+    if (!text) {
+        return '';
+    }
+
+    if (!isHorizontal && !isDesktop) {
+        const monthMatch = text.match(/^(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)(\s+\d{4})?$/i);
+        if (monthMatch) {
+            return `${ID_MONTH_ABBR[monthMatch[1].toLowerCase()]}${monthMatch[2] || ''}`;
+        }
+    }
+
+    const maxLength = isHorizontal ? (isDesktop ? 28 : 18) : (isDesktop ? 20 : 12);
+    if (text.length <= maxLength) {
+        return text;
+    }
+
+    const sliced = text.slice(0, maxLength - 1);
+    const lastSpace = sliced.lastIndexOf(' ');
+    const cut = lastSpace >= Math.floor(maxLength * 0.55) ? sliced.slice(0, lastSpace) : sliced;
+
+    return `${cut.trimEnd()}…`;
+}
+
 async function initCharts() {
     const canvases = document.querySelectorAll('canvas[data-chart-config]');
     if (!canvases.length) {
@@ -60,9 +100,39 @@ async function initCharts() {
 
     const theme = getThemePalette();
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isDesktop = window.matchMedia('(min-width: 640px)').matches;
-    const tickFontSize = isDesktop ? 12 : 11;
+    const desktopQuery = window.matchMedia('(min-width: 640px)');
     const formatter = new Intl.NumberFormat('id-ID');
+    const instances = [];
+
+    const applyResponsiveOptions = (chart, meta, isDesktop) => {
+        const tickFontSize = isDesktop ? 12 : 11;
+        const { isHorizontal, isCurrency } = meta;
+
+        if (chart.options.scales?.x?.ticks) {
+            chart.options.scales.x.ticks.font.size = tickFontSize;
+            chart.options.scales.x.ticks.maxRotation = !isHorizontal && !isDesktop ? 0 : 45;
+            chart.options.scales.x.ticks.callback = function callback(value) {
+                if (isHorizontal && typeof value === 'number') {
+                    return isCurrency
+                        ? formatCompactRupiah(value, formatter)
+                        : formatter.format(value);
+                }
+                return formatChartCategoryLabel(this.getLabelForValue(value), { isDesktop, isHorizontal });
+            };
+        }
+
+        if (chart.options.scales?.y?.ticks) {
+            chart.options.scales.y.ticks.font.size = tickFontSize;
+            chart.options.scales.y.ticks.callback = function callback(value) {
+                if (!isHorizontal && typeof value === 'number') {
+                    return isCurrency
+                        ? formatCompactRupiah(value, formatter)
+                        : formatter.format(value);
+                }
+                return formatChartCategoryLabel(this.getLabelForValue(value), { isDesktop, isHorizontal });
+            };
+        }
+    };
 
     canvases.forEach((canvas) => {
         const raw = canvas.getAttribute('data-chart-config');
@@ -80,8 +150,14 @@ async function initCharts() {
         const isCurrency = Boolean(config.currency);
         const isHorizontal = config.indexAxis === 'y';
         const isStacked = Boolean(config.stacked);
+        const showStackTotal = Boolean(config.showStackTotal && isStacked);
+        const totalUnit = typeof config.totalUnit === 'string' && config.totalUnit.trim() !== ''
+            ? ` ${config.totalUnit.trim()}`
+            : '';
         const type = config.type || 'bar';
+        const rawLabels = config.labels || [];
         const rawDatasets = config.datasets || [];
+        const isDesktop = desktopQuery.matches;
         const datasets = rawDatasets.map((dataset, index) => {
             const tokenColor = dataset.colorToken ? theme.colors[dataset.colorToken] : null;
             const resolvedColor = tokenColor
@@ -95,6 +171,7 @@ async function initCharts() {
                 borderColor: dataset.borderColor || (type === 'doughnut' ? theme.white : resolvedColor),
                 borderWidth: type === 'doughnut' ? 2 : type === 'line' ? 2.5 : 0,
                 borderRadius: type === 'bar' ? (!isStacked || isLastStacked ? 2 : 0) : 0,
+                maxBarThickness: type === 'bar' ? (isHorizontal ? 24 : 48) : undefined,
                 tension: 0.25,
             };
         });
@@ -104,11 +181,13 @@ async function initCharts() {
             existing.destroy();
         }
 
+        const meta = { isHorizontal, isCurrency };
+
         try {
-            new Chart(canvas, {
+            const chart = new Chart(canvas, {
                 type,
                 data: {
-                    labels: config.labels || [],
+                    labels: rawLabels,
                     datasets,
                 },
                 options: {
@@ -116,6 +195,12 @@ async function initCharts() {
                     maintainAspectRatio: false,
                     animation: reduceMotion ? false : undefined,
                     indexAxis: isHorizontal ? 'y' : 'x',
+                    layout: {
+                        padding: {
+                            top: 4,
+                            right: isHorizontal ? 8 : 4,
+                        },
+                    },
                     interaction: {
                         mode: type === 'doughnut' ? 'nearest' : 'index',
                         intersect: type === 'doughnut',
@@ -126,6 +211,8 @@ async function initCharts() {
                             position: 'bottom',
                             labels: {
                                 boxWidth: 12,
+                                boxHeight: 10,
+                                padding: 14,
                                 color: theme.ink,
                                 font: {
                                     family: 'Lato, system-ui, sans-serif',
@@ -137,18 +224,56 @@ async function initCharts() {
                             backgroundColor: theme.navy,
                             titleColor: theme.white,
                             bodyColor: theme.surface,
+                            footerColor: theme.white,
                             padding: 10,
                             cornerRadius: 4,
+                            titleFont: {
+                                family: 'Lato, system-ui, sans-serif',
+                                size: 12,
+                                weight: 'bold',
+                            },
+                            bodyFont: {
+                                family: 'Source Code Pro, monospace',
+                                size: 12,
+                            },
+                            footerFont: {
+                                family: 'Source Code Pro, monospace',
+                                size: 12,
+                                weight: 'bold',
+                            },
                             callbacks: {
+                                title(items) {
+                                    const item = items[0];
+                                    if (!item) {
+                                        return '';
+                                    }
+                                    return String(rawLabels[item.dataIndex] ?? item.label ?? '');
+                                },
                                 label(context) {
                                     const rawValue = type === 'doughnut'
                                         ? context.parsed
                                         : (isHorizontal ? context.parsed.x : context.parsed.y);
                                     const value = typeof rawValue === 'number' ? rawValue : 0;
-                                    const label = context.dataset.label ? `${context.dataset.label}: ` : '';
+                                    const rawLabel = context.dataset.label || '';
+                                    const cleanLabel = isCurrency
+                                        ? rawLabel.replace(/\s*\(Rp\)\s*$/i, '')
+                                        : rawLabel;
+                                    const prefix = cleanLabel ? `${cleanLabel}: ` : '';
                                     return isCurrency
-                                        ? `${label}Rp ${formatter.format(value)}`
-                                        : `${label}${formatter.format(value)}`;
+                                        ? `${prefix}Rp ${formatter.format(value)}`
+                                        : `${prefix}${formatter.format(value)}`;
+                                },
+                                footer(items) {
+                                    if (!showStackTotal || !items.length) {
+                                        return '';
+                                    }
+                                    const total = items.reduce((sum, item) => {
+                                        const val = isHorizontal ? item.parsed.x : item.parsed.y;
+                                        return sum + (typeof val === 'number' ? val : 0);
+                                    }, 0);
+                                    return isCurrency
+                                        ? `Total: Rp ${formatter.format(total)}`
+                                        : `Total: ${formatter.format(total)}${totalUnit}`;
                                 },
                             },
                         },
@@ -164,17 +289,10 @@ async function initCharts() {
                             ticks: {
                                 color: theme.inkMuted,
                                 precision: isHorizontal && !isCurrency ? 0 : undefined,
+                                autoSkipPadding: 8,
                                 font: {
                                     family: 'Source Code Pro, monospace',
-                                    size: tickFontSize,
-                                },
-                                callback(value) {
-                                    if (isHorizontal && typeof value === 'number') {
-                                        return isCurrency
-                                            ? formatCompactRupiah(value, formatter)
-                                            : formatter.format(value);
-                                    }
-                                    return this.getLabelForValue(value);
+                                    size: isDesktop ? 12 : 11,
                                 },
                             },
                         },
@@ -190,25 +308,34 @@ async function initCharts() {
                                 precision: !isHorizontal && !isCurrency ? 0 : undefined,
                                 font: {
                                     family: 'Source Code Pro, monospace',
-                                    size: tickFontSize,
-                                },
-                                callback(value) {
-                                    if (!isHorizontal && typeof value === 'number') {
-                                        return isCurrency
-                                            ? formatCompactRupiah(value, formatter)
-                                            : formatter.format(value);
-                                    }
-                                    return this.getLabelForValue(value);
+                                    size: isDesktop ? 12 : 11,
                                 },
                             },
                         },
                     },
                 },
             });
+
+            if (type !== 'doughnut') {
+                applyResponsiveOptions(chart, meta, isDesktop);
+                chart.update('none');
+                instances.push({ chart, meta });
+            }
         } catch (error) {
             console.error(error);
         }
     });
+
+    if (instances.length) {
+        desktopQuery.addEventListener('change', (event) => {
+            instances.forEach(({ chart, meta }) => {
+                if (chart.canvas?.isConnected) {
+                    applyResponsiveOptions(chart, meta, event.matches);
+                    chart.update('none');
+                }
+            });
+        });
+    }
 }
 
 function initMobileDrawer() {
@@ -503,7 +630,7 @@ async function initRichEditors() {
 
         const quill = new Quill(surface, {
             theme: 'snow',
-            placeholder: 'Tulis isi berita di sini...',
+            placeholder: 'Tulis isi konten di sini...',
             modules: {
                 toolbar: {
                     container: [
@@ -608,7 +735,8 @@ async function initRichEditors() {
         textarea.removeAttribute('required');
         textarea.classList.add('hidden');
 
-        quill.root.setAttribute('aria-label', 'Isi Berita');
+        const linkedLabel = targetId ? document.querySelector(`label[for="${targetId}"]`)?.textContent?.replace('*', '').trim() : '';
+        quill.root.setAttribute('aria-label', linkedLabel || 'Isi konten');
         const describedBy = textarea.getAttribute('aria-describedby');
         if (describedBy) {
             quill.root.setAttribute('aria-describedby', describedBy);

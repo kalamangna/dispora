@@ -2,7 +2,7 @@
     <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-6 sm:py-8">
         <div class="mb-4 sm:mb-5">
             <h1 class="font-headline text-2xl sm:text-3xl font-bold text-navy">PPID Pelaksana</h1>
-            <p class="font-body text-sm text-ink-muted mt-1 tabular-nums">
+            <p class="font-body text-sm text-ink-muted mt-1 tabular-nums" @if($search !== '' || $activeStatus !== '') role="status" @endif>
                 @if($search !== '' || $activeStatus !== '')
                     Ditemukan {{ number_format($requests->total(), 0, ',', '.') }} permohonan sesuai filter.
                 @else
@@ -13,7 +13,7 @@
 
         <x-admin-ppid-tabs active="requests" :pending-count="$pendingCount" />
 
-        <nav aria-label="Filter status permohonan" class="flex overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap sm:overflow-visible gap-2 mb-5">
+        <nav aria-label="Filter status permohonan" class="flex overflow-x-auto -mx-4 px-4 pb-1 sm:mx-0 sm:px-0 sm:pb-0 sm:flex-wrap sm:overflow-visible gap-2 mb-5">
             <a
                 href="{{ route('admin.ppid.requests.index', array_filter(['q' => $search !== '' ? $search : null])) }}"
                 @if($activeStatus === '') aria-current="page" @endif
@@ -50,11 +50,11 @@
                     >
                 </div>
                 <div class="flex gap-2">
-                    <x-button type="submit" variant="secondary" class="flex-1 sm:flex-none">
+                    <x-button type="submit" variant="primary" class="flex-1 sm:flex-none whitespace-nowrap">
                         <span data-submit-label data-loading-label="Mencari...">Cari</span>
                     </x-button>
                     @if($search !== '' || $activeStatus !== '')
-                        <x-button :href="route('admin.ppid.requests.index')" variant="secondary" class="flex-1 sm:flex-none">Reset</x-button>
+                        <x-button :href="route('admin.ppid.requests.index')" variant="secondary" class="flex-1 sm:flex-none whitespace-nowrap">Reset</x-button>
                     @endif
                 </div>
             </form>
@@ -85,6 +85,7 @@
                         <div class="flex items-center gap-2 pt-3 border-t border-outline">
                             <a
                                 href="{{ route('admin.ppid.requests.show', $item->id) }}"
+                                aria-label="Proses permohonan {{ $item->ticket_number }}"
                                 class="flex-1 inline-flex items-center justify-center gap-1 min-h-11 px-3 rounded border border-outline bg-white font-body text-xs font-bold text-navy hover:bg-surface-mid transition-colors"
                             >
                                 <span class="material-symbols-outlined text-base" aria-hidden="true">edit</span>
@@ -106,7 +107,7 @@
                 @endforeach
             </div>
 
-            <x-card class="hidden md:block overflow-hidden">
+            <x-card class="hidden md:block overflow-hidden min-w-0">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>

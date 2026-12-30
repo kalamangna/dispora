@@ -35,7 +35,7 @@ class PageController extends Controller
     public function create(): View
     {
         return view('admin.pages.form', [
-            'page' => new Page(['group' => 'profil']),
+            'page' => new Page(['group' => 'profil', 'is_published' => true]),
         ]);
     }
 
@@ -48,11 +48,12 @@ class PageController extends Controller
             'slug' => $this->resolveSlug($data['title']),
             'group' => 'profil',
             'body' => HtmlSanitizer::clean($data['body']),
+            'is_published' => $request->boolean('is_published'),
             'updated_at_source' => now(),
         ]);
 
-        return redirect()->route('admin.pages.index')
-            ->with('success', 'Halaman profil berhasil ditambahkan.');
+        return redirect()->route('admin.profiles.index')
+            ->with('success', 'Profil berhasil ditambahkan.');
     }
 
     public function edit(Page $page): View
@@ -70,19 +71,20 @@ class PageController extends Controller
             'title' => $data['title'],
             'group' => 'profil',
             'body' => HtmlSanitizer::clean($data['body']),
+            'is_published' => $request->boolean('is_published'),
             'updated_at_source' => now(),
         ]);
 
-        return redirect()->route('admin.pages.index')
-            ->with('success', 'Halaman profil berhasil diperbarui.');
+        return redirect()->route('admin.profiles.index')
+            ->with('success', 'Profil berhasil diperbarui.');
     }
 
     public function destroy(Page $page): RedirectResponse
     {
         $page->delete();
 
-        return redirect()->route('admin.pages.index')
-            ->with('success', 'Halaman profil berhasil dihapus.');
+        return redirect()->route('admin.profiles.index')
+            ->with('success', 'Profil berhasil dihapus.');
     }
 
     /**
@@ -93,10 +95,11 @@ class PageController extends Controller
         return $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'body' => ['required', 'string', 'max:100000'],
+            'is_published' => ['nullable', 'boolean'],
         ], [
-            'title.required' => 'Judul halaman wajib diisi.',
-            'body.required' => 'Isi halaman wajib diisi.',
-            'body.max' => 'Isi halaman terlalu panjang (maksimal 100.000 karakter).',
+            'title.required' => 'Judul profil wajib diisi.',
+            'body.required' => 'Isi profil wajib diisi.',
+            'body.max' => 'Isi profil terlalu panjang (maksimal 100.000 karakter).',
         ]);
     }
 
@@ -104,7 +107,7 @@ class PageController extends Controller
     {
         $base = Str::slug($title);
         if ($base === '') {
-            $base = 'halaman';
+            $base = 'profil';
         }
 
         $candidate = $base;

@@ -34,10 +34,13 @@ class AdminPanelTest extends TestCase
         $this->get(route('admin.posts.index'))
             ->assertRedirect(route('login'));
 
-        $this->get(route('admin.pages.index'))
+        $this->get(route('admin.profiles.index'))
             ->assertRedirect(route('login'));
 
         $this->get(route('admin.users.index'))
+            ->assertRedirect(route('login'));
+
+        $this->get(route('admin.settings.edit'))
             ->assertRedirect(route('login'));
     }
 
@@ -72,6 +75,10 @@ class AdminPanelTest extends TestCase
     {
         $admin = User::factory()->create();
         $superAdmin = User::factory()->superAdmin()->create();
+
+        $this->actingAs($admin)
+            ->get(route('admin.settings.edit'))
+            ->assertOk();
 
         $this->actingAs($admin)
             ->get(route('admin.users.index'))
@@ -203,28 +210,39 @@ class AdminPanelTest extends TestCase
         $user = User::factory()->create();
         $this->actingAs($user);
 
-        $this->post(route('admin.pages.store'), [
+        $this->post(route('admin.profiles.store'), [
             'title' => 'Profil Layanan Daerah',
             'body' => '<p>Didirikan di Sinjai.</p><iframe src="https://evil.test"></iframe>',
-        ])->assertRedirect(route('admin.pages.index'));
+            'is_published' => '1',
+        ])->assertRedirect(route('admin.profiles.index'));
 
         $page = Page::where('slug', 'profil-layanan-daerah')->firstOrFail();
         $this->assertSame('profil-layanan-daerah', $page->slug);
         $this->assertSame('profil', $page->group);
+        $this->assertTrue($page->is_published);
         $this->assertSame('<p>Didirikan di Sinjai.</p>', $page->body);
 
-        $this->put(route('admin.pages.update', $page->id), [
+        $this->get(route('pages.profile'))
+            ->assertOk()
+            ->assertSee('Profil Layanan Daerah');
+
+        $this->put(route('admin.profiles.update', $page->id), [
             'title' => 'Sejarah Dispora',
             'slug' => 'profil-layanan-daerah',
             'body' => '<p>Konten baru.</p>',
-        ])->assertRedirect(route('admin.pages.index'));
+        ])->assertRedirect(route('admin.profiles.index'));
 
         $page->refresh();
         $this->assertSame('profil', $page->group);
+        $this->assertFalse($page->is_published);
         $this->assertSame('<p>Konten baru.</p>', $page->body);
 
-        $this->delete(route('admin.pages.destroy', $page->id))
-            ->assertRedirect(route('admin.pages.index'));
+        $this->get(route('pages.profile'))
+            ->assertOk()
+            ->assertDontSee('Sejarah Dispora');
+
+        $this->delete(route('admin.profiles.destroy', $page->id))
+            ->assertRedirect(route('admin.profiles.index'));
 
         $this->assertDatabaseMissing('pages', ['id' => $page->id]);
     }

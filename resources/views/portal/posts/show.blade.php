@@ -70,7 +70,7 @@
                         <li aria-hidden="true">/</li>
                         <li><a href="{{ route('posts.index') }}" class="hover:text-white transition-colors">Berita</a></li>
                         <li aria-hidden="true">/</li>
-                        <li class="text-white truncate max-w-[180px] sm:max-w-xs" aria-current="page">{{ $post->title }}</li>
+                        <li class="text-white truncate max-w-[160px] sm:max-w-xs" aria-current="page">{{ $post->title }}</li>
                     </ol>
                 </nav>
 
@@ -105,8 +105,8 @@
                 </figure>
             @endif
 
-            <x-card class="p-5 sm:p-10">
-                <div class="editorial-body max-w-[68ch] mx-auto">
+            <x-card class="p-4 sm:p-10 min-w-0">
+                <div class="editorial-body max-w-[68ch] mx-auto break-words">
                     {!! $post->renderedBody() !!}
                 </div>
 
@@ -183,10 +183,10 @@
     @if($relatedPosts->count() > 0)
         <section class="bg-surface-low border-t border-outline py-8 sm:py-12">
             <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-                <h2 class="font-headline text-3xl font-bold text-navy mb-6">Berita Lainnya</h2>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <h2 class="font-headline text-3xl font-bold text-navy mb-5 sm:mb-6">Berita Lainnya</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
                     @foreach($relatedPosts as $related)
-                        <x-card class="p-5 flex flex-col gap-2">
+                        <x-card class="p-4 sm:p-5 flex flex-col gap-2">
                             @if($related->published_at)
                                 <time datetime="{{ $related->published_at->toDateString() }}" class="font-label text-xs font-semibold uppercase tracking-wide text-ink-muted">
                                     {{ $related->published_at->locale('id')->translatedFormat('d F Y') }}

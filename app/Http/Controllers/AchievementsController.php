@@ -73,6 +73,8 @@ class AchievementsController extends Controller
                 'type' => 'bar',
                 'indexAxis' => 'y',
                 'stacked' => true,
+                'showStackTotal' => true,
+                'totalUnit' => 'medali',
                 'labels' => $data['per_cabor']['labels'],
                 'datasets' => array_values(array_filter(array_map(function (array $series): ?array {
                     if (($series['name'] ?? '') === 'Partisipasi') {

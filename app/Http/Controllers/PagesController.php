@@ -10,6 +10,7 @@ class PagesController extends Controller
     public function profile(): View
     {
         $pages = Page::query()
+            ->published()
             ->whereIn('group', ['profil', 'arsip'])
             ->orderByRaw("CASE slug
                 WHEN 'visi-misi' THEN 0

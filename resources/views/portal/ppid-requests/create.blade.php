@@ -135,6 +135,7 @@
                         name="information_detail"
                         rows="4"
                         required
+                        placeholder="Contoh: Salinan laporan kinerja tahun 2024 bidang olahraga"
                         @error('information_detail') aria-invalid="true" aria-describedby="information_detail-error" @enderror
                         class="w-full px-3 py-2 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('information_detail') ? 'border-danger' : 'border-outline' }}"
                     >{{ old('information_detail') }}</textarea>

@@ -28,7 +28,7 @@
                     href="{{ route('ppid.index') }}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Lihat halaman PPID publik di tab baru"
+                    aria-label="Lihat PPID Publik di tab baru"
                     class="inline-flex items-center justify-center gap-1.5 min-h-11 w-full sm:w-auto px-4 rounded border border-outline bg-white font-body text-sm font-bold text-navy hover:bg-surface-mid transition-colors"
                 >
                     <span>Lihat PPID Publik</span>
@@ -190,8 +190,8 @@
                                     <span>Lihat PDF saat ini{{ $document->formattedFileSize() ? ' ('.$document->formattedFileSize().')' : '' }}</span>
                                     <span class="material-symbols-outlined text-base" aria-hidden="true">open_in_new</span>
                                 </a>
-                                <label class="inline-flex items-center gap-2 min-h-11 sm:min-h-0 text-xs text-danger-ink font-bold cursor-pointer">
-                                    <input type="checkbox" name="remove_file" value="1" class="w-4 h-4 rounded border-outline text-danger">
+                                <label for="remove_file" class="inline-flex items-center gap-2 min-h-11 sm:min-h-0 text-xs text-danger-ink font-bold cursor-pointer">
+                                    <input id="remove_file" type="checkbox" name="remove_file" value="1" class="w-4 h-4 rounded border-outline text-danger">
                                     <span>Hapus berkas ini</span>
                                 </label>
                             </div>
@@ -236,8 +236,8 @@
                 </div>
 
                 <div>
-                    <label class="inline-flex items-center gap-2 min-h-11 text-sm text-ink cursor-pointer">
-                        <input type="checkbox" name="is_published" value="1" @checked($isPublishedChecked) class="w-4 h-4 rounded border-outline text-navy">
+                    <label for="is_published" class="inline-flex items-center gap-2 min-h-11 text-sm text-ink cursor-pointer">
+                        <input id="is_published" type="checkbox" name="is_published" value="1" @checked($isPublishedChecked) class="w-4 h-4 rounded border-outline text-navy">
                         <span>Tampilkan di halaman PPID publik</span>
                     </label>
                 </div>

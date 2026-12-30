@@ -37,9 +37,9 @@
             />
         </div>
 
-        <x-card class="p-5 mb-6">
-            <form method="GET" action="{{ route('sports.index') }}" data-prevent-double-submit class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
-                <div class="md:col-span-6">
+        <x-card class="p-4 sm:p-5 mb-6">
+            <form method="GET" action="{{ route('sports.index') }}" data-prevent-double-submit class="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-end">
+                <div class="sm:col-span-7 lg:col-span-6">
                     <label for="q" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">Cari Cabang Olahraga</label>
                     <input
                         id="q"
@@ -52,7 +52,7 @@
                     >
                 </div>
 
-                <div class="md:col-span-3">
+                <div class="sm:col-span-5 lg:col-span-3">
                     <label for="induk" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">Induk Organisasi</label>
                     <select
                         id="induk"
@@ -65,18 +65,23 @@
                     </select>
                 </div>
 
-                <div class="md:col-span-3 flex gap-2">
-                    <x-button type="submit" variant="primary" class="flex-1">
-                        <span data-submit-label>Terapkan Filter</span>
+                <div class="sm:col-span-12 lg:col-span-3 flex gap-2">
+                    <x-button type="submit" variant="primary" class="flex-1 whitespace-nowrap">
+                        <span data-submit-label>Terapkan</span>
                     </x-button>
                     @if($search !== '' || $parentFilter !== '')
-                        <x-button :href="route('sports.index')" variant="secondary">Reset</x-button>
+                        <x-button :href="route('sports.index')" variant="secondary" class="whitespace-nowrap">Reset</x-button>
                     @endif
                 </div>
             </form>
         </x-card>
 
         @if(count($sports) > 0)
+            @if($search !== '' || $parentFilter !== '')
+                <p class="font-body text-sm text-ink-muted mb-4" role="status">
+                    Menampilkan <span class="font-bold text-navy tabular-nums">{{ count($sports) }}</span> cabang olahraga.
+                </p>
+            @endif
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 @foreach($sports as $sport)
                     @php
@@ -109,7 +114,7 @@
                             </dl>
                         </div>
 
-                        <div class="pt-3 border-t border-outline flex items-center justify-between gap-2">
+                        <div class="pt-3 border-t border-outline flex flex-wrap items-center justify-between gap-2">
                             <a
                                 href="{{ route('athletes.index', ['id_cabor' => $sport['id_cabor'] ?? null]) }}"
                                 aria-label="Lihat atlet {{ $sport['nama_cabor'] ?? 'cabang ini' }}"

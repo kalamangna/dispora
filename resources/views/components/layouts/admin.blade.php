@@ -7,13 +7,13 @@
     $logoUrl = asset('images/logo.png');
     $navItems = [
         ['label' => 'Berita', 'route' => 'admin.posts.index', 'match' => 'admin.posts.*'],
-        ['label' => 'Profil', 'route' => 'admin.pages.index', 'match' => 'admin.pages.*'],
+        ['label' => 'Profil', 'route' => 'admin.profiles.index', 'match' => 'admin.profiles.*'],
         ['label' => 'PPID', 'route' => 'admin.ppid.index', 'match' => 'admin.ppid.*'],
+        ['label' => 'Pengaturan', 'route' => 'admin.settings.edit', 'match' => 'admin.settings.*'],
     ];
 
     if (auth()->user()?->isSuperAdmin()) {
         $navItems[] = ['label' => 'Akun', 'route' => 'admin.users.index', 'match' => 'admin.users.*'];
-        $navItems[] = ['label' => 'Pengaturan', 'route' => 'admin.settings.edit', 'match' => 'admin.settings.*'];
     }
 @endphp
 
@@ -54,7 +54,7 @@
                             >
                         </div>
                         <div class="flex flex-col leading-tight min-w-0">
-                            <span class="font-headline text-sm sm:text-base font-bold tracking-tight text-white truncate">ADMIN DISPORA</span>
+                            <span class="font-headline text-sm sm:text-base font-bold tracking-tight text-white truncate">DISPORA SINJAI</span>
                             <span class="font-label text-[11px] uppercase tracking-wider text-navy-muted truncate">Panel Admin</span>
                         </div>
                     </a>
@@ -96,9 +96,9 @@
                         <span class="material-symbols-outlined text-base" aria-hidden="true">open_in_new</span>
                     </a>
 
-                    <span class="hidden xl:inline-flex items-center gap-2 font-body text-xs text-navy-muted">
-                        <span class="truncate max-w-36">{{ auth()->user()->name }}</span>
-                        <span class="px-1.5 py-0.5 rounded-sm bg-white/10 text-white font-label text-[11px] uppercase tracking-wide">
+                    <span class="hidden lg:inline-flex items-center gap-2 font-body text-xs text-navy-muted">
+                        <span class="hidden xl:inline truncate max-w-36">{{ auth()->user()->name }}</span>
+                        <span class="px-1.5 py-0.5 rounded-sm bg-white/10 text-white font-label text-[11px] uppercase tracking-wide whitespace-nowrap">
                             {{ auth()->user()->roleLabel() }}
                         </span>
                     </span>
@@ -118,9 +118,9 @@
                 </div>
             </div>
 
-            <nav aria-label="Navigasi Admin Sekunder" class="lg:hidden border-t border-white/15">
+            <nav aria-label="Navigasi Admin Seluler" class="lg:hidden border-t border-white/15">
                 <div class="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-2 sm:gap-4 overflow-x-auto">
+                    <div class="flex items-center gap-2 sm:gap-4 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
                         @foreach($navItems as $item)
                             @php
                                 $active = request()->routeIs($item['match']);
@@ -128,7 +128,7 @@
                             <a
                                 href="{{ route($item['route']) }}"
                                 @if($active) aria-current="page" @endif
-                                class="inline-flex items-center min-h-11 px-2 border-b-2 font-body text-sm font-bold transition-colors whitespace-nowrap shrink-0 {{ $active ? 'text-white border-white' : 'text-navy-muted border-transparent hover:text-white' }}"
+                                class="inline-flex items-center min-h-11 px-2 border-b-2 font-body text-sm font-bold transition-colors whitespace-nowrap shrink-0 {{ $active ? 'text-white border-accent' : 'text-navy-muted border-transparent hover:text-white' }}"
                             >
                                 {{ $item['label'] }}
                             </a>
@@ -136,7 +136,7 @@
                     </div>
                     <span class="hidden sm:inline-flex items-center gap-2 font-body text-xs text-navy-muted shrink-0">
                         <span class="truncate max-w-32">{{ auth()->user()->name }}</span>
-                        <span class="px-1.5 py-0.5 rounded-sm bg-white/10 text-white font-label text-[11px] uppercase tracking-wide">
+                        <span class="px-1.5 py-0.5 rounded-sm bg-white/10 text-white font-label text-[11px] uppercase tracking-wide whitespace-nowrap">
                             {{ auth()->user()->roleLabel() }}
                         </span>
                     </span>
@@ -168,9 +168,14 @@
     </main>
 
     <footer class="border-t border-outline bg-white mt-8 sm:mt-12 pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-3 sm:py-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pb-[max(1rem,env(safe-area-inset-bottom))] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:gap-2 text-xs text-ink-muted">
-            <p>&copy; {{ now()->year }} Dispora Sinjai | Panel Admin</p>
-            <a href="{{ route('home') }}" class="inline-flex items-center min-h-11 lg:min-h-0 font-bold text-navy hover:text-accent-dark transition-colors">Kembali ke Portal Publik</a>
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-3 sm:py-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pb-[max(1rem,env(safe-area-inset-bottom))] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5 sm:gap-4 text-xs text-ink-muted">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2 min-w-0">
+                <p>&copy; {{ now()->year }} Dispora Sinjai | Panel Admin</p>
+                @auth
+                    <p class="sm:hidden text-ink-muted break-words">Masuk sebagai <strong class="text-navy">{{ auth()->user()->name }}</strong> ({{ auth()->user()->roleLabel() }})</p>
+                @endauth
+            </div>
+            <a href="{{ route('home') }}" class="inline-flex items-center min-h-11 lg:min-h-0 font-bold text-navy hover:text-accent-dark transition-colors whitespace-nowrap shrink-0">Kembali ke Portal Publik</a>
         </div>
     </footer>
 </body>

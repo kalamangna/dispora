@@ -18,35 +18,35 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 mb-8 sm:mb-10">
-            <x-card class="lg:col-span-7 p-4 sm:p-6">
+            <x-card class="lg:col-span-7 p-4 sm:p-6 min-w-0">
                 <h2 class="font-headline text-2xl font-bold text-navy mb-1">Kegiatan OKP per Tahun</h2>
-                <p class="font-body text-xs text-ink-muted mb-4">Jumlah kegiatan kepemudaan tercatat per tahun.</p>
+                <p class="font-body text-xs text-ink-muted mb-4">Jumlah kegiatan kepemudaan tercatat setiap tahun.</p>
                 @if($activityChart)
-                    <div class="relative h-56 sm:h-64 w-full">
+                    <div class="relative h-60 sm:h-64 w-full">
                         <canvas
-                            aria-label="Grafik jumlah kegiatan OKP per tahun"
+                            aria-label="Grafik jumlah kegiatan organisasi kepemudaan per tahun. Rincian tersedia pada daftar Rincian Tahunan di samping."
                             role="img"
                             data-chart-config="{{ json_encode($activityChart, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) }}"
-                        ></canvas>
+                        >Grafik memerlukan JavaScript. Lihat daftar Rincian Tahunan di samping.</canvas>
                     </div>
                 @else
-                    <x-empty-state title="Grafik Kegiatan Belum Tersedia" description="Data kegiatan OKP per tahun sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="bar_chart" />
+                    <x-empty-state embedded title="Grafik Kegiatan Belum Tersedia" description="Data kegiatan OKP per tahun sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="bar_chart" />
                 @endif
             </x-card>
 
-            <x-card class="lg:col-span-5 p-4 sm:p-6">
+            <x-card class="lg:col-span-5 p-4 sm:p-6 min-w-0">
                 <h2 class="font-headline text-2xl font-bold text-navy mb-4">Distribusi Jenis OKP</h2>
                 @if(count($byType) > 0)
                     <ul class="divide-y divide-outline">
                         @foreach($byType as $row)
                             <li class="py-3 flex items-center justify-between gap-3">
-                                <span class="font-body text-sm font-bold text-ink">{{ $row['jenis_organisasi'] ?? '-' }}</span>
-                                <x-badge variant="success" class="tabular-nums">{{ number_format((int) ($row['jumlah_okp'] ?? 0), 0, ',', '.') }} OKP</x-badge>
+                                <span class="font-body text-sm font-bold text-ink min-w-0">{{ $row['jenis_organisasi'] ?? '-' }}</span>
+                                <x-badge variant="success" class="tabular-nums shrink-0">{{ number_format((int) ($row['jumlah_okp'] ?? 0), 0, ',', '.') }} OKP</x-badge>
                             </li>
                         @endforeach
                     </ul>
                 @else
-                    <x-empty-state title="Data Jenis OKP Belum Tersedia" description="Sebaran jenis organisasi kepemudaan sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="groups" />
+                    <x-empty-state embedded title="Data Jenis OKP Belum Tersedia" description="Sebaran jenis organisasi kepemudaan sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="groups" />
                 @endif
 
                 @if(count($activitiesByYear) > 0)
@@ -54,9 +54,9 @@
                         <h3 class="font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-3">Rincian Tahunan</h3>
                         <ul class="space-y-2 text-sm">
                             @foreach($activitiesByYear as $row)
-                                <li class="flex items-center justify-between">
+                                <li class="flex items-center justify-between gap-3">
                                     <span class="font-body text-ink-muted">Tahun {{ $row['label_tahun'] ?? $row['tahun'] ?? '-' }}</span>
-                                    <span class="font-label font-bold text-navy tabular-nums">{{ (int) ($row['jumlah_kegiatan'] ?? 0) }} kegiatan</span>
+                                    <span class="font-label font-bold text-navy tabular-nums whitespace-nowrap shrink-0">{{ (int) ($row['jumlah_kegiatan'] ?? 0) }} kegiatan</span>
                                 </li>
                             @endforeach
                         </ul>
@@ -65,7 +65,7 @@
             </x-card>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
             <div class="lg:col-span-5">
                 <div class="rounded-md overflow-hidden border border-outline">
                     <img
@@ -81,7 +81,7 @@
 
             <div class="lg:col-span-7 flex flex-col gap-4">
                 <h2 class="font-headline text-3xl font-bold text-navy">Agenda Strategis Pemuda Sinjai</h2>
-                <div class="grid grid-cols-1 gap-4">
+                <div class="grid grid-cols-1 gap-3 sm:gap-4">
                     @foreach($programs as $program)
                         <x-card variant="top-rule" rule="green" class="p-4 sm:p-5">
                             <h3 class="font-body text-lg font-bold text-navy">{{ $program['title'] }}</h3>

@@ -15,7 +15,7 @@
             <h2 class="font-headline text-3xl font-bold text-navy mb-2">Program TC &amp; Pemantauan Berkala</h2>
             <p class="font-body text-sm text-ink-muted mb-6">Tiga fokus utama pembinaan prestasi olahraga Kabupaten Sinjai.</p>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
                 @foreach($trainingCenters as $tc)
                     <x-card class="overflow-hidden flex flex-col">
                         <img
@@ -26,7 +26,7 @@
                             class="w-full h-44 object-cover"
                             loading="lazy"
                         >
-                        <div class="p-5 flex flex-col gap-2 flex-1">
+                        <div class="p-4 sm:p-5 flex flex-col gap-2 flex-1">
                             <h3 class="font-body text-lg font-bold text-navy">{{ $tc['title'] }}</h3>
                             <p class="font-label text-xs uppercase text-ink-muted">{{ $tc['location'] }}</p>
                             <p class="font-body text-sm text-ink-muted mt-1">{{ $tc['description'] }}</p>
@@ -61,11 +61,11 @@
                 </nav>
             </div>
 
-            <x-card class="p-5 mb-6">
-                <form method="GET" action="{{ route('coaching.index') }}" data-prevent-double-submit class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
+            <x-card class="p-4 sm:p-5 mb-6">
+                <form method="GET" action="{{ route('coaching.index') }}" data-prevent-double-submit class="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-end">
                     <input type="hidden" name="peran" value="{{ $role }}">
 
-                    <div class="lg:col-span-4">
+                    <div class="sm:col-span-6 lg:col-span-4">
                         <label for="q" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">Cari Nama {{ ucfirst($role) }}</label>
                         <input
                             id="q"
@@ -78,7 +78,7 @@
                         >
                     </div>
 
-                    <div class="lg:col-span-3">
+                    <div class="sm:col-span-6 lg:col-span-3">
                         <label for="id_cabor" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">Cabang Olahraga</label>
                         <select
                             id="id_cabor"
@@ -94,7 +94,7 @@
                         </select>
                     </div>
 
-                    <div class="lg:col-span-2">
+                    <div class="sm:col-span-5 lg:col-span-2">
                         <label for="jk" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">Jenis Kelamin</label>
                         <select
                             id="jk"
@@ -107,12 +107,12 @@
                         </select>
                     </div>
 
-                    <div class="lg:col-span-3 flex gap-2">
-                        <x-button type="submit" variant="primary" class="flex-1">
-                            <span data-submit-label>Terapkan Filter</span>
+                    <div class="sm:col-span-7 lg:col-span-3 flex gap-2">
+                        <x-button type="submit" variant="primary" class="flex-1 whitespace-nowrap">
+                            <span data-submit-label>Terapkan</span>
                         </x-button>
                         @if($filters['q'] !== '' || $filters['id_cabor'] > 0 || $filters['jk'] !== '')
-                            <x-button :href="route('coaching.index', ['peran' => $role])" variant="secondary">Reset</x-button>
+                            <x-button :href="route('coaching.index', ['peran' => $role])" variant="secondary" class="whitespace-nowrap">Reset</x-button>
                         @endif
                     </div>
                 </form>
@@ -179,7 +179,7 @@
                                             </p>
                                         </div>
                                         @if($status !== '')
-                                            <x-badge :variant="$variant" class="shrink-0">{{ $status }}</x-badge>
+                                            <x-badge :variant="$variant" class="shrink-0 self-start sm:self-auto">{{ $status }}</x-badge>
                                         @endif
                                     </div>
                                 @empty

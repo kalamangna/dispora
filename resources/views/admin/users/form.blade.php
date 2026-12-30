@@ -85,7 +85,7 @@
                                 <option value="{{ $key }}" @selected(old('role', $account->role) === $key)>{{ $label }}</option>
                             @endforeach
                         </select>
-                        <p id="role-help" class="mt-1 font-body text-xs text-ink-muted">Super Admin kelola akun dan pengaturan.</p>
+                        <p id="role-help" class="mt-1 font-body text-xs text-ink-muted">Super Admin dapat mengelola akun pengelola.</p>
                         @error('role')
                             <p id="role-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
                         @enderror

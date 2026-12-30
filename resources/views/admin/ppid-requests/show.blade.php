@@ -17,7 +17,7 @@
                 @if($item->isOverdue())
                     <x-badge variant="danger">Lewat Tenggat</x-badge>
                 @elseif($item->isDueSoon())
-                    <x-badge variant="warning">Segera Jatuh Tempo</x-badge>
+                    <x-badge variant="warning">H-2 Tenggat</x-badge>
                 @endif
             </div>
         </div>
@@ -50,11 +50,11 @@
                     </div>
                     <div class="sm:col-span-2">
                         <dt class="font-label text-xs uppercase tracking-wide text-ink-muted">Rincian Informasi</dt>
-                        <dd class="font-body text-ink mt-1 whitespace-pre-line p-3.5 rounded border border-outline bg-surface-low text-pretty">{{ $item->information_detail }}</dd>
+                        <dd class="font-body text-ink mt-1 whitespace-pre-line break-words p-3.5 rounded border border-outline bg-surface-low text-pretty">{{ $item->information_detail }}</dd>
                     </div>
                     <div class="sm:col-span-2">
                         <dt class="font-label text-xs uppercase tracking-wide text-ink-muted">Tujuan Penggunaan</dt>
-                        <dd class="font-body text-ink mt-0.5 text-pretty">{{ $item->usage_purpose }}</dd>
+                        <dd class="font-body text-ink mt-0.5 break-words text-pretty">{{ $item->usage_purpose }}</dd>
                     </div>
                 </dl>
             </x-card>
@@ -119,8 +119,8 @@
                                     <span>Unduh PDF saat ini{{ $item->formattedResponseFileSize() ? ' ('.$item->formattedResponseFileSize().')' : '' }}</span>
                                     <span class="material-symbols-outlined text-base" aria-hidden="true">open_in_new</span>
                                 </a>
-                                <label class="inline-flex items-center gap-2 min-h-11 sm:min-h-0 text-xs text-danger-ink font-bold cursor-pointer">
-                                    <input type="checkbox" name="remove_response_file" value="1" class="w-4 h-4 rounded border-outline text-danger">
+                                <label for="remove_response_file" class="inline-flex items-center gap-2 min-h-11 sm:min-h-0 text-xs text-danger-ink font-bold cursor-pointer">
+                                    <input id="remove_response_file" type="checkbox" name="remove_response_file" value="1" class="w-4 h-4 rounded border-outline text-danger">
                                     <span>Hapus berkas ini</span>
                                 </label>
                             </div>

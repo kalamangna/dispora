@@ -22,9 +22,9 @@
         </div>
 
         <x-card variant="top-rule" rule="navy" class="p-4 sm:p-8">
-            <form method="POST" action="{{ route('ppid.requests.track.submit') }}" data-prevent-double-submit class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+            <form method="POST" action="{{ route('ppid.requests.track.submit') }}" data-prevent-double-submit class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
                 @csrf
-                <div class="md:col-span-5">
+                <div>
                     <label for="ticket_number" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">
                         Nomor Tiket <span class="text-danger-ink" aria-hidden="true">*</span>
                     </label>
@@ -47,7 +47,7 @@
                     @enderror
                 </div>
 
-                <div class="md:col-span-4">
+                <div>
                     <label for="contact" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">
                         Email atau WhatsApp <span class="text-danger-ink" aria-hidden="true">*</span>
                     </label>
@@ -70,8 +70,8 @@
                     @enderror
                 </div>
 
-                <div class="md:col-span-3 md:pt-[22px]">
-                    <x-button type="submit" variant="primary" class="w-full">
+                <div class="sm:col-span-2 flex sm:justify-end">
+                    <x-button type="submit" variant="primary" class="w-full sm:w-auto whitespace-nowrap">
                         <span data-submit-label data-loading-label="Mencari...">Cek Status</span>
                     </x-button>
                 </div>
@@ -99,7 +99,7 @@
                     </div>
                     <div class="sm:col-span-2">
                         <dt class="font-label text-xs uppercase tracking-wide text-ink-muted">Rincian Informasi</dt>
-                        <dd class="font-body text-ink mt-1 whitespace-pre-line text-pretty">{{ $result->information_detail }}</dd>
+                        <dd class="font-body text-ink mt-1 whitespace-pre-line break-words text-pretty">{{ $result->information_detail }}</dd>
                     </div>
                     <div class="sm:col-span-2">
                         <dt class="font-label text-xs uppercase tracking-wide text-ink-muted">Cara Memperoleh</dt>
@@ -116,7 +116,7 @@
                             </p>
                         @endif
                         @if($result->response_note)
-                            <p class="font-body text-sm text-ink whitespace-pre-line p-4 rounded border border-outline bg-surface-low text-pretty">{{ $result->response_note }}</p>
+                            <p class="font-body text-sm text-ink whitespace-pre-line break-words p-4 rounded border border-outline bg-surface-low text-pretty">{{ $result->response_note }}</p>
                         @endif
                         @if($downloadUrl)
                             <div>

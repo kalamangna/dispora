@@ -23,7 +23,7 @@
         </div>
 
         @if(count($categories) > 0)
-            <nav class="flex overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap sm:overflow-visible items-center gap-2 mb-6" aria-label="Filter kategori fasilitas">
+            <nav class="flex overflow-x-auto -mx-4 px-4 pb-1 sm:mx-0 sm:px-0 sm:pb-0 sm:flex-wrap sm:overflow-visible items-center gap-2 mb-6" aria-label="Filter kategori fasilitas">
                 <a
                     href="{{ route('facilities.index') }}"
                     @if($selectedCategory === '') aria-current="page" @endif
@@ -48,7 +48,7 @@
         @endif
 
         @if(count($locations) > 0)
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-10 sm:mb-12">
                 @foreach($locations as $location)
                     <x-card variant="top-rule" rule="navy" class="p-4 sm:p-5 flex flex-col justify-between gap-4">
                         <div>
@@ -117,90 +117,92 @@
 
         <div class="border-t border-outline pt-10">
             <h2 class="font-headline text-3xl font-bold text-navy mb-2">Transparansi PAD Retribusi Tahun {{ $year }}</h2>
-            <p class="font-body text-sm text-ink-muted mb-6">Bendahara memverifikasi seluruh transaksi dalam angka ini.</p>
+            <p class="font-body text-sm text-ink-muted mb-6">Angka hanya mencakup transaksi yang sudah diverifikasi bendahara.</p>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-                <x-card class="p-4 sm:p-6">
-                    <h3 class="font-body text-lg font-bold text-navy mb-4">Realisasi PAD per Bulan</h3>
+                <x-card class="p-4 sm:p-6 min-w-0">
+                    <h3 class="font-body text-lg font-bold text-navy mb-1">Realisasi PAD per Bulan</h3>
+                    <p class="font-body text-xs text-ink-muted mb-4">Total per bulan dari transaksi terverifikasi bendahara.</p>
                     @if($monthlyChart)
-                        <div class="relative h-60 sm:h-72 w-full">
+                        <div class="relative h-64 sm:h-72 w-full">
                             <canvas
-                                aria-label="Grafik realisasi PAD per bulan"
+                                aria-label="Grafik total PAD retribusi per bulan tahun {{ $year }} dalam rupiah"
                                 role="img"
                                 data-chart-config="{{ json_encode($monthlyChart, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) }}"
-                            ></canvas>
+                            >Grafik memerlukan JavaScript. Lihat rincian kategori dan metode pembayaran di bawah.</canvas>
                         </div>
                     @else
-                        <x-empty-state title="Data PAD Bulanan Belum Tersedia" description="Realisasi bulanan sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="bar_chart" />
+                        <x-empty-state embedded title="Grafik PAD Bulanan Belum Tersedia" description="Realisasi bulanan sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="bar_chart" />
                     @endif
                 </x-card>
 
-                <x-card class="p-4 sm:p-6">
-                    <h3 class="font-body text-lg font-bold text-navy mb-4">Kontribusi PAD per Fasilitas</h3>
+                <x-card class="p-4 sm:p-6 min-w-0">
+                    <h3 class="font-body text-lg font-bold text-navy mb-1">Kontribusi PAD per Fasilitas</h3>
+                    <p class="font-body text-xs text-ink-muted mb-4">Total retribusi terverifikasi per lokasi fasilitas.</p>
                     @if($facilityChart)
                         @php
-                            $facilityChartHeight = max(240, count($facilityChart['labels'] ?? []) * 36 + 56);
+                            $facilityChartHeight = max(260, count($facilityChart['labels'] ?? []) * 36 + 76);
                         @endphp
                         <div class="relative w-full" style="height: {{ $facilityChartHeight }}px">
                             <canvas
-                                aria-label="Grafik kontribusi PAD per fasilitas"
+                                aria-label="Grafik kontribusi PAD retribusi per lokasi fasilitas tahun {{ $year }} dalam rupiah"
                                 role="img"
                                 data-chart-config="{{ json_encode($facilityChart, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) }}"
-                            ></canvas>
+                            >Grafik memerlukan JavaScript. Lihat rincian kategori di bawah.</canvas>
                         </div>
                     @else
-                        <x-empty-state title="Data PAD per Fasilitas Belum Tersedia" description="Kontribusi per fasilitas sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="bar_chart" />
+                        <x-empty-state embedded title="Grafik PAD per Fasilitas Belum Tersedia" description="Kontribusi per fasilitas sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="bar_chart" />
                     @endif
                 </x-card>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <x-card class="lg:col-span-7 p-4 sm:p-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+                <x-card class="lg:col-span-7 p-4 sm:p-6 min-w-0">
                     <h3 class="font-body text-lg font-bold text-navy mb-4">Ringkasan per Kategori Retribusi</h3>
                     @if(count($padByCategory) > 0)
-                        <div class="overflow-x-auto">
+                        <div class="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
                             <table class="w-full text-left border-collapse text-sm">
                                 <thead>
                                     <tr class="border-b-2 border-navy font-label text-xs uppercase text-ink-muted">
                                         <th scope="col" class="py-2.5 pr-3">Kategori</th>
-                                        <th scope="col" class="py-2.5 px-2 text-right">Transaksi</th>
-                                        <th scope="col" class="py-2.5 pl-2 text-right">Total (Rp)</th>
+                                        <th scope="col" class="py-2.5 px-2 text-right whitespace-nowrap">Transaksi</th>
+                                        <th scope="col" class="py-2.5 pl-2 text-right whitespace-nowrap">Total (Rp)</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-outline">
                                     @foreach($padByCategory as $row)
                                         <tr>
                                             <td class="py-2.5 pr-3 font-bold text-ink">{{ $row['nama_kategori'] ?? '-' }}</td>
-                                            <td class="py-2.5 px-2 text-right font-label tabular-nums">{{ number_format((int) ($row['jumlah_transaksi'] ?? 0), 0, ',', '.') }}</td>
-                                            <td class="py-2.5 pl-2 text-right font-label font-bold text-navy tabular-nums">Rp {{ number_format((int) ($row['total_rp'] ?? 0), 0, ',', '.') }}</td>
+                                            <td class="py-2.5 px-2 text-right font-label tabular-nums whitespace-nowrap">{{ number_format((int) ($row['jumlah_transaksi'] ?? 0), 0, ',', '.') }}</td>
+                                            <td class="py-2.5 pl-2 text-right font-label font-bold text-navy tabular-nums whitespace-nowrap">Rp {{ number_format((int) ($row['total_rp'] ?? 0), 0, ',', '.') }}</td>
                                         </tr>
                                     @endforeach
                                 </tbody>
                             </table>
                         </div>
                     @else
-                        <x-empty-state title="Belum Ada Data Kategori" description="Ringkasan retribusi per kategori sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="payments" />
+                        <x-empty-state embedded title="Data Kategori Belum Tersedia" description="Ringkasan retribusi per kategori sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="payments" />
                     @endif
                 </x-card>
 
-                <x-card class="lg:col-span-5 p-4 sm:p-6">
+                <x-card class="lg:col-span-5 p-4 sm:p-6 min-w-0">
                     <h3 class="font-body text-lg font-bold text-navy mb-4">Metode Pembayaran</h3>
                     @if(count($padByMethod) > 0)
                         <ul class="divide-y divide-outline">
                             @foreach($padByMethod as $row)
                                 <li class="py-3 flex items-center justify-between gap-3">
-                                    <div>
+                                    <div class="min-w-0">
                                         <p class="font-body text-sm font-bold text-navy">{{ $row['metode_pembayaran'] ?? '-' }}</p>
                                         <p class="font-body text-xs text-ink-muted tabular-nums">{{ number_format((int) ($row['jumlah_transaksi'] ?? 0), 0, ',', '.') }} transaksi</p>
                                     </div>
-                                    <span class="font-label text-sm font-bold text-sinjai-green-ink tabular-nums">
+                                    <span class="font-label text-sm font-bold text-sinjai-green-ink tabular-nums whitespace-nowrap shrink-0">
                                         Rp {{ number_format((int) ($row['total_rp'] ?? 0), 0, ',', '.') }}
                                     </span>
                                 </li>
                             @endforeach
                         </ul>
                     @else
-                        <x-empty-state title="Belum Ada Data Metode Pembayaran" description="Rekap metode pembayaran sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="payments" />
+                        <x-empty-state embedded title="Data Metode Pembayaran Belum Tersedia" description="Rekap metode pembayaran sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="payments" />
                     @endif
                 </x-card>
             </div>

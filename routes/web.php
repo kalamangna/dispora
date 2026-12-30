@@ -95,12 +95,13 @@ Route::middleware(['auth', 'admin_headers'])->prefix('admin')->name('admin.')->g
     Route::put('/berita/{post:id}', [AdminPostController::class, 'update'])->name('posts.update');
     Route::delete('/berita/{post:id}', [AdminPostController::class, 'destroy'])->name('posts.destroy');
 
-    Route::get('/halaman', [AdminPageController::class, 'index'])->name('pages.index');
-    Route::get('/halaman/tambah', [AdminPageController::class, 'create'])->name('pages.create');
-    Route::post('/halaman', [AdminPageController::class, 'store'])->name('pages.store');
-    Route::get('/halaman/{page:id}/edit', [AdminPageController::class, 'edit'])->name('pages.edit');
-    Route::put('/halaman/{page:id}', [AdminPageController::class, 'update'])->name('pages.update');
-    Route::delete('/halaman/{page:id}', [AdminPageController::class, 'destroy'])->name('pages.destroy');
+    Route::redirect('/halaman', '/admin/profil', 301);
+    Route::get('/profil', [AdminPageController::class, 'index'])->name('profiles.index');
+    Route::get('/profil/tambah', [AdminPageController::class, 'create'])->name('profiles.create');
+    Route::post('/profil', [AdminPageController::class, 'store'])->name('profiles.store');
+    Route::get('/profil/{page:id}/edit', [AdminPageController::class, 'edit'])->name('profiles.edit');
+    Route::put('/profil/{page:id}', [AdminPageController::class, 'update'])->name('profiles.update');
+    Route::delete('/profil/{page:id}', [AdminPageController::class, 'destroy'])->name('profiles.destroy');
 
     Route::get('/ppid', [AdminPpidDocumentController::class, 'index'])->name('ppid.index');
     Route::get('/ppid/tambah', [AdminPpidDocumentController::class, 'create'])->name('ppid.create');
@@ -116,6 +117,9 @@ Route::middleware(['auth', 'admin_headers'])->prefix('admin')->name('admin.')->g
     Route::put('/ppid/{ppidDocument:id}', [AdminPpidDocumentController::class, 'update'])->name('ppid.update');
     Route::delete('/ppid/{ppidDocument:id}', [AdminPpidDocumentController::class, 'destroy'])->name('ppid.destroy');
 
+    Route::get('/pengaturan', [AdminSettingController::class, 'edit'])->name('settings.edit');
+    Route::put('/pengaturan', [AdminSettingController::class, 'update'])->name('settings.update');
+
     Route::middleware('super_admin')->group(function (): void {
         Route::get('/akun', [AdminUserController::class, 'index'])->name('users.index');
         Route::get('/akun/tambah', [AdminUserController::class, 'create'])->name('users.create');
@@ -123,8 +127,5 @@ Route::middleware(['auth', 'admin_headers'])->prefix('admin')->name('admin.')->g
         Route::get('/akun/{user:id}/edit', [AdminUserController::class, 'edit'])->name('users.edit');
         Route::put('/akun/{user:id}', [AdminUserController::class, 'update'])->name('users.update');
         Route::delete('/akun/{user:id}', [AdminUserController::class, 'destroy'])->name('users.destroy');
-
-        Route::get('/pengaturan', [AdminSettingController::class, 'edit'])->name('settings.edit');
-        Route::put('/pengaturan', [AdminSettingController::class, 'update'])->name('settings.update');
     });
 });

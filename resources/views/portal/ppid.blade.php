@@ -106,7 +106,7 @@
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
                 <div>
                     <h2 class="font-headline text-2xl sm:text-3xl font-bold text-navy">Daftar Informasi Publik (DIP)</h2>
-                    <p class="font-body text-sm text-ink-muted mt-1 tabular-nums">
+                    <p class="font-body text-sm text-ink-muted mt-1 tabular-nums" @if($hasActiveFilter) role="status" @endif>
                         @if($hasActiveFilter)
                             Ditemukan {{ number_format($documents->total(), 0, ',', '.') }} dokumen sesuai filter.
                         @else
@@ -116,7 +116,7 @@
                 </div>
             </div>
 
-            <nav aria-label="Filter kategori informasi publik" class="flex overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap sm:overflow-visible gap-2 mb-5">
+            <nav aria-label="Filter kategori informasi publik" class="flex overflow-x-auto -mx-4 px-4 pb-1 sm:mx-0 sm:px-0 sm:pb-0 sm:flex-wrap sm:overflow-visible gap-2 mb-5">
                 <a
                     href="{{ route('ppid.index', array_filter(['tahun' => $activeYear, 'q' => $search !== '' ? $search : null])) }}#daftar-informasi-publik"
                     @if($activeCategory === '') aria-current="page" @endif
@@ -166,11 +166,11 @@
                         </select>
                     </div>
                     <div class="sm:col-span-12 lg:col-span-4 flex gap-2">
-                        <x-button type="submit" variant="secondary" class="flex-1">
+                        <x-button type="submit" variant="primary" class="flex-1 whitespace-nowrap">
                             <span data-submit-label data-loading-label="Mencari...">Tampilkan</span>
                         </x-button>
                         @if($hasActiveFilter)
-                            <x-button :href="route('ppid.index').'#daftar-informasi-publik'" variant="secondary" class="flex-1">Reset</x-button>
+                            <x-button :href="route('ppid.index').'#daftar-informasi-publik'" variant="secondary" class="flex-1 whitespace-nowrap">Reset</x-button>
                         @endif
                     </div>
                 </form>
@@ -186,7 +186,7 @@
                         @endphp
                         <x-card class="p-4 flex flex-col gap-3">
                             <div class="flex items-start justify-between gap-3">
-                                <h3 class="font-body text-sm font-bold text-navy leading-snug">{{ $doc->title }}</h3>
+                                <h3 class="font-body text-sm font-bold text-navy leading-snug min-w-0">{{ $doc->title }}</h3>
                                 <x-badge :variant="$doc->categoryBadge()" class="shrink-0">{{ $doc->categoryLabel() }}</x-badge>
                             </div>
                             <div class="flex flex-wrap gap-x-4 gap-y-1 font-label text-[11px] text-ink-muted tabular-nums">
@@ -236,7 +236,7 @@
                     @endforeach
                 </div>
 
-                <x-card class="hidden md:block overflow-hidden">
+                <x-card class="hidden md:block overflow-hidden min-w-0">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
@@ -344,7 +344,7 @@
                     <p class="font-body text-xs text-ink-muted mt-1">Tautan Google Drive terbuka di tab baru.</p>
                 </div>
                 @foreach($archivePages as $page)
-                    <x-card variant="top-rule" rule="green" class="p-4 sm:p-8">
+                    <x-card variant="top-rule" rule="green" class="p-4 sm:p-8 min-w-0">
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-outline">
                             <h3 class="font-headline text-xl sm:text-2xl font-bold text-navy">{{ $page->title }}</h3>
                             @if($page->updated_at_source)
@@ -354,7 +354,7 @@
                             @endif
                         </div>
 
-                        <div class="editorial-body">
+                        <div class="editorial-body break-words">
                             {!! $page->body !!}
                         </div>
                     </x-card>

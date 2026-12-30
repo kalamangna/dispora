@@ -3,7 +3,7 @@
     'pendingCount' => 0,
 ])
 
-<nav class="flex overflow-x-auto items-center gap-1 border-b border-outline mb-5 sm:mb-6" aria-label="Submenu PPID Admin">
+<nav class="flex overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 items-center gap-1 border-b border-outline mb-5 sm:mb-6" aria-label="Submenu PPID Admin">
     <a
         href="{{ route('admin.ppid.index') }}"
         @if($active === 'dip') aria-current="page" @endif

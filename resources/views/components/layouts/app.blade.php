@@ -22,11 +22,11 @@
 
     $navItems = [
         ['label' => 'Beranda', 'route' => 'home', 'match' => 'home'],
-        ['label' => 'Cabor', 'route' => 'sports.index', 'match' => 'sports.*'],
-        ['label' => 'Atlet', 'route' => 'athletes.index', 'match' => 'athletes.*'],
-        ['label' => 'Prestasi', 'route' => 'achievements.index', 'match' => 'achievements.*'],
+        ['label' => 'Cabang Olahraga', 'route' => 'sports.index', 'match' => 'sports.*'],
+        ['label' => 'Direktori Atlet', 'route' => 'athletes.index', 'match' => 'athletes.*'],
+        ['label' => 'Prestasi Olahraga', 'route' => 'achievements.index', 'match' => 'achievements.*'],
+        ['label' => 'Pembinaan & TC', 'route' => 'coaching.index', 'match' => 'coaching.*'],
         ['label' => 'Kepemudaan', 'route' => 'youth.index', 'match' => 'youth.*'],
-        ['label' => 'Pembinaan', 'route' => 'coaching.index', 'match' => 'coaching.*'],
         ['label' => 'Sarana', 'route' => 'facilities.index', 'match' => 'facilities.*'],
         ['label' => 'Berita', 'route' => 'posts.index', 'match' => 'posts.*'],
         ['label' => 'Profil', 'route' => 'pages.profile', 'match' => 'pages.profile'],
@@ -89,10 +89,10 @@
     $logoUrl = asset('images/logo.png');
 
     $apiErrorMessage = match ($apiError) {
-        'missing_key' => 'Data statistik dan direktori langsung belum tersedia sementara. Berita, profil, dan dokumen tetap dapat diakses.',
-        'unauthorized' => 'Sebagian data langsung sedang tidak dapat diakses. Muat ulang halaman beberapa saat lagi; berita, profil, dan dokumen tetap dapat diakses.',
+        'missing_key' => 'Data statistik dan direktori langsung belum tersedia sementara. Berita, profil, dan layanan PPID tetap dapat diakses.',
+        'unauthorized' => 'Sebagian data langsung sedang tidak dapat diakses. Muat ulang halaman beberapa saat lagi; berita, profil, dan layanan PPID tetap dapat diakses.',
         'rate_limited' => 'Layanan data sedang ramai diakses. Tunggu beberapa saat lalu muat ulang halaman.',
-        default => 'Sebagian data langsung sedang tidak tersedia. Muat ulang halaman beberapa saat lagi; berita, profil, dan dokumen tetap dapat diakses.',
+        default => 'Sebagian data langsung sedang tidak tersedia. Muat ulang halaman beberapa saat lagi; berita, profil, dan layanan PPID tetap dapat diakses.',
     };
 
     $settings = $siteSettings ?? [];
@@ -399,11 +399,11 @@
                                 @php
                                     $footerActive = request()->routeIs($item['match']);
                                 @endphp
-                                <li class="flex">
+                                <li class="flex min-w-0">
                                     <a
                                         href="{{ route($item['route']) }}"
                                         @if($footerActive) aria-current="page" @endif
-                                        class="inline-flex items-center py-1 break-words transition-colors {{ $footerActive ? 'text-white font-bold' : 'hover:text-white' }}"
+                                        class="inline-flex items-center min-h-10 lg:min-h-0 py-1.5 lg:py-1 min-w-0 break-words transition-colors {{ $footerActive ? 'text-white font-bold' : 'hover:text-white' }}"
                                     >{{ $item['label'] }}</a>
                                 </li>
                             @endforeach
@@ -428,10 +428,10 @@
                             </a>
                         @endif
                         @if($contactWaUrl !== null)
-                            <a href="{{ $contactWaUrl }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Dispora Sinjai {{ $contactWhatsapp }} (buka di tab baru)" class="inline-flex items-center gap-2 min-h-11 lg:min-h-0 py-1 lg:py-0.5 w-fit max-w-full hover:text-white transition-colors tabular-nums">
-                                <span class="material-symbols-outlined text-base text-gold shrink-0" aria-hidden="true">chat</span>
+                            <a href="{{ $contactWaUrl }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Dispora Sinjai {{ $contactWhatsapp }} (buka di tab baru)" class="inline-flex items-start lg:items-center gap-2 min-h-11 lg:min-h-0 py-1 lg:py-0.5 w-fit max-w-full hover:text-white transition-colors tabular-nums">
+                                <span class="material-symbols-outlined text-base text-gold shrink-0 mt-0.5 lg:mt-0" aria-hidden="true">chat</span>
                                 <span class="min-w-0 break-words">WhatsApp: {{ $contactWhatsapp }}</span>
-                                <span class="material-symbols-outlined text-sm opacity-75 shrink-0" aria-hidden="true">open_in_new</span>
+                                <span class="material-symbols-outlined text-sm opacity-75 shrink-0 mt-1 lg:mt-0" aria-hidden="true">open_in_new</span>
                             </a>
                         @endif
                         @if($contactEmail !== '')

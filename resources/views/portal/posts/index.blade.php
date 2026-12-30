@@ -10,8 +10,8 @@
 
     <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-10">
         <x-card class="p-4 sm:p-5 mb-6">
-            <form method="GET" action="{{ route('posts.index') }}" data-prevent-double-submit class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
-                <div class="sm:col-span-9">
+            <form method="GET" action="{{ route('posts.index') }}" data-prevent-double-submit class="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-end">
+                <div class="sm:col-span-7 md:col-span-8 lg:col-span-9">
                     <label for="q" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">Cari Berita</label>
                     <input
                         id="q"
@@ -24,26 +24,31 @@
                     >
                 </div>
 
-                <div class="sm:col-span-3 flex gap-2">
-                    <x-button type="submit" variant="primary" class="flex-1">
-                        <span data-submit-label>Cari Berita</span>
+                <div class="sm:col-span-5 md:col-span-4 lg:col-span-3 flex gap-2">
+                    <x-button type="submit" variant="primary" class="flex-1 whitespace-nowrap">
+                        <span data-submit-label>Cari</span>
                     </x-button>
                     @if($search !== '')
-                        <x-button :href="route('posts.index')" variant="secondary">Reset</x-button>
+                        <x-button :href="route('posts.index')" variant="secondary" class="whitespace-nowrap">Reset</x-button>
                     @endif
                 </div>
             </form>
         </x-card>
 
         @if($posts->count() > 0)
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            @if($search !== '')
+                <p class="font-body text-sm text-ink-muted mb-4" role="status">
+                    Menampilkan <span class="font-bold text-navy tabular-nums">{{ number_format($posts->total(), 0, ',', '.') }}</span> berita untuk “{{ $search }}”.
+                </p>
+            @endif
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-8">
                 @foreach($posts as $post)
                     <x-card class="overflow-hidden flex flex-col">
-                        <a href="{{ route('posts.show', $post) }}" class="block bg-surface-low border-b border-outline">
+                        <a href="{{ route('posts.show', $post) }}" tabindex="-1" aria-hidden="true" class="block bg-surface-low border-b border-outline">
                             @if($post->featured_image)
                                 <img
                                     src="{{ $post->featured_image }}"
-                                    alt="{{ $post->title }}"
+                                    alt=""
                                     width="960"
                                     height="640"
                                     data-fallback-initials="1"

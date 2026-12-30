@@ -17,7 +17,7 @@
                 <x-card class="p-4 flex flex-col gap-3">
                     <div class="flex items-start justify-between gap-3">
                         <div class="min-w-0 flex-1">
-                            <p class="font-body text-sm font-bold text-navy">
+                            <p class="font-body text-sm font-bold text-navy break-words">
                                 {{ $account->name }}
                                 @if(auth()->id() === $account->id)
                                     <span class="ml-1 font-label text-[11px] font-semibold uppercase text-ink-muted">(Anda)</span>
@@ -56,7 +56,7 @@
             @endforeach
         </div>
 
-        <x-card class="hidden md:block overflow-hidden">
+        <x-card class="hidden md:block overflow-hidden min-w-0">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
@@ -70,7 +70,7 @@
                     <tbody class="divide-y divide-outline">
                         @foreach($users as $account)
                             <tr class="hover:bg-surface/60">
-                                <td class="px-4 py-3 font-body text-sm font-bold text-navy whitespace-nowrap">
+                                <td class="px-4 py-3 font-body text-sm font-bold text-navy max-w-xs break-words">
                                     {{ $account->name }}
                                     @if(auth()->id() === $account->id)
                                         <span class="ml-1 font-label text-[11px] font-semibold uppercase text-ink-muted">(Anda)</span>

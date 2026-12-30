@@ -1,4 +1,4 @@
-<x-layouts.admin title="Masuk Admin">
+<x-layouts.admin title="Masuk Panel Admin">
     <section class="max-w-md mx-auto px-4 sm:px-8 py-8 sm:py-16 lg:py-20">
         <div class="flex flex-col items-center text-center gap-3 mb-5 sm:mb-6">
             <img
@@ -73,8 +73,8 @@
                 </div>
 
                 <div>
-                    <label class="inline-flex items-center gap-2 min-h-11 text-sm text-ink-muted cursor-pointer">
-                        <input type="checkbox" name="remember" value="1" aria-describedby="remember-help" class="w-4 h-4 rounded border-outline text-navy">
+                    <label for="remember" class="inline-flex items-center gap-2 min-h-11 text-sm text-ink-muted cursor-pointer">
+                        <input id="remember" type="checkbox" name="remember" value="1" @checked(old('remember')) aria-describedby="remember-help" class="w-4 h-4 rounded border-outline text-navy">
                         <span>Tetap masuk di perangkat ini</span>
                     </label>
                     <p id="remember-help" class="font-body text-xs text-ink-muted pl-6 -mt-1">Biarkan tidak dicentang pada komputer bersama.</p>

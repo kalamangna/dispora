@@ -2,6 +2,29 @@
 
 Semua perubahan penting pada portal publik Dinas Pemuda dan Olahraga Kabupaten Sinjai dicatat di berkas ini. Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan penomoran versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2026-12-30
+
+### Ditambahkan
+- Migrasi `database/migrations/2026_12_30_154200_add_is_published_to_pages_table.php` untuk menambah kolom `is_published` (boolean, default `true`) pada tabel `pages` serta menandai otomatis empat template profil yang masih memuat placeholder `[...]` sebagai draf agar tidak tampil di `/profil` sebelum disunting admin.
+- Scope `Page::scopePublished()`, filter `->published()` di `PagesController::profile()`, checkbox `Tayangkan di Profil publik` di form profil admin, dan kolom/lencana status `Tayang`/`Draf` pada daftar profil admin.
+- Halaman error kustom `resources/views/errors/403.blade.php` dan `404.blade.php` memakai `<x-layouts.app robots="noindex, nofollow">` serta `<x-page-header>` dengan tindakan pemulihan kontekstual (`Lacak Permohonan` pada `403`, `Lihat Berita` pada `404`), dan `resources/views/errors/500.blade.php` standalone (`errors/layout.blade.php`) tanpa ketergantungan DB, sesi, atau Vite.
+- Suite feature test `tests/Feature/PpidTest.php` (5 pengujian, 74 assertion) yang memverifikasi filter `/ppid`, pemblokiran kategori `dikecualikan`, `PpidDocument::publicFileUrl()`, honeypot dan validasi kontak permohonan informasi, siklus tiket `PPID-YYYY-XXXXXX`, tenggat 10 hari kerja, verifikasi `matchesContact()`, URL bertanda tangan 15 menit, header `nosniff`, serta penghapusan berkas privat.
+- Prop opsional `embedded` pada komponen `resources/views/components/empty-state.blade.php` agar empty state di dalam `<x-card>` tidak membentuk bingkai kartu bersarang.
+
+### Diubah
+- URL dan nama route modul profil admin berpindah dari `/admin/halaman` (`admin.pages.*`) ke `/admin/profil` (`admin.profiles.*`) dengan redirect permanen `301` dari `/admin/halaman`; seluruh label, pesan flash, dan validasi di `resources/views/admin/pages/` serta `Admin\PageController` diseragamkan memakai istilah `Profil`.
+- Akses `/admin/pengaturan` (`GET` dan `PUT`) dibuka untuk peran `Admin` maupun `Super Admin` di `routes/web.php` dan navigasi `components/layouts/admin.blade.php`; `/admin/akun` tetap khusus `Super Admin`, dan `AdminPanelTest` menguji kedua aturan akses tersebut.
+- Konfigurasi Chart.js di `resources/js/app.js` menyingkat nama bulan Indonesia di layar `< 640px` (`maxRotation: 0`), memotong rapi label kategori horizontal di batas kata sambil menjaga nama penuh di judul tooltip, memperbarui skala lewat listener `matchMedia`, menetapkan `maxBarThickness`, menghapus duplikasi `(Rp)` pada tooltip PAD, menampilkan footer `Total: N medali` pada grafik bertumpuk `sportChart`, serta menerapkan font `Lato`/`Source Code Pro` pada tooltip.
+- Seluruh 12 halaman publik, 12 halaman admin, serta header/footer publik dan admin disempurnakan untuk layar ponsel/tablet: perbaikan breakpoint grid filter (`sports`, `athletes`, `coaching`, `posts/index`, `track`), `min-w-0` pada wadah tabel/grafik, scroll horizontal penuh (`-mx-4 px-4 sm:mx-0 sm:px-0`) pada tab filter dan tabel, `break-words` untuk URL/nama panjang, penyelarasan tombol submit filter utama ke varian `primary`, penghapusan hentian fokus duplikat pada tautan gambar kartu berita, `aria-label` dan teks fallback di dalam seluruh `<canvas>` grafik, serta penyelarasan istilah menu footer dengan dropdown `Olahraga` dan penanda `H-2 Tenggat` di detail permohonan PPID.
+- Identitas header admin dirapikan menjadi `DISPORA SINJAI / Panel Admin` dengan lencana peran tampil di `lg–xl` dan baris akun aktif tampil di footer ponsel (`< sm`).
+- Placeholder dan `aria-label` editor Quill di `resources/js/app.js` membaca label `<label for="...">` terkait agar tidak selalu menyebut `Isi Berita` di form profil.
+
+### Diperbaiki
+- Memperbaiki ukuran toolbar Quill di layar ponsel (`resources/css/app.css`) dengan mengunci ukuran ikon SVG ke `18×18px`, mengatur tombol toolbar `36×36px` di mobile (`32×32px` di desktop), merapikan lebar dan padding dropdown `.ql-picker.ql-header` agar label `"Normal"` tidak menabrak ikon panah, serta memakai selektor berspesifisitas lebih tinggi daripada `quill.snow.css`.
+- Menghapus sisa variabel `$activeGroup` yang tidak lagi dikirim `Admin\PageController::index()` dari empty state `resources/views/admin/pages/index.blade.php` sehingga tabel profil kosong tidak memicu galat `Undefined variable`.
+- Memperbaiki deskripsi grafik PAD bulanan di beranda dan `/sarana-prasarana` dari `"Akumulasi bulanan..."` menjadi `"Total per bulan dari transaksi terverifikasi bendahara."` serta menambahkan `safe-area-inset` kiri/kanan pada `components/page-header.blade.php`.
+- Mengganti istilah lama `"dokumen"` pada pesan gangguan API di `components/layouts/app.blade.php` menjadi `"layanan PPID"`.
+
 ## [0.4.0] - 2026-12-30
 
 ### Ditambahkan

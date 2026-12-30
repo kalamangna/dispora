@@ -1,17 +1,18 @@
 @php
     $isEdit = $page->exists;
-    $pageTitle = $isEdit ? 'Ubah Halaman Profil' : 'Tambah Halaman Profil';
-    $action = $isEdit ? route('admin.pages.update', $page->id) : route('admin.pages.store');
+    $pageTitle = $isEdit ? 'Ubah Profil' : 'Tambah Profil';
+    $action = $isEdit ? route('admin.profiles.update', $page->id) : route('admin.profiles.store');
     $lastUpdated = $isEdit ? ($page->updated_at_source ?? $page->updated_at) : null;
-    $publicUrl = $isEdit ? route('pages.profile') : null;
+    $isPublishedChecked = (bool) old('is_published', $page->is_published);
+    $publicUrl = $isEdit && $page->is_published ? route('pages.profile') : null;
 @endphp
 
 <x-layouts.admin :title="$pageTitle">
     <section class="max-w-4xl mx-auto px-4 sm:px-8 lg:px-12 py-6 sm:py-8">
         <div class="mb-5 sm:mb-6">
-            <a href="{{ route('admin.pages.index') }}" class="inline-flex items-center gap-1 min-h-11 font-body text-sm font-bold text-ink-muted hover:text-navy transition-colors mb-1">
+            <a href="{{ route('admin.profiles.index') }}" class="inline-flex items-center gap-1 min-h-11 font-body text-sm font-bold text-ink-muted hover:text-navy transition-colors mb-1">
                 <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
-                <span>Kembali ke Daftar Halaman</span>
+                <span>Kembali ke Daftar Profil</span>
             </a>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
@@ -27,10 +28,10 @@
                         href="{{ $publicUrl }}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="Lihat halaman publik di tab baru"
+                        aria-label="Lihat profil publik di tab baru"
                         class="inline-flex items-center justify-center gap-1.5 min-h-11 w-full sm:w-auto px-4 rounded border border-outline bg-white font-body text-sm font-bold text-navy hover:bg-surface-mid transition-colors"
                     >
-                        <span>Lihat Halaman</span>
+                        <span>Lihat Profil</span>
                         <span class="material-symbols-outlined text-base" aria-hidden="true">open_in_new</span>
                     </a>
                 @endif
@@ -46,7 +47,7 @@
 
                 <div>
                     <label for="title" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">
-                        Judul Halaman <span class="text-danger-ink" aria-hidden="true">*</span>
+                        Judul Profil <span class="text-danger-ink" aria-hidden="true">*</span>
                     </label>
                     <input
                         id="title"
@@ -66,7 +67,7 @@
 
                 <div>
                     <label for="body" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">
-                        Isi Halaman <span class="text-danger-ink" aria-hidden="true">*</span>
+                        Isi Profil <span class="text-danger-ink" aria-hidden="true">*</span>
                     </label>
                     <div
                         data-rich-editor="body"
@@ -91,10 +92,17 @@
                     @enderror
                 </div>
 
+                <div>
+                    <label for="is_published" class="inline-flex items-center gap-2 min-h-11 text-sm text-ink cursor-pointer">
+                        <input id="is_published" type="checkbox" name="is_published" value="1" @checked($isPublishedChecked) class="w-4 h-4 rounded border-outline text-navy">
+                        <span>Tayangkan di Profil publik</span>
+                    </label>
+                </div>
+
                 <div class="flex flex-col-reverse sm:flex-row sm:items-center gap-3 pt-4 border-t border-outline">
-                    <x-button :href="route('admin.pages.index')" variant="secondary" class="w-full sm:w-auto">Batal</x-button>
+                    <x-button :href="route('admin.profiles.index')" variant="secondary" class="w-full sm:w-auto">Batal</x-button>
                     <x-button type="submit" variant="primary" class="w-full sm:w-auto">
-                        <span data-submit-label data-loading-label="Menyimpan...">{{ $isEdit ? 'Simpan Perubahan' : 'Simpan Halaman' }}</span>
+                        <span data-submit-label data-loading-label="Menyimpan...">{{ $isEdit ? 'Simpan Perubahan' : 'Simpan Profil' }}</span>
                     </x-button>
                 </div>
             </form>
