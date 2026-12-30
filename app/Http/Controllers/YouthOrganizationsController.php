@@ -34,7 +34,7 @@ class YouthOrganizationsController extends Controller
                     [
                         'label' => $series['name'] ?? 'Jumlah Kegiatan',
                         'data' => $series['data'] ?? [],
-                        'backgroundColor' => '#1D7659',
+                        'colorToken' => 'green',
                     ],
                 ],
             ];

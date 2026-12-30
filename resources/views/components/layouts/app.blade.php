@@ -1,6 +1,6 @@
 @props([
     'title' => 'Dinas Pemuda dan Olahraga | Kabupaten Sinjai',
-    'description' => 'Portal layanan dan data publik kepemudaan, keolahragaan, prestasi atlet, serta sarana prasarana olahraga Dinas Pemuda dan Olahraga Kabupaten Sinjai.',
+    'description' => 'Portal data publik cabang olahraga, prestasi atlet, sarana olahraga, kepemudaan, dan layanan PPID Dinas Pemuda dan Olahraga Kabupaten Sinjai.',
     'apiStatus' => true,
     'apiError' => null,
     'ogImage' => null,
@@ -9,6 +9,7 @@
     'publishedAt' => null,
     'updatedAt' => null,
     'jsonLd' => null,
+    'robots' => null,
 ])
 
 @php
@@ -29,7 +30,7 @@
         ['label' => 'Sarana', 'route' => 'facilities.index', 'match' => 'facilities.*'],
         ['label' => 'Berita', 'route' => 'posts.index', 'match' => 'posts.*'],
         ['label' => 'Profil', 'route' => 'pages.profile', 'match' => 'pages.profile'],
-        ['label' => 'Dokumen', 'route' => 'pages.documents', 'match' => 'pages.documents'],
+        ['label' => 'PPID', 'route' => 'ppid.index', 'match' => 'ppid.*'],
     ];
 
     $primaryNavItems = [
@@ -39,7 +40,7 @@
         ['label' => 'Sarana', 'route' => 'facilities.index', 'match' => 'facilities.*'],
         ['label' => 'Berita', 'route' => 'posts.index', 'match' => 'posts.*'],
         ['label' => 'Profil', 'route' => 'pages.profile', 'match' => 'pages.profile'],
-        ['label' => 'Dokumen', 'route' => 'pages.documents', 'match' => 'pages.documents'],
+        ['label' => 'PPID', 'route' => 'ppid.index', 'match' => 'ppid.*'],
     ];
 
     $sportsActive = request()->routeIs('sports.*', 'athletes.*', 'achievements.*', 'coaching.*');
@@ -125,6 +126,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $description }}">
+    @if($robots)
+        <meta name="robots" content="{{ $robots }}">
+    @endif
     <meta name="theme-color" content="#101F3C">
     <link rel="canonical" href="{{ $canonicalUrl }}">
     <link rel="icon" type="image/png" href="{{ $logoUrl }}">
@@ -165,7 +169,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&family=Lato:wght@400;700;900&family=Source+Code+Pro:wght@600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_forward,article,badge,bar_chart,call,chat,check,chevron_left,chevron_right,close,content_copy,emoji_events,groups,info,inventory_2,keyboard_arrow_down,location_on,mail,menu,open_in_new,payments,person_search,schedule,search_off,share,stadium&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_forward,article,badge,bar_chart,call,chat,check,chevron_left,chevron_right,close,content_copy,download,emoji_events,groups,info,inventory_2,keyboard_arrow_down,location_on,mail,menu,open_in_new,payments,person_search,schedule,search_off,share,stadium&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -343,7 +347,7 @@
                         </div>
                     </div>
                     <p class="font-body text-sm text-navy-muted max-w-md text-pretty">
-                        Informasi publik kepemudaan, cabang olahraga, prestasi atlet, dan sarana olahraga.
+                        Data publik cabang olahraga, prestasi atlet, sarana olahraga, kepemudaan, dan layanan PPID.
                     </p>
                     @if(count($socialLinks) > 0)
                         <div class="flex flex-wrap items-center gap-2 pt-1" aria-label="Media sosial resmi">

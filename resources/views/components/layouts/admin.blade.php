@@ -7,7 +7,8 @@
     $logoUrl = asset('images/logo.png');
     $navItems = [
         ['label' => 'Berita', 'route' => 'admin.posts.index', 'match' => 'admin.posts.*'],
-        ['label' => 'Halaman', 'route' => 'admin.pages.index', 'match' => 'admin.pages.*'],
+        ['label' => 'Profil', 'route' => 'admin.pages.index', 'match' => 'admin.pages.*'],
+        ['label' => 'PPID', 'route' => 'admin.ppid.index', 'match' => 'admin.ppid.*'],
     ];
 
     if (auth()->user()?->isSuperAdmin()) {

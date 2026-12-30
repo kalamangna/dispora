@@ -204,25 +204,23 @@ class AdminPanelTest extends TestCase
         $this->actingAs($user);
 
         $this->post(route('admin.pages.store'), [
-            'title' => 'Sejarah Singkat',
-            'group' => 'profil',
+            'title' => 'Profil Layanan Daerah',
             'body' => '<p>Didirikan di Sinjai.</p><iframe src="https://evil.test"></iframe>',
         ])->assertRedirect(route('admin.pages.index'));
 
-        $page = Page::firstOrFail();
-        $this->assertSame('sejarah-singkat', $page->slug);
+        $page = Page::where('slug', 'profil-layanan-daerah')->firstOrFail();
+        $this->assertSame('profil-layanan-daerah', $page->slug);
         $this->assertSame('profil', $page->group);
         $this->assertSame('<p>Didirikan di Sinjai.</p>', $page->body);
 
         $this->put(route('admin.pages.update', $page->id), [
             'title' => 'Sejarah Dispora',
-            'slug' => 'sejarah-singkat',
-            'group' => 'arsip',
+            'slug' => 'profil-layanan-daerah',
             'body' => '<p>Konten baru.</p>',
         ])->assertRedirect(route('admin.pages.index'));
 
         $page->refresh();
-        $this->assertSame('arsip', $page->group);
+        $this->assertSame('profil', $page->group);
         $this->assertSame('<p>Konten baru.</p>', $page->body);
 
         $this->delete(route('admin.pages.destroy', $page->id))

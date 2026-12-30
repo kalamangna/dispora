@@ -5,8 +5,8 @@
     :api-error="$apiError"
 >
     <x-page-header
-        title="Direktori Cabang Olahraga & Klub Binaan"
-        description="Cabor binaan KONI dan NPCI beserta jumlah atlet, pelatih, wasit, dan klub."
+        title="Cabang Olahraga"
+        description="Cabor KONI dan NPCI beserta data klub dan personil."
         breadcrumb="Cabang Olahraga"
     />
 

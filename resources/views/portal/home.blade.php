@@ -39,7 +39,7 @@
 
 <x-layouts.app
     title="Dinas Pemuda dan Olahraga | Kabupaten Sinjai"
-    description="Portal informasi dan data publik kepemudaan, cabang olahraga, atlet berprestasi, dan sarana prasarana olahraga Dinas Pemuda dan Olahraga Kabupaten Sinjai."
+    description="Portal data publik cabang olahraga, prestasi atlet, sarana olahraga, kepemudaan, dan layanan PPID Dinas Pemuda dan Olahraga Kabupaten Sinjai."
     :api-status="$apiStatus"
     :api-error="$apiError"
     :json-ld="$orgSchema"
@@ -62,7 +62,7 @@
                         Membangun Generasi Muda Tangguh dan Prestasi Olahraga Sinjai
                     </h1>
                     <p class="font-body text-base sm:text-lg text-navy-muted max-w-2xl text-pretty">
-                        Data pembinaan atlet, kepemudaan, prestasi, dan sarana olahraga.
+                        Data cabang olahraga, prestasi atlet, sarana olahraga, kepemudaan, dan layanan PPID.
                     </p>
                     <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-2">
                         <x-button :href="route('sports.index')" variant="accent" class="w-full sm:w-auto">
@@ -99,9 +99,8 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <x-card variant="top-rule" rule="accent" class="p-5 flex flex-col justify-between gap-4">
                 <div class="flex flex-col gap-1.5">
-                    <span class="font-label text-xs font-semibold uppercase tracking-wide text-accent-ink">Informasi Resmi</span>
                     <h2 class="font-body text-base font-bold text-navy">Berita &amp; Kegiatan</h2>
-                    <p class="font-body text-sm text-ink-muted">Liputan kegiatan kepemudaan, turnamen, dan pengumuman resmi Dispora Sinjai.</p>
+                    <p class="font-body text-sm text-ink-muted">Liputan kegiatan, turnamen, dan pengumuman resmi.</p>
                 </div>
                 <a href="{{ route('posts.index') }}" class="inline-flex items-center gap-1.5 min-h-11 font-body text-sm font-bold text-navy hover:text-accent-dark transition-colors">
                     <span>Baca Berita</span>
@@ -111,9 +110,8 @@
 
             <x-card variant="top-rule" rule="navy" class="p-5 flex flex-col justify-between gap-4">
                 <div class="flex flex-col gap-1.5">
-                    <span class="font-label text-xs font-semibold uppercase tracking-wide text-ink-muted">Fasilitas Publik</span>
                     <h2 class="font-body text-base font-bold text-navy">Sarana &amp; Tarif Resmi</h2>
-                    <p class="font-body text-sm text-ink-muted">Katalog lokasi sarana olahraga lengkap dengan koordinat dan tarif.</p>
+                    <p class="font-body text-sm text-ink-muted">Lokasi, koordinat, dan tarif retribusi aktif.</p>
                 </div>
                 <a href="{{ route('facilities.index') }}" class="inline-flex items-center gap-1.5 min-h-11 font-body text-sm font-bold text-navy hover:text-accent-dark transition-colors">
                     <span>Lihat Sarana &amp; Tarif</span>
@@ -123,9 +121,8 @@
 
             <x-card variant="top-rule" rule="green" class="p-5 flex flex-col justify-between gap-4">
                 <div class="flex flex-col gap-1.5">
-                    <span class="font-label text-xs font-semibold uppercase tracking-wide text-sinjai-green-ink">Kepemudaan</span>
                     <h2 class="font-body text-base font-bold text-navy">Direktori OKP</h2>
-                    <p class="font-body text-sm text-ink-muted">Statistik organisasi kepemudaan dan program pemberdayaan daerah.</p>
+                    <p class="font-body text-sm text-ink-muted">Data OKP aktif dan program kepemudaan.</p>
                 </div>
                 <a href="{{ route('youth.index') }}" class="inline-flex items-center gap-1.5 min-h-11 font-body text-sm font-bold text-navy hover:text-accent-dark transition-colors">
                     <span>Lihat OKP &amp; Pemuda</span>
@@ -135,12 +132,11 @@
 
             <x-card variant="top-rule" rule="gold" class="p-5 flex flex-col justify-between gap-4">
                 <div class="flex flex-col gap-1.5">
-                    <span class="font-label text-xs font-semibold uppercase tracking-wide text-gold-ink">Capaian Daerah</span>
-                    <h2 class="font-body text-base font-bold text-navy">Rekap Prestasi</h2>
-                    <p class="font-body text-sm text-ink-muted">Rekam jejak medali dan partisipasi kejuaraan atlet Kabupaten Sinjai.</p>
+                    <h2 class="font-body text-base font-bold text-navy">PPID Pelaksana</h2>
+                    <p class="font-body text-sm text-ink-muted">Dokumen publik dan permohonan informasi daring.</p>
                 </div>
-                <a href="{{ route('achievements.index') }}" class="inline-flex items-center gap-1.5 min-h-11 font-body text-sm font-bold text-navy hover:text-accent-dark transition-colors">
-                    <span>Lihat Prestasi</span>
+                <a href="{{ route('ppid.index') }}" class="inline-flex items-center gap-1.5 min-h-11 font-body text-sm font-bold text-navy hover:text-accent-dark transition-colors">
+                    <span>Buka Layanan PPID</span>
                     <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
                 </a>
             </x-card>
@@ -149,11 +145,14 @@
 
     <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-18">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-                <span class="font-label text-xs font-semibold uppercase tracking-wider text-accent-dark">Data Terbuka Dispora</span>
-                <h2 class="font-headline text-3xl sm:text-4xl font-bold text-navy mt-1">Ringkasan Data Publik Pemuda &amp; Olahraga</h2>
+            <h2 class="font-headline text-3xl sm:text-4xl font-bold text-navy">Data Pemuda &amp; Olahraga</h2>
+            <div class="flex flex-col sm:items-end gap-1">
+                <span class="font-label text-xs uppercase tracking-wide text-ink-muted">Tahun Berjalan {{ $year }}</span>
+                <a href="{{ route('achievements.index') }}" class="inline-flex items-center gap-1 min-h-11 sm:min-h-0 font-body text-sm font-bold text-accent-dark hover:text-navy transition-colors">
+                    <span>Lihat Rekap Prestasi</span>
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+                </a>
             </div>
-            <span class="font-label text-xs uppercase tracking-wide text-ink-muted">Tahun Berjalan {{ $year }}</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
@@ -275,9 +274,6 @@
                     </div>
                 </div>
                 <div class="lg:col-span-7 flex flex-col gap-5">
-                    <div>
-                        <x-badge variant="success">Kepemudaan</x-badge>
-                    </div>
                     <h2 class="font-headline text-3xl sm:text-4xl font-bold text-navy">Pemberdayaan Pemuda Panrita Kitta</h2>
                     <p class="font-body text-base text-ink-muted text-pretty">
                         Dispora Sinjai mencatat {{ number_format((int) ($kepemudaan['total_okp'] ?? 0), 0, ',', '.') }} organisasi kepemudaan (OKP) dan {{ number_format((int) ($kepemudaan['total_kegiatan_okp'] ?? 0), 0, ',', '.') }} kegiatan terdaftar di Kabupaten Sinjai.
@@ -310,10 +306,7 @@
     <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-18">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-7 flex flex-col gap-5 order-2 lg:order-1">
-                <div>
-                    <x-badge variant="accent">Keolahragaan &amp; TC</x-badge>
-                </div>
-                <h2 class="font-headline text-3xl sm:text-4xl font-bold text-navy">Pembinaan Atlet &amp; Capaian Prestasi Daerah</h2>
+                <h2 class="font-headline text-3xl sm:text-4xl font-bold text-navy">Pembinaan &amp; TC</h2>
                 <p class="font-body text-base text-ink-muted text-pretty">
                     Pemusatan latihan menyiapkan teknik atlet, pendampingan pelatih, dan wasit berlisensi untuk kejuaraan provinsi dan nasional.
                 </p>
@@ -355,10 +348,7 @@
     <section class="bg-surface-low border-y border-outline py-10 sm:py-14 lg:py-18">
         <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-                <div>
-                    <span class="font-label text-xs font-semibold uppercase tracking-wider text-navy">Sarana Publik</span>
-                    <h2 class="font-headline text-3xl sm:text-4xl font-bold text-navy mt-1">Fasilitas Olahraga Kabupaten Sinjai</h2>
-                </div>
+                <h2 class="font-headline text-3xl sm:text-4xl font-bold text-navy">Sarana &amp; Prasarana</h2>
                 <x-button :href="route('facilities.index')" variant="secondary" class="w-full sm:w-auto">
                     <span>Semua Fasilitas &amp; Tarif</span>
                     <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
@@ -376,8 +366,7 @@
                         loading="lazy"
                     >
                     <div class="p-5">
-                        <x-badge variant="info">Ikon Olahraga</x-badge>
-                        <h3 class="font-body text-lg font-bold text-navy mt-2">Stadion H. Andi Bintang</h3>
+                        <h3 class="font-body text-lg font-bold text-navy">Stadion H. Andi Bintang</h3>
                         <p class="font-body text-sm text-ink-muted mt-1">Jl. Stadion Mini, Sinjai Utara. Pusat kegiatan atletik, sepak bola, dan agenda olahraga resmi daerah.</p>
                     </div>
                 </div>
@@ -406,10 +395,7 @@
 
     <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-                <span class="font-label text-xs font-semibold uppercase tracking-wider text-accent-dark">Warta &amp; Agenda</span>
-                <h2 class="font-headline text-3xl sm:text-4xl font-bold text-navy mt-1">Berita &amp; Kegiatan Terbaru</h2>
-            </div>
+            <h2 class="font-headline text-3xl sm:text-4xl font-bold text-navy">Berita &amp; Kegiatan</h2>
             <x-button :href="route('posts.index')" variant="secondary" class="w-full sm:w-auto">
                 <span>Semua Berita</span>
                 <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>

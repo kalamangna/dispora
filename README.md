@@ -1,6 +1,6 @@
 # Portal Publik Dispora Kabupaten Sinjai
 
-Portal web Dinas Pemuda dan Olahraga Kabupaten Sinjai untuk data publik kepemudaan, keolahragaan, prestasi atlet, sarana olahraga, berita, serta panel admin pengelola konten.
+Portal data publik cabang olahraga, prestasi atlet, sarana olahraga, kepemudaan, berita, dan layanan PPID Dinas Pemuda dan Olahraga Kabupaten Sinjai, lengkap dengan panel admin pengelola konten.
 
 ## Fitur Utama
 
@@ -11,9 +11,9 @@ Portal web Dinas Pemuda dan Olahraga Kabupaten Sinjai untuk data publik kepemuda
 - Statistik organisasi kepemudaan (OKP) dan kegiatan tahunan beserta ringkasan program pemberdayaan.
 - Halaman pembinaan dan TC dengan direktori pelatih serta wasit berlisensi yang menampilkan status berlaku tanpa nomor lisensi atau kontak pribadi.
 - Katalog fasilitas olahraga dengan filter kategori, tarif resmi aktif, tautan Google Maps, serta grafik transparansi PAD per bulan, fasilitas, kategori, dan metode pembayaran.
-- Halaman berita, profil kelembagaan, dan dokumen publik beserta arsip PDF lokal.
-- Panel admin Blade dua peran (`super_admin` dan `admin`) dengan login username untuk mengelola berita, halaman, akun pengelola, serta kontak dan media sosial footer.
-- Peta situs dinamis di `/sitemap.xml` dan pembatasan indeksasi `/admin/` pada `public/robots.txt`.
+- Halaman berita, profil kelembagaan, PPID Pelaksana (`/ppid` dengan Daftar Informasi Publik 4 kategori UU KIP dan arsip PDF lokal), serta layanan permohonan informasi publik daring (`/ppid/permohonan` dan `/ppid/lacak`) dengan nomor tiket, tenggat 10 hari kerja, dan unduhan PDF jawaban privat bertanda tangan.
+- Panel admin Blade dua peran (`super_admin` dan `admin`) dengan login username untuk mengelola berita, halaman profil, dokumen dan permohonan PPID, akun pengelola, serta kontak dan media sosial footer.
+- Peta situs dinamis di `/sitemap.xml` dan pembatasan indeksasi `/admin/` serta `/ppid/permohonan/berhasil` pada `public/robots.txt`.
 
 ## Prasyarat Sistem
 
@@ -65,6 +65,10 @@ php artisan test
 
 # Mengimpor konten berita dan halaman dari berkas JSON hasil migrasi
 php artisan wp:import database/seeders/data/wordpress-content.json
+
+# Mencari atau menghapus gambar berita yatim di public/images/posts/
+php artisan posts:prune-images
+php artisan posts:prune-images --delete
 
 # Membuat atau memperbarui akun admin panel (password diminta interaktif)
 php artisan admin:create nama_user --role=admin

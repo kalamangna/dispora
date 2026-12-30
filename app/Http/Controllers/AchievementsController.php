@@ -44,11 +44,11 @@ class AchievementsController extends Controller
                 'datasets' => array_map(fn (array $series): array => [
                     'label' => $series['name'] ?? '',
                     'data' => $series['data'] ?? [],
-                    'backgroundColor' => match ($series['name'] ?? '') {
-                        'Emas' => '#E7AE3E',
-                        'Perak' => '#64748B',
-                        'Perunggu' => '#C94215',
-                        default => '#101F3C',
+                    'colorToken' => match ($series['name'] ?? '') {
+                        'Emas' => 'gold',
+                        'Perak' => 'slate',
+                        'Perunggu' => 'accentDark',
+                        default => 'navy',
                     },
                 ], $data['per_tingkat']['series'] ?? []),
             ];
@@ -62,7 +62,7 @@ class AchievementsController extends Controller
                 'datasets' => array_map(fn (array $series, int $index): array => [
                     'label' => $series['name'] ?? '',
                     'data' => $series['data'] ?? [],
-                    'backgroundColor' => $index === 0 ? '#101F3C' : '#F05A28',
+                    'colorToken' => $index === 0 ? 'navy' : 'accent',
                 ], $data['per_tahun']['series'] ?? [], array_keys($data['per_tahun']['series'] ?? [])),
             ];
         }
@@ -72,6 +72,7 @@ class AchievementsController extends Controller
             $sportChart = [
                 'type' => 'bar',
                 'indexAxis' => 'y',
+                'stacked' => true,
                 'labels' => $data['per_cabor']['labels'],
                 'datasets' => array_values(array_filter(array_map(function (array $series): ?array {
                     if (($series['name'] ?? '') === 'Partisipasi') {
@@ -81,10 +82,10 @@ class AchievementsController extends Controller
                     return [
                         'label' => $series['name'] ?? '',
                         'data' => $series['data'] ?? [],
-                        'backgroundColor' => match ($series['name'] ?? '') {
-                            'Emas' => '#E7AE3E',
-                            'Perak' => '#64748B',
-                            default => '#C94215',
+                        'colorToken' => match ($series['name'] ?? '') {
+                            'Emas' => 'gold',
+                            'Perak' => 'slate',
+                            default => 'accentDark',
                         },
                     ];
                 }, $data['per_cabor']['series'] ?? []))),

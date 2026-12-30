@@ -1,12 +1,12 @@
 <x-layouts.app
-    title="Sarana & Prasarana Olahraga"
+    title="Sarana & Prasarana"
     description="Katalog fasilitas olahraga Kabupaten Sinjai, tarif resmi retribusi aktif, koordinat lokasi, serta transparansi realisasi PAD terverifikasi."
     :api-status="$apiStatus"
     :api-error="$apiError"
 >
     <x-page-header
-        title="Sarana Olahraga & Realisasi Retribusi"
-        description="Lokasi, tarif retribusi resmi, dan rekap PAD terverifikasi tahun {{ $year }}."
+        title="Sarana & Prasarana"
+        description="Lokasi, tarif retribusi, dan rekap PAD tahun {{ $year }}."
         breadcrumb="Sarana & Prasarana"
     />
 
@@ -138,7 +138,10 @@
                 <x-card class="p-4 sm:p-6">
                     <h3 class="font-body text-lg font-bold text-navy mb-4">Kontribusi PAD per Fasilitas</h3>
                     @if($facilityChart)
-                        <div class="relative h-60 sm:h-72 w-full">
+                        @php
+                            $facilityChartHeight = max(240, count($facilityChart['labels'] ?? []) * 36 + 56);
+                        @endphp
+                        <div class="relative w-full" style="height: {{ $facilityChartHeight }}px">
                             <canvas
                                 aria-label="Grafik kontribusi PAD per fasilitas"
                                 role="img"

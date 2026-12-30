@@ -14,6 +14,8 @@ class SiteSetting extends Model
 
     public const DEFAULT_ADDRESS = 'Jl. Bulu Kunyi, Kelurahan Balangnipa, Kecamatan Sinjai Utara, Kabupaten Sinjai, Sulawesi Selatan.';
 
+    public const DEFAULT_PPID_PORTAL_URL = 'https://ppid.sinjaikab.go.id';
+
     /** @var array<int, string> */
     public const CONTACT_KEYS = [
         'contact_address',
@@ -22,6 +24,7 @@ class SiteSetting extends Model
         'contact_email',
         'contact_hours',
         'contact_map_url',
+        'ppid_portal_url',
     ];
 
     /** @var array<string, string> */

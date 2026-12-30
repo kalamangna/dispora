@@ -50,7 +50,7 @@ class PortalController extends Controller
                     [
                         'label' => $padSeries['name'] ?? 'Total PAD (Rp)',
                         'data' => $padSeries['data'] ?? [],
-                        'backgroundColor' => '#101F3C',
+                        'colorToken' => 'navy',
                     ],
                 ],
             ];

@@ -3,8 +3,8 @@
     description="Arsip berita, kegiatan kepemudaan, turnamen, dan pengumuman resmi Dinas Pemuda dan Olahraga Kabupaten Sinjai."
 >
     <x-page-header
-        title="Berita & Kegiatan Dispora Sinjai"
-        description="Liputan kegiatan, turnamen, dan informasi resmi Dispora Sinjai."
+        title="Berita & Kegiatan"
+        description="Liputan kegiatan, turnamen, dan informasi resmi."
         breadcrumb="Berita"
     />
 

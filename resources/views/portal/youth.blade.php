@@ -5,8 +5,8 @@
     :api-error="$apiError"
 >
     <x-page-header
-        title="Organisasi Kepemudaan & Partisipasi Komunitas"
-        description="Data OKP aktif, rekap kegiatan tahunan, dan program pemuda Sinjai."
+        title="Organisasi Kepemudaan"
+        description="Data OKP aktif, kegiatan tahunan, dan program pemuda."
         breadcrumb="Organisasi Kepemudaan"
     />
 

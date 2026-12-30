@@ -100,9 +100,7 @@
                         @error('featured_image') aria-invalid="true" @enderror
                         class="w-full min-h-11 px-2.5 py-1.5 rounded border bg-white text-base sm:text-sm text-ink file:mr-3 file:min-h-8 file:px-3 file:py-1 file:rounded file:border-0 file:bg-surface-mid file:text-sm file:font-bold file:text-navy file:cursor-pointer hover:file:bg-surface-high {{ $errors->has('featured_image') ? 'border-danger' : 'border-outline' }}"
                     >
-                    <p id="featured_image-help" class="mt-1 font-body text-xs text-ink-muted">
-                        {{ $needsImage ? 'Wajib diunggah. Format JPG, PNG, atau WebP, maksimal 2 MB.' : 'Biarkan kosong jika tidak ingin mengganti gambar. Format JPG, PNG, atau WebP, maksimal 2 MB.' }}
-                    </p>
+                    <p id="featured_image-help" class="mt-1 font-body text-xs text-ink-muted">JPG, PNG, atau WebP, maks. 2 MB.</p>
                     @error('featured_image')
                         <p id="featured_image-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
                     @enderror
@@ -129,7 +127,7 @@
                         @error('body') aria-invalid="true" @enderror
                         class="w-full px-3 py-2 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('body') ? 'border-danger' : 'border-outline' }}"
                     >{{ old('body', $isEdit ? $post->renderedBody() : $post->body) }}</textarea>
-                    <p id="body-help" class="mt-1.5 font-body text-xs text-ink-muted">Gunakan bilah alat untuk memformat teks atau menyisipkan gambar (JPG, PNG, WebP, maks. 2 MB). Skrip tidak aman dihapus otomatis saat disimpan.</p>
+                    <p id="body-help" class="mt-1.5 font-body text-xs text-ink-muted">Gambar sisipan: JPG, PNG, atau WebP, maks. 2 MB.</p>
                     @error('body')
                         <p id="body-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
                     @enderror
@@ -144,13 +142,9 @@
                         name="published_at"
                         type="datetime-local"
                         value="{{ $publishedValue }}"
-                        aria-describedby="published_at-help @error('published_at') published_at-error @enderror"
-                        @error('published_at') aria-invalid="true" @enderror
+                        @error('published_at') aria-invalid="true" aria-describedby="published_at-error" @enderror
                         class="w-full min-h-11 px-3 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('published_at') ? 'border-danger' : 'border-outline' }}"
                     >
-                    <p id="published_at-help" class="mt-1 font-body text-xs text-ink-muted">
-                        {{ $isEdit ? 'Menentukan urutan berita pada halaman publik.' : 'Kosongkan untuk memakai waktu saat disimpan.' }}
-                    </p>
                     @error('published_at')
                         <p id="published_at-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
                     @enderror

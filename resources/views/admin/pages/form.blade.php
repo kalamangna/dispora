@@ -1,7 +1,9 @@
 @php
     $isEdit = $page->exists;
-    $pageTitle = $isEdit ? 'Ubah Halaman' : 'Tambah Halaman';
+    $pageTitle = $isEdit ? 'Ubah Halaman Profil' : 'Tambah Halaman Profil';
     $action = $isEdit ? route('admin.pages.update', $page->id) : route('admin.pages.store');
+    $lastUpdated = $isEdit ? ($page->updated_at_source ?? $page->updated_at) : null;
+    $publicUrl = $isEdit ? route('pages.profile') : null;
 @endphp
 
 <x-layouts.admin :title="$pageTitle">
@@ -11,7 +13,28 @@
                 <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
                 <span>Kembali ke Daftar Halaman</span>
             </a>
-            <h1 class="font-headline text-2xl sm:text-3xl font-bold text-navy">{{ $pageTitle }}</h1>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h1 class="font-headline text-2xl sm:text-3xl font-bold text-navy">{{ $pageTitle }}</h1>
+                    @if($lastUpdated)
+                        <p class="font-body text-sm text-ink-muted mt-1 tabular-nums">
+                            Terakhir diperbarui {{ $lastUpdated->locale('id')->translatedFormat('d F Y, H:i') }}.
+                        </p>
+                    @endif
+                </div>
+                @if($publicUrl)
+                    <a
+                        href="{{ $publicUrl }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Lihat halaman publik di tab baru"
+                        class="inline-flex items-center justify-center gap-1.5 min-h-11 w-full sm:w-auto px-4 rounded border border-outline bg-white font-body text-sm font-bold text-navy hover:bg-surface-mid transition-colors"
+                    >
+                        <span>Lihat Halaman</span>
+                        <span class="material-symbols-outlined text-base" aria-hidden="true">open_in_new</span>
+                    </a>
+                @endif
+            </div>
         </div>
 
         <x-card variant="top-rule" rule="navy" class="p-4 sm:p-8">
@@ -29,7 +52,9 @@
                         id="title"
                         name="title"
                         type="text"
+                        enterkeyhint="next"
                         value="{{ old('title', $page->title) }}"
+                        placeholder="Contoh: Visi & Misi, Struktur Organisasi, Tupoksi"
                         required
                         @error('title') aria-invalid="true" aria-describedby="title-error" @enderror
                         class="w-full min-h-11 px-3 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('title') ? 'border-danger' : 'border-outline' }}"
@@ -39,70 +64,28 @@
                     @enderror
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                        <label for="slug" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">
-                            Slug URL (Opsional)
-                        </label>
-                        <input
-                            id="slug"
-                            name="slug"
-                            type="text"
-                            value="{{ old('slug', $page->slug) }}"
-                            placeholder="otomatis-dari-judul"
-                            autocapitalize="none"
-                            autocorrect="off"
-                            spellcheck="false"
-                            aria-describedby="slug-help @error('slug') slug-error @enderror"
-                            @error('slug') aria-invalid="true" @enderror
-                            class="w-full min-h-11 px-3 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('slug') ? 'border-danger' : 'border-outline' }}"
-                        >
-                        <p id="slug-help" class="mt-1 font-body text-xs text-ink-muted">
-                            {{ $isEdit ? 'Mengubah slug akan membuat tautan lama tidak dapat diakses.' : 'Kosongkan agar dibuat otomatis dari judul.' }}
-                        </p>
-                        @error('slug')
-                            <p id="slug-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    <div>
-                        <label for="group" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">
-                            Kelompok Halaman <span class="text-danger-ink" aria-hidden="true">*</span>
-                        </label>
-                        <select
-                            id="group"
-                            name="group"
-                            required
-                            aria-describedby="group-help @error('group') group-error @enderror"
-                            @error('group') aria-invalid="true" @enderror
-                            class="w-full min-h-11 px-3 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('group') ? 'border-danger' : 'border-outline' }}"
-                        >
-                            @foreach($groups as $key => $label)
-                                <option value="{{ $key }}" @selected(old('group', $page->group) === $key)>{{ $label }}</option>
-                            @endforeach
-                        </select>
-                        <p id="group-help" class="mt-1 font-body text-xs text-ink-muted">Profil dan Arsip tampil di halaman Profil; Dokumen tampil di halaman Dokumen Publik.</p>
-                        @error('group')
-                            <p id="group-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
-                        @enderror
-                    </div>
-                </div>
-
                 <div>
                     <label for="body" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">
                         Isi Halaman <span class="text-danger-ink" aria-hidden="true">*</span>
                     </label>
+                    <div
+                        data-rich-editor="body"
+                        data-rich-editor-upload-url="{{ route('admin.posts.images.store') }}"
+                        class="rich-editor-shell {{ $errors->has('body') ? 'rich-editor-invalid' : '' }}"
+                    >
+                        <div data-rich-editor-surface></div>
+                    </div>
+                    <p data-rich-editor-status role="status" aria-live="polite" class="hidden mt-1.5 font-body text-xs"></p>
                     <textarea
                         id="body"
                         name="body"
                         rows="12"
                         required
-                        spellcheck="false"
                         aria-describedby="body-help @error('body') body-error @enderror"
                         @error('body') aria-invalid="true" @enderror
-                        class="w-full px-3 py-2 rounded border bg-white font-label text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('body') ? 'border-danger' : 'border-outline' }}"
+                        class="w-full px-3 py-2 rounded border bg-white font-body text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('body') ? 'border-danger' : 'border-outline' }}"
                     >{{ old('body', $page->body) }}</textarea>
-                    <p id="body-help" class="mt-1 font-body text-xs text-ink-muted">Boleh memakai format paragraf, subjudul, daftar, tautan, gambar, kutipan, dan tabel. Skrip atau sematan tidak aman dihapus otomatis saat disimpan.</p>
+                    <p id="body-help" class="mt-1.5 font-body text-xs text-ink-muted">Gambar sisipan: JPG, PNG, atau WebP, maks. 2 MB.</p>
                     @error('body')
                         <p id="body-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
                     @enderror

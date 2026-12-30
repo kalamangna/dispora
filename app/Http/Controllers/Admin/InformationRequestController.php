@@ -1,0 +1,172 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\InformationRequest;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
+
+class InformationRequestController extends Controller
+{
+    protected const RESPONSE_DIR = 'ppid-responses';
+
+    public function index(Request $request): View
+    {
+        $status = (string) $request->query('status', '');
+        if (! array_key_exists($status, InformationRequest::STATUSES)) {
+            $status = '';
+        }
+
+        $search = mb_substr(trim((string) $request->query('q', '')), 0, 100);
+
+        $requests = InformationRequest::query()
+            ->when($status !== '', fn ($query) => $query->where('status', $status))
+            ->when($search !== '', function ($query) use ($search): void {
+                $like = '%'.$search.'%';
+                $query->where(function ($nested) use ($like): void {
+                    $nested->where('ticket_number', 'like', $like)
+                        ->orWhere('applicant_name', 'like', $like)
+                        ->orWhere('information_detail', 'like', $like);
+                });
+            })
+            ->orderByRaw("CASE status WHEN 'diajukan' THEN 0 WHEN 'diproses' THEN 1 WHEN 'selesai' THEN 2 ELSE 3 END")
+            ->orderBy('due_at')
+            ->orderByDesc('id')
+            ->paginate(15)
+            ->withQueryString();
+
+        $pendingCount = InformationRequest::query()
+            ->where('status', InformationRequest::STATUS_SUBMITTED)
+            ->count();
+
+        return view('admin.ppid-requests.index', [
+            'requests' => $requests,
+            'statuses' => InformationRequest::STATUSES,
+            'activeStatus' => $status,
+            'search' => $search,
+            'pendingCount' => $pendingCount,
+        ]);
+    }
+
+    public function show(InformationRequest $informationRequest): View
+    {
+        $informationRequest->load('responder');
+        $pendingCount = InformationRequest::query()
+            ->where('status', InformationRequest::STATUS_SUBMITTED)
+            ->count();
+
+        return view('admin.ppid-requests.show', [
+            'item' => $informationRequest,
+            'statuses' => InformationRequest::STATUSES,
+            'pendingCount' => $pendingCount,
+        ]);
+    }
+
+    public function update(Request $request, InformationRequest $informationRequest): RedirectResponse
+    {
+        $data = $request->validate([
+            'status' => ['required', 'string', Rule::in(array_keys(InformationRequest::STATUSES))],
+            'response_note' => ['nullable', 'string', 'max:3000'],
+            'response_file' => ['nullable', 'file', 'mimes:pdf', 'max:10240'],
+            'remove_response_file' => ['nullable', 'boolean'],
+        ], [
+            'status.in' => 'Status permohonan tidak valid.',
+            'response_note.max' => 'Catatan jawaban maksimal 3.000 karakter.',
+            'response_file.mimes' => 'Berkas jawaban harus berformat PDF.',
+            'response_file.max' => 'Ukuran berkas PDF jawaban maksimal 10 MB.',
+        ]);
+
+        $filePath = $informationRequest->response_file_path;
+        $fileSize = $informationRequest->response_file_size;
+        $oldFileToDelete = null;
+
+        if ($request->hasFile('response_file')) {
+            $oldFileToDelete = $informationRequest->response_file_path;
+            [$filePath, $fileSize] = $this->storePrivatePdf($request->file('response_file'));
+        } elseif ($request->boolean('remove_response_file')) {
+            $oldFileToDelete = $informationRequest->response_file_path;
+            $filePath = null;
+            $fileSize = null;
+        }
+
+        $isFinal = in_array($data['status'], [InformationRequest::STATUS_COMPLETED, InformationRequest::STATUS_REJECTED], true);
+        $note = trim((string) ($data['response_note'] ?? ''));
+
+        $informationRequest->update([
+            'status' => $data['status'],
+            'response_note' => $note !== '' ? $note : null,
+            'response_file_path' => $filePath,
+            'response_file_size' => $fileSize,
+            'responded_at' => $isFinal || $note !== '' || $filePath !== null ? now() : $informationRequest->responded_at,
+            'responded_by' => $isFinal || $note !== '' || $filePath !== null ? $request->user()?->id : $informationRequest->responded_by,
+        ]);
+
+        if ($oldFileToDelete !== null && $oldFileToDelete !== $filePath) {
+            $this->deletePrivateFile($oldFileToDelete);
+        }
+
+        return redirect()->route('admin.ppid.requests.show', $informationRequest->id)
+            ->with('success', 'Status dan tanggapan permohonan berhasil disimpan.');
+    }
+
+    public function file(InformationRequest $informationRequest): StreamedResponse
+    {
+        $path = (string) $informationRequest->response_file_path;
+        if ($path === '' || ! str_starts_with($path, self::RESPONSE_DIR.'/') || str_contains($path, '..')) {
+            abort(404);
+        }
+
+        if (! Storage::disk('local')->exists($path)) {
+            abort(404);
+        }
+
+        return Storage::disk('local')->download($path, 'jawaban-'.$informationRequest->ticket_number.'.pdf', [
+            'Content-Type' => 'application/pdf',
+            'X-Content-Type-Options' => 'nosniff',
+            'Cache-Control' => 'no-store, private',
+        ]);
+    }
+
+    public function destroy(InformationRequest $informationRequest): RedirectResponse
+    {
+        $filePath = $informationRequest->response_file_path;
+        $informationRequest->delete();
+
+        if ($filePath !== null) {
+            $this->deletePrivateFile($filePath);
+        }
+
+        return redirect()->route('admin.ppid.requests.index')
+            ->with('success', 'Permohonan informasi berhasil dihapus.');
+    }
+
+    /**
+     * @return array{0: string, 1: int}
+     */
+    protected function storePrivatePdf(UploadedFile $file): array
+    {
+        $size = max(0, (int) $file->getSize());
+        $filename = Str::uuid()->toString().'.pdf';
+        $path = $file->storeAs(self::RESPONSE_DIR, $filename, 'local');
+
+        return [(string) $path, $size];
+    }
+
+    protected function deletePrivateFile(string $path): void
+    {
+        if (! str_starts_with($path, self::RESPONSE_DIR.'/') || str_contains($path, '..')) {
+            return;
+        }
+
+        if (Storage::disk('local')->exists($path)) {
+            Storage::disk('local')->delete($path);
+        }
+    }
+}

@@ -2,7 +2,7 @@
     <section class="max-w-4xl mx-auto px-4 sm:px-8 lg:px-12 py-6 sm:py-8">
         <div class="mb-5 sm:mb-6">
             <h1 class="font-headline text-2xl sm:text-3xl font-bold text-navy">Pengaturan Kontak &amp; Media Sosial</h1>
-            <p class="font-body text-sm text-ink-muted mt-1">Perubahan tampil di footer portal publik. Kolom opsional yang dikosongkan tidak ditampilkan.</p>
+            <p class="font-body text-sm text-ink-muted mt-1">Perubahan tampil di footer portal publik dan halaman PPID. Kolom opsional yang dikosongkan tidak ditampilkan.</p>
         </div>
 
         <form method="POST" action="{{ route('admin.settings.update') }}" data-prevent-double-submit class="flex flex-col gap-6">
@@ -21,11 +21,9 @@
                         name="contact_address"
                         rows="3"
                         placeholder="{{ $defaultAddress }}"
-                        aria-describedby="contact_address-help @error('contact_address') contact_address-error @enderror"
-                        @error('contact_address') aria-invalid="true" @enderror
+                        @error('contact_address') aria-invalid="true" aria-describedby="contact_address-error" @enderror
                         class="w-full px-3 py-2 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('contact_address') ? 'border-danger' : 'border-outline' }}"
-                    >{{ old('contact_address', $settings['contact_address'] ?? '') }}</textarea>
-                    <p id="contact_address-help" class="mt-1 font-body text-xs text-ink-muted">Kosongkan untuk memakai alamat bawaan Jl. Bulu Kunyi, Sinjai Utara.</p>
+                    >{{ old('contact_address', ($settings['contact_address'] ?? '') !== '' ? $settings['contact_address'] : $defaultAddress) }}</textarea>
                     @error('contact_address')
                         <p id="contact_address-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
                     @enderror
@@ -65,11 +63,9 @@
                             enterkeyhint="next"
                             value="{{ old('contact_whatsapp', $settings['contact_whatsapp'] ?? '') }}"
                             placeholder="Contoh: 081234567890"
-                            aria-describedby="contact_whatsapp-help @error('contact_whatsapp') contact_whatsapp-error @enderror"
-                            @error('contact_whatsapp') aria-invalid="true" @enderror
+                            @error('contact_whatsapp') aria-invalid="true" aria-describedby="contact_whatsapp-error" @enderror
                             class="w-full min-h-11 px-3 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('contact_whatsapp') ? 'border-danger' : 'border-outline' }}"
                         >
-                        <p id="contact_whatsapp-help" class="mt-1 font-body text-xs text-ink-muted">Boleh dimulai 08 atau 62; otomatis diubah ke tautan chat WhatsApp.</p>
                         @error('contact_whatsapp')
                             <p id="contact_whatsapp-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
                         @enderror
@@ -111,7 +107,7 @@
                             type="text"
                             enterkeyhint="next"
                             value="{{ old('contact_hours', $settings['contact_hours'] ?? '') }}"
-                            placeholder="Senin-Jumat, 08.00-16.00 WITA"
+                            placeholder="Contoh: Senin-Jumat, 08.00-16.00 WITA"
                             @error('contact_hours') aria-invalid="true" aria-describedby="contact_hours-error" @enderror
                             class="w-full min-h-11 px-3 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('contact_hours') ? 'border-danger' : 'border-outline' }}"
                         >
@@ -132,7 +128,7 @@
                         inputmode="url"
                         enterkeyhint="next"
                         value="{{ old('contact_map_url', $settings['contact_map_url'] ?? '') }}"
-                        placeholder="https://maps.google.com/..."
+                        placeholder="Contoh: https://maps.google.com/..."
                         autocapitalize="none"
                         autocorrect="off"
                         spellcheck="false"
@@ -143,21 +139,41 @@
                         <p id="contact_map_url-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
                     @enderror
                 </div>
+
+                <div>
+                    <label for="ppid_portal_url" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">
+                        Tautan Portal PPID Utama Sinjai (Opsional)
+                    </label>
+                    <input
+                        id="ppid_portal_url"
+                        name="ppid_portal_url"
+                        type="url"
+                        inputmode="url"
+                        enterkeyhint="next"
+                        value="{{ old('ppid_portal_url', ($settings['ppid_portal_url'] ?? '') !== '' ? $settings['ppid_portal_url'] : $defaultPpidPortalUrl) }}"
+                        placeholder="Contoh: {{ $defaultPpidPortalUrl }}"
+                        autocapitalize="none"
+                        autocorrect="off"
+                        spellcheck="false"
+                        @error('ppid_portal_url') aria-invalid="true" aria-describedby="ppid_portal_url-error" @enderror
+                        class="w-full min-h-11 px-3 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('ppid_portal_url') ? 'border-danger' : 'border-outline' }}"
+                    >
+                    @error('ppid_portal_url')
+                        <p id="ppid_portal_url-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
+                    @enderror
+                </div>
             </x-card>
 
             <x-card variant="top-rule" rule="green" class="p-4 sm:p-8 flex flex-col gap-4 sm:gap-5">
-                <div class="pb-3 border-b border-outline">
-                    <h2 class="font-headline text-xl sm:text-2xl font-bold text-navy">Akun Media Sosial</h2>
-                    <p class="font-body text-xs text-ink-muted mt-1">Masukkan tautan profil lengkap yang diawali https://. Ikon tampil di footer hanya untuk akun yang diisi.</p>
-                </div>
+                <h2 class="font-headline text-xl sm:text-2xl font-bold text-navy pb-3 border-b border-outline">Akun Media Sosial</h2>
 
                 @php
                     $socialPlaceholders = [
-                        'social_instagram' => 'https://instagram.com/disporasinjai',
-                        'social_facebook' => 'https://facebook.com/disporasinjai',
-                        'social_youtube' => 'https://youtube.com/@disporasinjai',
-                        'social_tiktok' => 'https://tiktok.com/@disporasinjai',
-                        'social_x' => 'https://x.com/disporasinjai',
+                        'social_instagram' => 'Contoh: https://instagram.com/disporasinjai',
+                        'social_facebook' => 'Contoh: https://facebook.com/disporasinjai',
+                        'social_youtube' => 'Contoh: https://youtube.com/@disporasinjai',
+                        'social_tiktok' => 'Contoh: https://tiktok.com/@disporasinjai',
+                        'social_x' => 'Contoh: https://x.com/disporasinjai',
                     ];
                 @endphp
 
@@ -174,7 +190,7 @@
                                 inputmode="url"
                                 enterkeyhint="{{ $loop->last ? 'done' : 'next' }}"
                                 value="{{ old($key, $settings[$key] ?? '') }}"
-                                placeholder="{{ $socialPlaceholders[$key] ?? 'https://...' }}"
+                                placeholder="{{ $socialPlaceholders[$key] ?? 'Contoh: https://...' }}"
                                 autocapitalize="none"
                                 autocorrect="off"
                                 spellcheck="false"
@@ -190,7 +206,7 @@
             </x-card>
 
             <div class="flex flex-col-reverse sm:flex-row sm:items-center gap-3">
-                <x-button :href="route('admin.posts.index')" variant="secondary" class="w-full sm:w-auto">Kembali</x-button>
+                <x-button :href="route('admin.posts.index')" variant="secondary" class="w-full sm:w-auto">Batal</x-button>
                 <x-button type="submit" variant="primary" class="w-full sm:w-auto">
                     <span data-submit-label data-loading-label="Menyimpan...">Simpan Pengaturan</span>
                 </x-button>

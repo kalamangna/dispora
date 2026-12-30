@@ -1,12 +1,12 @@
 <x-layouts.app
-    title="Atlet"
+    title="Direktori Atlet"
     description="Direktori publik atlet Kabupaten Sinjai berisi nama, jenis kelamin, cabang olahraga, dan ringkasan medali tanpa data pribadi sensitif."
     :api-status="$apiStatus"
     :api-error="$apiError"
 >
     <x-page-header
-        title="Direktori Atlet Kabupaten Sinjai"
-        description="Daftar atlet per cabang olahraga beserta ringkasan medali."
+        title="Direktori Atlet"
+        description="Daftar atlet per cabor beserta ringkasan medali."
         breadcrumb="Direktori Atlet"
     />
 

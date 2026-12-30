@@ -2,22 +2,51 @@ function getThemePalette() {
     const styles = getComputedStyle(document.documentElement);
     const read = (token, fallback) => styles.getPropertyValue(token).trim() || fallback;
 
-    return {
-        palette: [
-            read('--color-navy', '#101F3C'),
-            read('--color-accent', '#F05A28'),
-            read('--color-sinjai-green', '#1D7659'),
-            read('--color-gold', '#E7AE3E'),
-            read('--color-ink-muted', '#475569'),
-            read('--color-navy-container', '#1C3158'),
-        ],
+    const colors = {
         navy: read('--color-navy', '#101F3C'),
+        accent: read('--color-accent', '#F05A28'),
+        accentDark: read('--color-accent-dark', '#C94215'),
+        green: read('--color-sinjai-green', '#1D7659'),
+        gold: read('--color-gold', '#E7AE3E'),
+        slate: read('--color-outline-strong', '#64748B'),
+        inkMuted: read('--color-ink-muted', '#475569'),
+        navyContainer: read('--color-navy-container', '#1C3158'),
+    };
+
+    return {
+        colors,
+        palette: [
+            colors.navy,
+            colors.accent,
+            colors.green,
+            colors.gold,
+            colors.inkMuted,
+            colors.navyContainer,
+        ],
+        navy: colors.navy,
         white: '#FFFFFF',
         surface: read('--color-surface', '#F4F6F9'),
         surfaceMid: read('--color-surface-mid', '#E2E7EE'),
         ink: read('--color-ink', '#172033'),
-        inkMuted: read('--color-ink-muted', '#475569'),
+        inkMuted: colors.inkMuted,
     };
+}
+
+function formatCompactRupiah(value, formatter) {
+    const abs = Math.abs(value);
+    const sign = value < 0 ? '-' : '';
+
+    if (abs >= 999_950_000) {
+        return `${sign}Rp ${formatter.format(Number((abs / 1_000_000_000).toFixed(1)))} M`;
+    }
+    if (abs >= 999_500) {
+        return `${sign}Rp ${formatter.format(Number((abs / 1_000_000).toFixed(1)))} jt`;
+    }
+    if (abs >= 1_000) {
+        return `${sign}Rp ${formatter.format(Number((abs / 1_000).toFixed(0)))} rb`;
+    }
+
+    return `${sign}Rp ${formatter.format(abs)}`;
 }
 
 async function initCharts() {
@@ -31,6 +60,8 @@ async function initCharts() {
 
     const theme = getThemePalette();
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isDesktop = window.matchMedia('(min-width: 640px)').matches;
+    const tickFontSize = isDesktop ? 12 : 11;
     const formatter = new Intl.NumberFormat('id-ID');
 
     canvases.forEach((canvas) => {
@@ -47,107 +78,136 @@ async function initCharts() {
         }
 
         const isCurrency = Boolean(config.currency);
+        const isHorizontal = config.indexAxis === 'y';
+        const isStacked = Boolean(config.stacked);
         const type = config.type || 'bar';
-        const datasets = (config.datasets || []).map((dataset, index) => ({
-            ...dataset,
-            backgroundColor: dataset.backgroundColor || (type === 'doughnut' ? theme.palette : theme.palette[index % theme.palette.length]),
-            borderColor: dataset.borderColor || (type === 'doughnut' ? theme.white : theme.palette[index % theme.palette.length]),
-            borderWidth: type === 'doughnut' ? 2 : type === 'line' ? 2.5 : 0,
-            borderRadius: type === 'bar' ? 2 : 0,
-            tension: 0.25,
-        }));
+        const rawDatasets = config.datasets || [];
+        const datasets = rawDatasets.map((dataset, index) => {
+            const tokenColor = dataset.colorToken ? theme.colors[dataset.colorToken] : null;
+            const resolvedColor = tokenColor
+                || dataset.backgroundColor
+                || (type === 'doughnut' ? theme.palette : theme.palette[index % theme.palette.length]);
+            const isLastStacked = isStacked && index === rawDatasets.length - 1;
 
-        new Chart(canvas, {
-            type,
-            data: {
-                labels: config.labels || [],
-                datasets,
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                animation: reduceMotion ? false : undefined,
-                indexAxis: config.indexAxis || 'x',
-                interaction: {
-                    mode: type === 'doughnut' ? 'nearest' : 'index',
-                    intersect: type === 'doughnut',
-                },
-                plugins: {
-                    legend: {
-                        display: datasets.length > 1 || type === 'doughnut',
-                        position: 'bottom',
-                        labels: {
-                            boxWidth: 12,
-                            color: theme.ink,
-                            font: {
-                                family: 'Lato, system-ui, sans-serif',
-                                size: 12,
-                            },
-                        },
-                    },
-                    tooltip: {
-                        backgroundColor: theme.navy,
-                        titleColor: theme.white,
-                        bodyColor: theme.surface,
-                        padding: 10,
-                        cornerRadius: 4,
-                        callbacks: {
-                            label(context) {
-                                const rawValue = type === 'doughnut'
-                                    ? context.parsed
-                                    : (config.indexAxis === 'y' ? context.parsed.x : context.parsed.y);
-                                const value = typeof rawValue === 'number' ? rawValue : 0;
-                                const label = context.dataset.label ? `${context.dataset.label}: ` : '';
-                                return isCurrency
-                                    ? `${label}Rp ${formatter.format(value)}`
-                                    : `${label}${formatter.format(value)}`;
-                            },
-                        },
-                    },
-                },
-                scales: type === 'doughnut' ? {} : {
-                    x: {
-                        grid: {
-                            display: config.indexAxis === 'y',
-                            color: theme.surfaceMid,
-                        },
-                        ticks: {
-                            color: theme.inkMuted,
-                            font: {
-                                family: 'Source Code Pro, monospace',
-                                size: 11,
-                            },
-                            callback(value) {
-                                if (config.indexAxis === 'y' && isCurrency && typeof value === 'number') {
-                                    return formatter.format(value);
-                                }
-                                return this.getLabelForValue(value);
-                            },
-                        },
-                    },
-                    y: {
-                        beginAtZero: true,
-                        grid: {
-                            display: config.indexAxis !== 'y',
-                            color: theme.surfaceMid,
-                        },
-                        ticks: {
-                            color: theme.inkMuted,
-                            font: {
-                                family: 'Source Code Pro, monospace',
-                                size: 11,
-                            },
-                            callback(value) {
-                                if (config.indexAxis !== 'y' && typeof value === 'number') {
-                                    return isCurrency ? `Rp ${formatter.format(value)}` : formatter.format(value);
-                                }
-                                return this.getLabelForValue(value);
-                            },
-                        },
-                    },
-                },
-            },
+            return {
+                ...dataset,
+                backgroundColor: resolvedColor,
+                borderColor: dataset.borderColor || (type === 'doughnut' ? theme.white : resolvedColor),
+                borderWidth: type === 'doughnut' ? 2 : type === 'line' ? 2.5 : 0,
+                borderRadius: type === 'bar' ? (!isStacked || isLastStacked ? 2 : 0) : 0,
+                tension: 0.25,
+            };
         });
+
+        const existing = Chart.getChart(canvas);
+        if (existing) {
+            existing.destroy();
+        }
+
+        try {
+            new Chart(canvas, {
+                type,
+                data: {
+                    labels: config.labels || [],
+                    datasets,
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: reduceMotion ? false : undefined,
+                    indexAxis: isHorizontal ? 'y' : 'x',
+                    interaction: {
+                        mode: type === 'doughnut' ? 'nearest' : 'index',
+                        intersect: type === 'doughnut',
+                    },
+                    plugins: {
+                        legend: {
+                            display: datasets.length > 1 || type === 'doughnut',
+                            position: 'bottom',
+                            labels: {
+                                boxWidth: 12,
+                                color: theme.ink,
+                                font: {
+                                    family: 'Lato, system-ui, sans-serif',
+                                    size: 12,
+                                },
+                            },
+                        },
+                        tooltip: {
+                            backgroundColor: theme.navy,
+                            titleColor: theme.white,
+                            bodyColor: theme.surface,
+                            padding: 10,
+                            cornerRadius: 4,
+                            callbacks: {
+                                label(context) {
+                                    const rawValue = type === 'doughnut'
+                                        ? context.parsed
+                                        : (isHorizontal ? context.parsed.x : context.parsed.y);
+                                    const value = typeof rawValue === 'number' ? rawValue : 0;
+                                    const label = context.dataset.label ? `${context.dataset.label}: ` : '';
+                                    return isCurrency
+                                        ? `${label}Rp ${formatter.format(value)}`
+                                        : `${label}${formatter.format(value)}`;
+                                },
+                            },
+                        },
+                    },
+                    scales: type === 'doughnut' ? {} : {
+                        x: {
+                            stacked: isStacked,
+                            beginAtZero: isHorizontal,
+                            grid: {
+                                display: isHorizontal,
+                                color: theme.surfaceMid,
+                            },
+                            ticks: {
+                                color: theme.inkMuted,
+                                precision: isHorizontal && !isCurrency ? 0 : undefined,
+                                font: {
+                                    family: 'Source Code Pro, monospace',
+                                    size: tickFontSize,
+                                },
+                                callback(value) {
+                                    if (isHorizontal && typeof value === 'number') {
+                                        return isCurrency
+                                            ? formatCompactRupiah(value, formatter)
+                                            : formatter.format(value);
+                                    }
+                                    return this.getLabelForValue(value);
+                                },
+                            },
+                        },
+                        y: {
+                            stacked: isStacked,
+                            beginAtZero: !isHorizontal,
+                            grid: {
+                                display: !isHorizontal,
+                                color: theme.surfaceMid,
+                            },
+                            ticks: {
+                                color: theme.inkMuted,
+                                precision: !isHorizontal && !isCurrency ? 0 : undefined,
+                                font: {
+                                    family: 'Source Code Pro, monospace',
+                                    size: tickFontSize,
+                                },
+                                callback(value) {
+                                    if (!isHorizontal && typeof value === 'number') {
+                                        return isCurrency
+                                            ? formatCompactRupiah(value, formatter)
+                                            : formatter.format(value);
+                                    }
+                                    return this.getLabelForValue(value);
+                                },
+                            },
+                        },
+                    },
+                },
+            });
+        } catch (error) {
+            console.error(error);
+        }
     });
 }
 
@@ -575,6 +635,8 @@ async function initRichEditors() {
 function initShareControls() {
     document.querySelectorAll('button[data-copy-link]').forEach((button) => {
         const url = button.getAttribute('data-copy-link');
+        const defaultLabel = button.getAttribute('data-copy-label-default') || 'Salin Tautan';
+        const successMessage = button.getAttribute('data-copy-message') || 'Tautan berita berhasil disalin.';
         const icon = button.querySelector('[data-copy-icon]');
         const label = button.querySelector('[data-copy-label]');
         const statusEl = button.parentElement?.querySelector('[data-copy-status]');
@@ -634,7 +696,7 @@ function initShareControls() {
                 label.textContent = 'Tersalin';
             }
             if (statusEl) {
-                statusEl.textContent = 'Tautan berita berhasil disalin.';
+                statusEl.textContent = successMessage;
             }
 
             timerId = window.setTimeout(() => {
@@ -644,7 +706,7 @@ function initShareControls() {
                     icon.textContent = 'content_copy';
                 }
                 if (label) {
-                    label.textContent = 'Salin Tautan';
+                    label.textContent = defaultLabel;
                 }
                 if (statusEl) {
                     statusEl.textContent = '';
@@ -674,6 +736,24 @@ function initShareControls() {
     });
 }
 
+function initPpidCategoryToggle() {
+    const select = document.querySelector('[data-ppid-category-select]');
+    const attachments = document.querySelector('[data-ppid-attachments]');
+    const notice = document.querySelector('[data-ppid-exempt-notice]');
+    if (!select || !attachments || !notice) {
+        return;
+    }
+
+    const sync = () => {
+        const exempt = select.value === 'dikecualikan';
+        attachments.classList.toggle('hidden', exempt);
+        notice.classList.toggle('hidden', !exempt);
+    };
+
+    select.addEventListener('change', sync);
+    sync();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initCharts();
     initMobileDrawer();
@@ -684,4 +764,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initImagePreviews();
     initRichEditors();
     initShareControls();
+    initPpidCategoryToggle();
 });

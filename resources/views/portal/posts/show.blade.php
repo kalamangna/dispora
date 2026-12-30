@@ -3,16 +3,19 @@
         ? (str_starts_with($post->featured_image, 'http') ? $post->featured_image : url($post->featured_image))
         : asset('images/meta.png');
 
+    $cleanTitle = trim((string) preg_replace('/\s+/u', ' ', str_replace("\u{00A0}", ' ', (string) $post->title)));
+    $metaTitle = \Illuminate\Support\Str::limit($cleanTitle, 58, '…', preserveWords: true);
+
     $rawExcerpt = trim((string) $post->excerpt);
     $metaDescription = \App\Support\HtmlSanitizer::excerpt($rawExcerpt !== '' ? $rawExcerpt : (string) $post->body, 155);
     if ($metaDescription === '') {
-        $metaDescription = $post->title;
+        $metaDescription = "Dokumentasi {$cleanTitle}. Informasi kegiatan Dinas Pemuda dan Olahraga Kabupaten Sinjai.";
     }
 
     $articleSchema = [
         '@context' => 'https://schema.org',
         '@type' => 'NewsArticle',
-        'headline' => $post->title,
+        'headline' => $cleanTitle,
         'description' => $metaDescription,
         'image' => [$articleImage],
         'mainEntityOfPage' => [
@@ -42,17 +45,17 @@
     }
 
     $shareUrl = route('posts.show', $post);
-    $shareTitle = $post->title;
+    $shareTitle = $cleanTitle;
     $whatsappShareUrl = 'https://wa.me/?text='.rawurlencode($shareTitle."\n".$shareUrl);
     $facebookShareUrl = 'https://www.facebook.com/sharer/sharer.php?u='.rawurlencode($shareUrl);
     $xShareUrl = 'https://x.com/intent/tweet?text='.rawurlencode($shareTitle).'&url='.rawurlencode($shareUrl);
 @endphp
 
 <x-layouts.app
-    :title="$post->title"
+    :title="$metaTitle"
     :description="$metaDescription"
     :og-image="$post->featured_image"
-    :og-image-alt="$post->title"
+    :og-image-alt="$cleanTitle"
     og-type="article"
     :published-at="$post->published_at"
     :updated-at="$post->updated_at_source ?? $post->updated_at"

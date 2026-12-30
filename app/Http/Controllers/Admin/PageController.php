@@ -8,35 +8,27 @@ use App\Support\HtmlSanitizer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class PageController extends Controller
 {
-    /** @var array<string, string> */
-    protected const GROUPS = [
-        'profil' => 'Profil',
-        'dokumen' => 'Dokumen',
-        'arsip' => 'Arsip',
-    ];
-
-    public function index(Request $request): View
+    public function index(): View
     {
-        $group = (string) $request->query('group', '');
-        if (! array_key_exists($group, self::GROUPS)) {
-            $group = '';
-        }
-
         $pages = Page::query()
-            ->when($group !== '', fn ($query) => $query->where('group', $group))
-            ->orderBy('group')
+            ->whereIn('group', ['profil', 'arsip'])
+            ->orderByRaw("CASE slug
+                WHEN 'visi-misi' THEN 0
+                WHEN 'tugas-pokok-dan-fungsi' THEN 1
+                WHEN 'struktur-organisasi' THEN 2
+                WHEN 'sejarah-singkat' THEN 3
+                WHEN 'maklumat-pelayanan' THEN 4
+                ELSE 5
+            END")
             ->orderBy('title')
             ->get();
 
         return view('admin.pages.index', [
             'pages' => $pages,
-            'groups' => self::GROUPS,
-            'activeGroup' => $group,
         ]);
     }
 
@@ -44,7 +36,6 @@ class PageController extends Controller
     {
         return view('admin.pages.form', [
             'page' => new Page(['group' => 'profil']),
-            'groups' => self::GROUPS,
         ]);
     }
 
@@ -54,38 +45,36 @@ class PageController extends Controller
 
         Page::create([
             'title' => $data['title'],
-            'slug' => $this->resolveSlug($data['slug'] ?? null, $data['title']),
-            'group' => $data['group'],
+            'slug' => $this->resolveSlug($data['title']),
+            'group' => 'profil',
             'body' => HtmlSanitizer::clean($data['body']),
             'updated_at_source' => now(),
         ]);
 
         return redirect()->route('admin.pages.index')
-            ->with('success', 'Halaman berhasil ditambahkan.');
+            ->with('success', 'Halaman profil berhasil ditambahkan.');
     }
 
     public function edit(Page $page): View
     {
         return view('admin.pages.form', [
             'page' => $page,
-            'groups' => self::GROUPS,
         ]);
     }
 
     public function update(Request $request, Page $page): RedirectResponse
     {
-        $data = $this->validatePage($request, $page);
+        $data = $this->validatePage($request);
 
         $page->update([
             'title' => $data['title'],
-            'slug' => $this->resolveSlug($data['slug'] ?? null, $data['title'], $page),
-            'group' => $data['group'],
+            'group' => 'profil',
             'body' => HtmlSanitizer::clean($data['body']),
             'updated_at_source' => now(),
         ]);
 
         return redirect()->route('admin.pages.index')
-            ->with('success', 'Halaman berhasil diperbarui.');
+            ->with('success', 'Halaman profil berhasil diperbarui.');
     }
 
     public function destroy(Page $page): RedirectResponse
@@ -93,41 +82,26 @@ class PageController extends Controller
         $page->delete();
 
         return redirect()->route('admin.pages.index')
-            ->with('success', 'Halaman berhasil dihapus.');
+            ->with('success', 'Halaman profil berhasil dihapus.');
     }
 
     /**
      * @return array<string, mixed>
      */
-    protected function validatePage(Request $request, ?Page $page = null): array
+    protected function validatePage(Request $request): array
     {
         return $request->validate([
             'title' => ['required', 'string', 'max:255'],
-            'slug' => [
-                'nullable',
-                'string',
-                'max:255',
-                'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/',
-                Rule::unique('pages', 'slug')->ignore($page?->id),
-            ],
-            'group' => ['required', 'string', Rule::in(array_keys(self::GROUPS))],
-            'body' => ['required', 'string'],
+            'body' => ['required', 'string', 'max:100000'],
         ], [
             'title.required' => 'Judul halaman wajib diisi.',
-            'slug.regex' => 'Slug hanya boleh huruf kecil, angka, dan tanda hubung.',
-            'slug.unique' => 'Slug sudah digunakan halaman lain.',
-            'group.in' => 'Kelompok halaman tidak valid.',
             'body.required' => 'Isi halaman wajib diisi.',
+            'body.max' => 'Isi halaman terlalu panjang (maksimal 100.000 karakter).',
         ]);
     }
 
-    protected function resolveSlug(?string $slug, string $title, ?Page $ignore = null): string
+    protected function resolveSlug(string $title): string
     {
-        $explicit = trim((string) $slug);
-        if ($explicit !== '') {
-            return $explicit;
-        }
-
         $base = Str::slug($title);
         if ($base === '') {
             $base = 'halaman';
@@ -136,12 +110,7 @@ class PageController extends Controller
         $candidate = $base;
         $counter = 2;
 
-        while (
-            Page::query()
-                ->where('slug', $candidate)
-                ->when($ignore !== null, fn ($query) => $query->where('id', '!=', $ignore->id))
-                ->exists()
-        ) {
+        while (Page::query()->where('slug', $candidate)->exists()) {
             $candidate = "{$base}-{$counter}";
             $counter++;
         }

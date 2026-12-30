@@ -1,12 +1,12 @@
 <x-layouts.app
-    title="Pembinaan Olahraga & TC"
+    title="Pembinaan & TC"
     description="Program pemusatan latihan (TC) serta direktori publik pelatih dan wasit berlisensi Kabupaten Sinjai."
     :api-status="$apiStatus"
     :api-error="$apiError"
 >
     <x-page-header
-        title="Pemusatan Latihan (TC) & Tenaga Keolahragaan"
-        description="Sentra pembinaan atlet (TC) serta direktori pelatih dan wasit Sinjai."
+        title="Pembinaan & TC"
+        description="Sentra pembinaan atlet serta direktori pelatih dan wasit."
         breadcrumb="Pembinaan & TC"
     />
 

@@ -65,7 +65,7 @@ class FacilitiesController extends Controller
                     [
                         'label' => $series['name'] ?? 'Total PAD (Rp)',
                         'data' => $series['data'] ?? [],
-                        'backgroundColor' => '#101F3C',
+                        'colorToken' => 'navy',
                     ],
                 ],
             ];
@@ -83,7 +83,7 @@ class FacilitiesController extends Controller
                     [
                         'label' => $series['name'] ?? 'Total PAD (Rp)',
                         'data' => $series['data'] ?? [],
-                        'backgroundColor' => '#F05A28',
+                        'colorToken' => 'accent',
                     ],
                 ],
             ];

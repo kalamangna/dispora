@@ -16,6 +16,7 @@ class SettingController extends Controller
             'settings' => SiteSetting::allCached(),
             'socialPlatforms' => SiteSetting::SOCIAL_PLATFORMS,
             'defaultAddress' => SiteSetting::DEFAULT_ADDRESS,
+            'defaultPpidPortalUrl' => SiteSetting::DEFAULT_PPID_PORTAL_URL,
         ]);
     }
 
@@ -30,6 +31,7 @@ class SettingController extends Controller
             'contact_email' => ['nullable', 'email', 'max:120'],
             'contact_hours' => ['nullable', 'string', 'max:150'],
             'contact_map_url' => $urlRule,
+            'ppid_portal_url' => $urlRule,
             'social_instagram' => $urlRule,
             'social_facebook' => $urlRule,
             'social_youtube' => $urlRule,
@@ -40,6 +42,7 @@ class SettingController extends Controller
             'contact_whatsapp.regex' => 'Nomor WhatsApp hanya boleh berisi angka, spasi, tanda +, -, atau tanda kurung.',
             'contact_email.email' => 'Format alamat email tidak valid.',
             'contact_map_url.url' => 'Tautan peta harus diawali http:// atau https://.',
+            'ppid_portal_url.url' => 'Tautan PPID Utama harus diawali http:// atau https://.',
             'social_instagram.url' => 'Tautan Instagram harus diawali http:// atau https://.',
             'social_facebook.url' => 'Tautan Facebook harus diawali http:// atau https://.',
             'social_youtube.url' => 'Tautan YouTube harus diawali http:// atau https://.',

@@ -86,12 +86,14 @@ class ContentPagesTest extends TestCase
         $this->get(route('pages.profile'))
             ->assertOk()
             ->assertSee('VISI &amp; MISI', false)
-            ->assertSee('Visi Dispora Sinjai.')
-            ->assertSee('Dr. Mansyur, S.Pd., M.Si.')
-            ->assertSee(asset('images/bupati_wakil_sinjai.png'), false);
+            ->assertSee('Visi Dispora Sinjai.');
 
         $this->get(route('pages.documents'))
+            ->assertRedirect(route('ppid.index'));
+
+        $this->get(route('ppid.index'))
             ->assertOk()
+            ->assertSee('PPID Pelaksana')
             ->assertSee('DOKUMEN PUBLIK DISPORA')
             ->assertSee('LKJ 2024');
     }

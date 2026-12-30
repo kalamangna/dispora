@@ -5,8 +5,8 @@
     :api-error="$apiError"
 >
     <x-page-header
-        title="Rekam Jejak Prestasi & Perolehan Medali"
-        description="Rekap partisipasi dan medali atlet Sinjai per event, tahun, dan cabor."
+        title="Prestasi Olahraga"
+        description="Rekap partisipasi dan medali per event, tahun, dan cabor."
         breadcrumb="Prestasi Olahraga"
     />
 
@@ -56,7 +56,10 @@
             <h2 class="font-headline text-2xl font-bold text-navy mb-1">Perolehan Medali per Cabang Olahraga</h2>
             <p class="font-body text-xs text-ink-muted mb-4">Distribusi emas, perak, dan perunggu pada cabang olahraga dengan catatan prestasi.</p>
             @if($sportChart)
-                <div class="relative h-72 sm:h-96 w-full">
+                @php
+                    $sportChartHeight = max(280, count($sportChart['labels'] ?? []) * 32 + 64);
+                @endphp
+                <div class="relative w-full" style="height: {{ $sportChartHeight }}px">
                     <canvas
                         aria-label="Grafik perolehan medali per cabang olahraga"
                         role="img"

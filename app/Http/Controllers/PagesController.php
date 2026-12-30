@@ -11,22 +11,18 @@ class PagesController extends Controller
     {
         $pages = Page::query()
             ->whereIn('group', ['profil', 'arsip'])
-            ->orderByRaw("CASE WHEN slug = 'visi-misi' THEN 0 ELSE 1 END")
+            ->orderByRaw("CASE slug
+                WHEN 'visi-misi' THEN 0
+                WHEN 'tugas-pokok-dan-fungsi' THEN 1
+                WHEN 'struktur-organisasi' THEN 2
+                WHEN 'sejarah-singkat' THEN 3
+                WHEN 'maklumat-pelayanan' THEN 4
+                ELSE 5
+            END")
+            ->orderBy('title')
             ->get();
 
         return view('portal.pages.profile', [
-            'pages' => $pages,
-        ]);
-    }
-
-    public function documents(): View
-    {
-        $pages = Page::query()
-            ->where('group', 'dokumen')
-            ->orderByDesc('updated_at_source')
-            ->get();
-
-        return view('portal.pages.documents', [
             'pages' => $pages,
         ]);
     }

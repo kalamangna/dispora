@@ -2,6 +2,36 @@
 
 Semua perubahan penting pada portal publik Dinas Pemuda dan Olahraga Kabupaten Sinjai dicatat di berkas ini. Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan penomoran versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-30
+
+### Ditambahkan
+- Modul **PPID Pelaksana** (`database/migrations/2026_12_30_092000_create_ppid_documents_table.php`, `App\Models\PpidDocument`, `App\Http\Controllers\PpidController`, `App\Http\Controllers\Admin\PpidDocumentController`) dengan halaman publik `/ppid` dan panel `/admin/ppid` untuk mengelola Daftar Informasi Publik (DIP) empat kategori UU KIP (`berkala`, `serta_merta`, `setiap_saat`, `dikecualikan`), termasuk unggah PDF maks. 10 MB ke `public/documents/ppid/`, pemblokiran berkas/tautan publik untuk kategori `dikecualikan`, serta pengalihan permanen (`301`) dari `/dokumen` ke `/ppid`.
+- Modul **Permohonan Informasi Publik** (`database/migrations/2026_12_30_093700_create_information_requests_table.php`, `App\Models\InformationRequest`, `App\Http\Controllers\InformationRequestController`, `App\Http\Controllers\Admin\InformationRequestController`) dengan rute publik `/ppid/permohonan`, bukti tiket `/ppid/permohonan/berhasil`, pelacakan `/ppid/lacak`, serta panel `/admin/ppid/permohonan` dilengkapi honeypot, rate limit, tenggat 10 hari kerja, verifikasi kontak `hash_equals()`, penyimpanan PDF jawaban privat di `storage/app/private/ppid-responses/`, dan tautan unduhan bertanda tangan berlaku 15 menit.
+- Migrasi data idempoten `2026_12_30_102100_import_legacy_documents_into_ppid_table.php` untuk memindahkan 5 dokumen arsip aktif (LKJ 2024, IKU 2024-2026, PROBIS, SK PA 2022, LKJ 2021) ke `ppid_documents` dan menghapus 2 halaman `group=dokumen` lama agar tidak tampil ganda di `/ppid`.
+- Migrasi data idempoten `2026_12_30_103100_seed_profile_page_templates.php` untuk menyiapkan 4 template halaman profil (`Tugas Pokok & Fungsi`, `Struktur Organisasi`, `Sejarah Singkat`, `Maklumat Pelayanan`) yang dapat langsung disesuaikan admin di `/admin/halaman`.
+- Migrasi data `2026_12_30_103300_normalize_visi_misi_title.php` untuk menyeragamkan judul `VISI & MISI` menjadi `Visi & Misi` dan mengubah heading isi ke `<h3>`.
+- Komponen `resources/views/components/admin-ppid-tabs.blade.php` untuk submenu `Dokumen DIP` dan `Permohonan` dengan lencana jumlah permohonan baru.
+- Prop opsional `robots` pada layout publik `resources/views/components/layouts/app.blade.php` untuk memasang `<meta name="robots" content="noindex, nofollow">` pada halaman bukti tiket dan hasil pelacakan permohonan; `/ppid/permohonan/berhasil` juga ditambahkan ke `public/robots.txt`.
+- Dukungan `colorToken`, `stacked`, dan `formatCompactRupiah()` pada `initCharts()` di `resources/js/app.js`, serta `initPpidCategoryToggle()` untuk menggantikan inline `<script>` pada form PPID admin.
+
+### Diubah
+- Navigasi publik dan footer mengganti tautan `Dokumen` menjadi `PPID` serta memperbarui `/sitemap.xml` dengan `/ppid` dan `/ppid/permohonan`.
+- Modul `/admin/halaman` disederhanakan khusus untuk **Profil** (label menu `Halaman` menjadi `Profil`), menghapus filter dan dropdown `group`, menghapus input manual `Slug URL` (dibuat otomatis saat tambah dan dijaga tetap saat ubah), menambahkan batas `max:100000`, serta mengaktifkan editor visual Quill v2; `pages` di `/profil` dan `/admin/halaman` diurutkan deterministik (`Visi & Misi`, `Tugas Pokok & Fungsi`, `Struktur Organisasi`, `Sejarah Singkat`, `Maklumat Pelayanan`).
+- Halaman `/profil` menghapus `<x-leadership-section>` agar foto pimpinan hanya tampil di beranda `/`, menghapus badge `Profil` berulang pada kartu, dan menyeragamkan navigasi loncat bagian.
+- Beranda (`resources/views/portal/home.blade.php`) dan `resources/views/components/leadership-section.blade.php` menghapus 11 eyebrow/badge redundan, mengganti kartu akses cepat ke-4 menjadi **PPID Pelaksana** (tautan **Lihat Rekap Prestasi** dipindah ke kepala seksi data), memendekkan 5 judul `<h2>`, serta memperbarui tombol pimpinan menjadi `Lihat Profil Lengkap`.
+- Seluruh deskripsi website (`app.blade.php`, `home.blade.php`, footer, `README.md`, `PRODUCT.md`) diselaraskan dengan urutan **olahraga di depan**: `cabang olahraga, prestasi atlet, sarana olahraga, kepemudaan, dan layanan PPID`.
+- Seluruh 12 subhalaman publik menyelaraskan `meta title` dengan judul `<h1>` pada `<x-page-header>` serta menyingkat judul dan subjudul hero; detail berita menormalisasi NBSP, membatasi `<title>` otomatis dengan `Str::limit(..., 58, '…', preserveWords: true)`, dan menambah fallback `meta description` untuk berita tanpa teks isi.
+- Form admin `users` menambahkan tombol tampil/sembunyikan kata sandi pada kedua kolom sandi dan memperbarui penjelasan peran; form `settings` mengisi nilai bawaan alamat kantor dan `ppid_portal_url` (`https://ppid.sinjaikab.go.id`), menyeragamkan placeholder `Contoh: ...`, menghapus teks helper kolom yang redundan, dan mengganti tombol `Kembali` menjadi `Batal`.
+- Keempat controller grafik (`PortalController`, `AchievementsController`, `FacilitiesController`, `YouthOrganizationsController`) mengganti hex hardcoded dengan `colorToken`; grafik `Perolehan Medali per Cabor` berubah menjadi stacked horizontal bar; kontainer grafik horizontal pada `achievements.blade.php` dan `facilities.blade.php` memakai tinggi dinamis sesuai jumlah baris data.
+- Menghapus gambar yatim `public/images/posts/0cd8cdb8-35ee-40e8-a935-ebf8cad6bf20.png`, view legacy `resources/views/portal/pages/documents.blade.php`, dan method `PagesController::documents()`.
+- Dokumentasi `DESIGN.md`, `PRODUCT.md`, dan `README.md` diselaraskan dengan modul PPID, Permohonan Informasi, dan perintah `posts:prune-images`.
+
+### Diperbaiki
+- Memperbaiki ukuran **110 dari 113 ikon Material Symbols Outlined** yang sebelumnya terkunci di `24px` akibat CSS unlayered Google Fonts mengalahkan utility `text-*` Tailwind CSS v4 dengan menambahkan aturan unlayered `.material-symbols-outlined.text-{xs..5xl}` berbasis variabel `--text-*` di `resources/css/app.css`.
+- Menambahkan `beginAtZero: true` pada sumbu `x` untuk grafik horizontal, `precision: 0` untuk grafik hitungan bulat, batas pembulatan `formatCompactRupiah()` (`999_500` dan `999_950_000`), serta `Chart.getChart(canvas)?.destroy()` dan `try/catch` di `resources/js/app.js`.
+- Memperbaiki grid filter DIP pada `resources/views/portal/ppid.blade.php` (`sm:col-span-8/4/12 lg:col-span-5/3/4`) agar tombol `Tampilkan` dan `Reset` tidak meluap di tablet, menambah `break-all` nomor tiket di `track.blade.php`, dan melepas `whitespace-nowrap` pada nama pemohon di tabel admin permohonan.
+- Memperbaiki pesan salin tiket pada `initShareControls()` (`data-copy-label-default` dan `data-copy-message`) serta mengizinkan `PpidDocument::publicFileUrl()` membaca PDF arsip di `/documents/` sementara `deleteStoredFile()` tetap dibatasi ke `/documents/ppid/`.
+
 ## [0.3.1] - 2026-12-29
 
 ### Ditambahkan

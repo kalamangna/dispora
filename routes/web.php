@@ -2,16 +2,20 @@
 
 use App\Http\Controllers\AchievementsController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
+use App\Http\Controllers\Admin\InformationRequestController as AdminInformationRequestController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
+use App\Http\Controllers\Admin\PpidDocumentController as AdminPpidDocumentController;
 use App\Http\Controllers\Admin\SettingController as AdminSettingController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AthletesDirectoryController;
 use App\Http\Controllers\CoachingController;
 use App\Http\Controllers\FacilitiesController;
+use App\Http\Controllers\InformationRequestController;
 use App\Http\Controllers\PagesController;
 use App\Http\Controllers\PortalController;
 use App\Http\Controllers\PostsController;
+use App\Http\Controllers\PpidController;
 use App\Http\Controllers\SportsDirectoryController;
 use App\Http\Controllers\YouthOrganizationsController;
 use App\Models\Post;
@@ -28,7 +32,20 @@ Route::get('/sarana-prasarana', [FacilitiesController::class, 'index'])->name('f
 Route::get('/berita', [PostsController::class, 'index'])->name('posts.index');
 Route::get('/berita/{post:slug}', [PostsController::class, 'show'])->name('posts.show');
 Route::get('/profil', [PagesController::class, 'profile'])->name('pages.profile');
-Route::get('/dokumen', [PagesController::class, 'documents'])->name('pages.documents');
+Route::get('/ppid', [PpidController::class, 'index'])->name('ppid.index');
+Route::get('/ppid/permohonan', [InformationRequestController::class, 'create'])->name('ppid.requests.create');
+Route::post('/ppid/permohonan', [InformationRequestController::class, 'store'])
+    ->middleware('throttle:5,10')
+    ->name('ppid.requests.store');
+Route::get('/ppid/permohonan/berhasil', [InformationRequestController::class, 'submitted'])->name('ppid.requests.submitted');
+Route::get('/ppid/lacak', [InformationRequestController::class, 'showTrack'])->name('ppid.requests.track');
+Route::post('/ppid/lacak', [InformationRequestController::class, 'track'])
+    ->middleware('throttle:15,1')
+    ->name('ppid.requests.track.submit');
+Route::get('/ppid/lacak/berkas/{informationRequest:id}', [InformationRequestController::class, 'downloadResponse'])
+    ->middleware(['signed', 'throttle:20,1'])
+    ->name('ppid.requests.download');
+Route::permanentRedirect('/dokumen', '/ppid')->name('pages.documents');
 
 Route::get('/sitemap.xml', function (): Response {
     $staticUrls = [
@@ -41,7 +58,8 @@ Route::get('/sitemap.xml', function (): Response {
         route('facilities.index'),
         route('posts.index'),
         route('pages.profile'),
-        route('pages.documents'),
+        route('ppid.index'),
+        route('ppid.requests.create'),
     ];
 
     $posts = Post::query()
@@ -83,6 +101,20 @@ Route::middleware(['auth', 'admin_headers'])->prefix('admin')->name('admin.')->g
     Route::get('/halaman/{page:id}/edit', [AdminPageController::class, 'edit'])->name('pages.edit');
     Route::put('/halaman/{page:id}', [AdminPageController::class, 'update'])->name('pages.update');
     Route::delete('/halaman/{page:id}', [AdminPageController::class, 'destroy'])->name('pages.destroy');
+
+    Route::get('/ppid', [AdminPpidDocumentController::class, 'index'])->name('ppid.index');
+    Route::get('/ppid/tambah', [AdminPpidDocumentController::class, 'create'])->name('ppid.create');
+    Route::post('/ppid', [AdminPpidDocumentController::class, 'store'])->name('ppid.store');
+
+    Route::get('/ppid/permohonan', [AdminInformationRequestController::class, 'index'])->name('ppid.requests.index');
+    Route::get('/ppid/permohonan/{informationRequest:id}', [AdminInformationRequestController::class, 'show'])->name('ppid.requests.show');
+    Route::put('/ppid/permohonan/{informationRequest:id}', [AdminInformationRequestController::class, 'update'])->name('ppid.requests.update');
+    Route::get('/ppid/permohonan/{informationRequest:id}/berkas', [AdminInformationRequestController::class, 'file'])->name('ppid.requests.file');
+    Route::delete('/ppid/permohonan/{informationRequest:id}', [AdminInformationRequestController::class, 'destroy'])->name('ppid.requests.destroy');
+
+    Route::get('/ppid/{ppidDocument:id}/edit', [AdminPpidDocumentController::class, 'edit'])->name('ppid.edit');
+    Route::put('/ppid/{ppidDocument:id}', [AdminPpidDocumentController::class, 'update'])->name('ppid.update');
+    Route::delete('/ppid/{ppidDocument:id}', [AdminPpidDocumentController::class, 'destroy'])->name('ppid.destroy');
 
     Route::middleware('super_admin')->group(function (): void {
         Route::get('/akun', [AdminUserController::class, 'index'])->name('users.index');
