@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
 use App\Models\Page;
 use App\Support\HtmlSanitizer;
 use Illuminate\Http\RedirectResponse;
@@ -43,7 +44,7 @@ class PageController extends Controller
     {
         $data = $this->validatePage($request);
 
-        Page::create([
+        $page = Page::create([
             'title' => $data['title'],
             'slug' => $this->resolveSlug($data['title']),
             'group' => 'profil',
@@ -51,6 +52,14 @@ class PageController extends Controller
             'is_published' => $request->boolean('is_published'),
             'updated_at_source' => now(),
         ]);
+
+        AuditLog::record(
+            AuditLog::MODULE_PROFILES,
+            AuditLog::ACTION_CREATED,
+            "Menambahkan profil: {$page->title}",
+            $page,
+            $page->title,
+        );
 
         return redirect()->route('admin.profiles.index')
             ->with('success', 'Profil berhasil ditambahkan.');
@@ -75,13 +84,30 @@ class PageController extends Controller
             'updated_at_source' => now(),
         ]);
 
+        AuditLog::record(
+            AuditLog::MODULE_PROFILES,
+            AuditLog::ACTION_UPDATED,
+            "Mengubah profil: {$page->title}",
+            $page,
+            $page->title,
+        );
+
         return redirect()->route('admin.profiles.index')
             ->with('success', 'Profil berhasil diperbarui.');
     }
 
     public function destroy(Page $page): RedirectResponse
     {
+        $title = $page->title;
         $page->delete();
+
+        AuditLog::record(
+            AuditLog::MODULE_PROFILES,
+            AuditLog::ACTION_DELETED,
+            "Menghapus profil: {$title}",
+            $page,
+            $title,
+        );
 
         return redirect()->route('admin.profiles.index')
             ->with('success', 'Profil berhasil dihapus.');

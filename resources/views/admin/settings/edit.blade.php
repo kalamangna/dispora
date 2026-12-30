@@ -2,7 +2,7 @@
     <section class="max-w-4xl mx-auto px-4 sm:px-8 lg:px-12 py-6 sm:py-8">
         <div class="mb-5 sm:mb-6">
             <h1 class="font-headline text-2xl sm:text-3xl font-bold text-navy">Pengaturan Kontak &amp; Media Sosial</h1>
-            <p class="font-body text-sm text-ink-muted mt-1">Perubahan tampil di footer portal publik dan halaman PPID. Kolom opsional yang dikosongkan tidak ditampilkan.</p>
+            <p class="font-body text-sm text-ink-muted mt-1">Perubahan tampil di footer portal publik dan halaman PPID. Portal menyembunyikan kolom opsional yang kosong.</p>
         </div>
 
         <form method="POST" action="{{ route('admin.settings.update') }}" data-prevent-double-submit class="flex flex-col gap-6">

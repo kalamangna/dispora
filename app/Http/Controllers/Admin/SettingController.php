@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
 use App\Models\SiteSetting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -52,15 +53,31 @@ class SettingController extends Controller
 
         $keys = array_merge(SiteSetting::CONTACT_KEYS, array_keys(SiteSetting::SOCIAL_PLATFORMS));
 
+        $changedCount = 0;
+
         foreach ($keys as $key) {
             $value = trim((string) ($validated[$key] ?? ''));
-            SiteSetting::query()->updateOrCreate(
+            $setting = SiteSetting::query()->updateOrCreate(
                 ['key' => $key],
                 ['value' => $value !== '' ? $value : null],
             );
+
+            if ($setting->wasRecentlyCreated || $setting->wasChanged()) {
+                $changedCount++;
+            }
         }
 
         SiteSetting::forgetCache();
+
+        $summary = $changedCount > 0
+            ? "Mengubah {$changedCount} kolom pengaturan kontak dan media sosial."
+            : 'Menyimpan pengaturan tanpa perubahan nilai.';
+
+        AuditLog::record(
+            AuditLog::MODULE_SETTINGS,
+            AuditLog::ACTION_UPDATED,
+            $summary,
+        );
 
         return redirect()->route('admin.settings.edit')
             ->with('success', 'Pengaturan kontak dan media sosial berhasil disimpan.');

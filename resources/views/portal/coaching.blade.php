@@ -198,8 +198,8 @@
                         ? 'Data '.ucfirst($role).' Tidak Ditemukan'
                         : 'Data '.ucfirst($role).' Belum Tersedia';
                     $emptyDescription = $hasFilter
-                        ? 'Tidak ada '.strtolower($role).' yang cocok dengan filter saat ini. Ubah kata kunci atau reset filter.'
-                        : 'Daftar '.strtolower($role).' sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi.';
+                        ? 'Tidak ada '.strtolower($role).' yang cocok dengan filter ini. Ubah kata kunci atau reset filter.'
+                        : 'Gagal memuat daftar '.strtolower($role).'. Muat ulang halaman nanti.';
                 @endphp
                 <x-empty-state
                     :title="$emptyTitle"

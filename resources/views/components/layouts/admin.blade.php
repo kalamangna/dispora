@@ -14,6 +14,7 @@
 
     if (auth()->user()?->isSuperAdmin()) {
         $navItems[] = ['label' => 'Akun', 'route' => 'admin.users.index', 'match' => 'admin.users.*'];
+        $navItems[] = ['label' => 'Audit Log', 'route' => 'admin.audit-logs.index', 'match' => 'admin.audit-logs.*'];
     }
 @endphp
 
@@ -41,8 +42,8 @@
 
     @auth
         <header class="sticky top-0 z-40 bg-navy text-white border-b-4 border-accent pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
-            <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-16 sm:h-18 flex items-center justify-between gap-3 sm:gap-4">
-                <div class="flex items-center gap-3 sm:gap-6 min-w-0">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-6 xl:px-12 h-16 sm:h-18 flex items-center justify-between gap-3 sm:gap-4">
+                <div class="flex items-center gap-3 sm:gap-4 xl:gap-6 min-w-0">
                     <a href="{{ route('admin.posts.index') }}" class="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink rounded">
                         <div class="w-9 h-9 rounded bg-white p-1 flex items-center justify-center shrink-0">
                             <img
@@ -59,7 +60,7 @@
                         </div>
                     </a>
 
-                    <nav aria-label="Navigasi Admin" class="hidden lg:flex items-center gap-3 xl:gap-4">
+                    <nav aria-label="Navigasi Admin" class="hidden lg:flex items-center gap-2 xl:gap-4">
                         @foreach($navItems as $item)
                             @php
                                 $active = request()->routeIs($item['match']);
@@ -67,7 +68,7 @@
                             <a
                                 href="{{ route($item['route']) }}"
                                 @if($active) aria-current="page" @endif
-                                class="inline-flex items-center min-h-11 px-2 border-b-2 font-body text-sm font-bold transition-colors whitespace-nowrap {{ $active ? 'text-white border-accent' : 'text-navy-muted border-transparent hover:text-white' }}"
+                                class="inline-flex items-center min-h-11 px-1.5 xl:px-2 border-b-2 font-body text-sm font-bold transition-colors whitespace-nowrap {{ $active ? 'text-white border-accent' : 'text-navy-muted border-transparent hover:text-white' }}"
                             >
                                 {{ $item['label'] }}
                             </a>
@@ -81,7 +82,7 @@
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Lihat portal publik di tab baru"
-                        class="inline-flex md:hidden items-center justify-center min-h-11 min-w-11 rounded border border-white/25 text-white hover:bg-white/10 transition-colors"
+                        class="inline-flex md:hidden lg:inline-flex xl:hidden items-center justify-center min-h-11 min-w-11 rounded border border-white/25 text-white hover:bg-white/10 transition-colors"
                     >
                         <span class="material-symbols-outlined text-lg" aria-hidden="true">open_in_new</span>
                     </a>
@@ -90,7 +91,7 @@
                         href="{{ route('home') }}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="hidden md:inline-flex items-center gap-1.5 min-h-11 px-3 rounded border border-white/25 text-xs font-bold text-white hover:bg-white/10 transition-colors"
+                        class="hidden md:inline-flex lg:hidden xl:inline-flex items-center gap-1.5 min-h-11 px-3 rounded border border-white/25 text-xs font-bold text-white hover:bg-white/10 transition-colors whitespace-nowrap"
                     >
                         <span>Lihat Portal<span class="sr-only"> (buka di tab baru)</span></span>
                         <span class="material-symbols-outlined text-base" aria-hidden="true">open_in_new</span>

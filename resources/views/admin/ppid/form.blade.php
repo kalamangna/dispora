@@ -168,7 +168,7 @@
 
                 <div data-ppid-exempt-notice role="status" aria-live="polite" class="{{ $isExemptSelected ? '' : 'hidden' }} p-3.5 rounded border border-danger/30 bg-danger-soft text-danger-ink font-body text-xs font-bold">
                     @if($isEdit && ($document->publicFileUrl() || $document->safeExternalUrl()))
-                        Kategori Dikecualikan tidak menyimpan berkas maupun tautan publik. Lampiran yang ada sekarang akan dihapus saat Anda menyimpan perubahan.
+                        Kategori Dikecualikan tidak menyimpan berkas atau tautan publik. Sistem menghapus lampiran saat ini ketika Anda menyimpan perubahan.
                     @else
                         Kategori Dikecualikan hanya menampilkan judul dan dasar hukum pengecualian tanpa berkas maupun tautan publik.
                     @endif

@@ -147,8 +147,8 @@
                 $hasFilter = $filters['q'] !== '' || $filters['id_cabor'] > 0 || $filters['jk'] !== '';
                 $emptyTitle = $hasFilter ? 'Atlet Tidak Ditemukan' : 'Data Atlet Belum Tersedia';
                 $emptyDescription = $hasFilter
-                    ? 'Tidak ada atlet yang cocok dengan filter saat ini. Ubah kata kunci atau reset filter.'
-                    : 'Daftar atlet sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi.';
+                    ? 'Tidak ada atlet yang cocok dengan filter ini. Ubah kata kunci atau reset filter.'
+                    : 'Gagal memuat daftar atlet. Muat ulang halaman nanti.';
             @endphp
             <x-empty-state
                 :title="$emptyTitle"

@@ -5,7 +5,7 @@
                 <h1 class="font-headline text-2xl sm:text-3xl font-bold text-navy">PPID Pelaksana</h1>
                 <p class="font-body text-sm text-ink-muted mt-1 tabular-nums" @if($search !== '' || $activeCategory !== '') role="status" @endif>
                     @if($search !== '' || $activeCategory !== '')
-                        Ditemukan {{ number_format($documents->total(), 0, ',', '.') }} dokumen sesuai filter.
+                        {{ number_format($documents->total(), 0, ',', '.') }} dokumen sesuai filter.
                     @else
                         Total {{ number_format($documents->total(), 0, ',', '.') }} entri Daftar Informasi Publik.
                     @endif
@@ -103,7 +103,7 @@
                                 <span class="material-symbols-outlined text-base" aria-hidden="true">edit</span>
                                 <span>Ubah</span>
                             </a>
-                            <form method="POST" action="{{ route('admin.ppid.destroy', $doc->id) }}" data-prevent-double-submit data-confirm="Hapus dokumen PPID &quot;{{ $doc->title }}&quot;? Data dan berkas yang dihapus tidak dapat dikembalikan.">
+                            <form method="POST" action="{{ route('admin.ppid.destroy', $doc->id) }}" data-prevent-double-submit data-confirm="Hapus dokumen PPID &quot;{{ $doc->title }}&quot;? Aksi ini menghapus data dan berkas permanen.">
                                 @csrf
                                 @method('DELETE')
                                 <button
@@ -195,7 +195,7 @@
                                             >
                                                 <span class="material-symbols-outlined text-lg" aria-hidden="true">edit</span>
                                             </a>
-                                            <form method="POST" action="{{ route('admin.ppid.destroy', $doc->id) }}" data-prevent-double-submit data-confirm="Hapus dokumen PPID &quot;{{ $doc->title }}&quot;? Data dan berkas yang dihapus tidak dapat dikembalikan.">
+                                            <form method="POST" action="{{ route('admin.ppid.destroy', $doc->id) }}" data-prevent-double-submit data-confirm="Hapus dokumen PPID &quot;{{ $doc->title }}&quot;? Aksi ini menghapus data dan berkas permanen.">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button
@@ -224,7 +224,7 @@
             @endphp
             <x-empty-state
                 :title="$hasFilter ? 'Dokumen Tidak Ditemukan' : 'Belum Ada Dokumen PPID'"
-                :description="$hasFilter ? 'Tidak ada dokumen PPID yang sesuai dengan filter saat ini.' : 'Tambahkan entri Daftar Informasi Publik pertama.'"
+                :description="$hasFilter ? 'Tidak ada dokumen PPID sesuai filter ini.' : 'Tambahkan entri Daftar Informasi Publik pertama.'"
                 :icon="$hasFilter ? 'search_off' : 'description'"
             >
                 @if($hasFilter)

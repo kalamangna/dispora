@@ -22,7 +22,7 @@
 
         <x-card variant="top-rule" rule="navy" class="p-4 sm:p-8">
             <p class="font-body text-xs text-ink-muted mb-5 pb-4 border-b border-outline">
-                Demi privasi, formulir ini tidak meminta NIK atau foto KTP. Cantumkan minimal email atau nomor WhatsApp aktif agar petugas dapat mengirim tanggapan. Estimasi layanan sesuai UU KIP: paling lambat 10 hari kerja.
+                Demi privasi, formulir ini tidak meminta NIK atau foto KTP. Isi minimal email atau nomor WhatsApp aktif agar petugas bisa mengirim tanggapan. Batas tanggapan UU KIP: 10 hari kerja.
             </p>
 
             <form method="POST" action="{{ route('ppid.requests.store') }}" data-prevent-double-submit class="flex flex-col gap-4 sm:gap-5">

@@ -322,7 +322,7 @@ class PortalPagesTest extends TestCase
 
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('Data statistik dan direktori langsung belum tersedia sementara.');
+            ->assertSee('Data statistik dan direktori sedang tidak tersedia.');
 
         config()->set('services.simompo.api_key', 'test-key');
         Http::fake([

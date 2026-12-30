@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
 use App\Models\Page;
 use App\Models\Post;
 use App\Support\HtmlSanitizer;
@@ -60,7 +61,7 @@ class PostController extends Controller
             $featuredImage = $this->storeImage($request->file('featured_image'));
         }
 
-        Post::create([
+        $post = Post::create([
             'title' => $data['title'],
             'slug' => $this->resolveSlug($data['title']),
             'excerpt' => HtmlSanitizer::excerpt($cleanBody),
@@ -69,6 +70,14 @@ class PostController extends Controller
             'published_at' => ($data['published_at'] ?? null) ?: now(),
             'updated_at_source' => now(),
         ]);
+
+        AuditLog::record(
+            AuditLog::MODULE_POSTS,
+            AuditLog::ACTION_CREATED,
+            "Menambahkan berita: {$post->title}",
+            $post,
+            $post->title,
+        );
 
         return redirect()->route('admin.posts.index')
             ->with('success', 'Berita berhasil ditambahkan.');
@@ -106,6 +115,14 @@ class PostController extends Controller
             $this->deleteImageIfUnused($oldImageToDelete, $post->id);
         }
 
+        AuditLog::record(
+            AuditLog::MODULE_POSTS,
+            AuditLog::ACTION_UPDATED,
+            "Mengubah berita: {$post->title}",
+            $post,
+            $post->title,
+        );
+
         return redirect()->route('admin.posts.index')
             ->with('success', 'Berita berhasil diperbarui.');
     }
@@ -130,11 +147,20 @@ class PostController extends Controller
     {
         $image = $post->featured_image;
         $postId = $post->id;
+        $postTitle = $post->title;
         $post->delete();
 
         if ($image !== null) {
             $this->deleteImageIfUnused($image, $postId);
         }
+
+        AuditLog::record(
+            AuditLog::MODULE_POSTS,
+            AuditLog::ACTION_DELETED,
+            "Menghapus berita: {$postTitle}",
+            $post,
+            $postTitle,
+        );
 
         return redirect()->route('admin.posts.index')
             ->with('success', 'Berita berhasil dihapus.');

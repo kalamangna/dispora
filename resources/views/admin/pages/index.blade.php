@@ -46,7 +46,7 @@
                                 <span class="material-symbols-outlined text-base" aria-hidden="true">edit</span>
                                 <span>Ubah</span>
                             </a>
-                            <form method="POST" action="{{ route('admin.profiles.destroy', $page->id) }}" data-prevent-double-submit data-confirm="Hapus profil &quot;{{ $page->title }}&quot;? Data yang dihapus tidak dapat dikembalikan.">
+                            <form method="POST" action="{{ route('admin.profiles.destroy', $page->id) }}" data-prevent-double-submit data-confirm="Hapus profil &quot;{{ $page->title }}&quot;? Aksi ini menghapus data permanen.">
                                 @csrf
                                 @method('DELETE')
                                 <button
@@ -108,7 +108,7 @@
                                             >
                                                 <span class="material-symbols-outlined text-lg" aria-hidden="true">edit</span>
                                             </a>
-                                            <form method="POST" action="{{ route('admin.profiles.destroy', $page->id) }}" data-prevent-double-submit data-confirm="Hapus profil &quot;{{ $page->title }}&quot;? Data yang dihapus tidak dapat dikembalikan.">
+                                            <form method="POST" action="{{ route('admin.profiles.destroy', $page->id) }}" data-prevent-double-submit data-confirm="Hapus profil &quot;{{ $page->title }}&quot;? Aksi ini menghapus data permanen.">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button

@@ -101,7 +101,7 @@
                 @php
                     $emptyFacilityDescription = $selectedCategory !== ''
                         ? 'Tidak ada fasilitas pada kategori ini. Pilih kategori lain atau tampilkan semua lokasi.'
-                        : 'Katalog sarana olahraga sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi.';
+                        : 'Gagal memuat katalog sarana olahraga. Muat ulang halaman nanti.';
                 @endphp
                 <x-empty-state
                     title="Fasilitas Olahraga Belum Tersedia"
@@ -117,7 +117,7 @@
 
         <div class="border-t border-outline pt-10">
             <h2 class="font-headline text-3xl font-bold text-navy mb-2">Transparansi PAD Retribusi Tahun {{ $year }}</h2>
-            <p class="font-body text-sm text-ink-muted mb-6">Angka hanya mencakup transaksi yang sudah diverifikasi bendahara.</p>
+            <p class="font-body text-sm text-ink-muted mb-6">Data hanya memuat transaksi terverifikasi bendahara.</p>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
                 <x-card class="p-4 sm:p-6 min-w-0">
@@ -132,7 +132,7 @@
                             >Grafik memerlukan JavaScript. Lihat rincian kategori dan metode pembayaran di bawah.</canvas>
                         </div>
                     @else
-                        <x-empty-state embedded title="Grafik PAD Bulanan Belum Tersedia" description="Realisasi bulanan sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="bar_chart" />
+                        <x-empty-state embedded title="Grafik PAD Bulanan Belum Tersedia" description="Gagal memuat realisasi bulanan. Muat ulang halaman nanti." icon="bar_chart" />
                     @endif
                 </x-card>
 
@@ -151,7 +151,7 @@
                             >Grafik memerlukan JavaScript. Lihat rincian kategori di bawah.</canvas>
                         </div>
                     @else
-                        <x-empty-state embedded title="Grafik PAD per Fasilitas Belum Tersedia" description="Kontribusi per fasilitas sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="bar_chart" />
+                        <x-empty-state embedded title="Grafik PAD per Fasilitas Belum Tersedia" description="Gagal memuat kontribusi per fasilitas. Muat ulang halaman nanti." icon="bar_chart" />
                     @endif
                 </x-card>
             </div>
@@ -181,7 +181,7 @@
                             </table>
                         </div>
                     @else
-                        <x-empty-state embedded title="Data Kategori Belum Tersedia" description="Ringkasan retribusi per kategori sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="payments" />
+                        <x-empty-state embedded title="Data Kategori Belum Tersedia" description="Gagal memuat ringkasan retribusi per kategori. Muat ulang halaman nanti." icon="payments" />
                     @endif
                 </x-card>
 
@@ -202,7 +202,7 @@
                             @endforeach
                         </ul>
                     @else
-                        <x-empty-state embedded title="Data Metode Pembayaran Belum Tersedia" description="Rekap metode pembayaran sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="payments" />
+                        <x-empty-state embedded title="Data Metode Pembayaran Belum Tersedia" description="Gagal memuat rekap metode pembayaran. Muat ulang halaman nanti." icon="payments" />
                     @endif
                 </x-card>
             </div>

@@ -224,7 +224,7 @@
                         </table>
                     </div>
                 @else
-                    <x-empty-state embedded title="Data Cabor Belum Tersedia" description="Daftar cabang olahraga sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="emoji_events" />
+                    <x-empty-state embedded title="Data Cabor Belum Tersedia" description="Gagal memuat daftar cabang olahraga. Muat ulang halaman nanti." icon="emoji_events" />
                 @endif
             </x-card>
 
@@ -246,7 +246,7 @@
                         >Grafik memerlukan JavaScript. Lihat rincian di halaman Sarana &amp; Prasarana.</canvas>
                     </div>
                 @else
-                    <x-empty-state embedded title="Grafik PAD Belum Tersedia" description="Data bulanan retribusi sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="bar_chart" />
+                    <x-empty-state embedded title="Grafik PAD Belum Tersedia" description="Gagal memuat data bulanan retribusi. Muat ulang halaman nanti." icon="bar_chart" />
                 @endif
             </x-card>
         </div>
@@ -385,7 +385,7 @@
                         </x-card>
                     @empty
                         <div class="sm:col-span-2">
-                            <x-empty-state title="Daftar Fasilitas Belum Tersedia" description="Lokasi sarana olahraga sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="stadium" />
+                            <x-empty-state title="Daftar Fasilitas Belum Tersedia" description="Gagal memuat lokasi sarana olahraga. Muat ulang halaman nanti." icon="stadium" />
                         </div>
                     @endforelse
                 </div>
@@ -447,7 +447,7 @@
         @else
             <x-empty-state
                 title="Berita Belum Tersedia"
-                description="Belum ada berita yang dipublikasikan. Silakan kunjungi kembali beberapa saat lagi."
+                description="Belum ada berita terbit. Cek kembali nanti."
                 icon="article"
             />
         @endif

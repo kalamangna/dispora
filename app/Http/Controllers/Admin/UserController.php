@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -35,12 +36,21 @@ class UserController extends Controller
     {
         $data = $this->validateUser($request);
 
-        User::create([
+        $account = User::create([
             'name' => $data['name'],
             'username' => $data['username'],
             'role' => $data['role'],
             'password' => $data['password'],
         ]);
+
+        $label = "{$account->name} ({$account->username})";
+        AuditLog::record(
+            AuditLog::MODULE_USERS,
+            AuditLog::ACTION_CREATED,
+            "Menambahkan akun {$label} sebagai {$account->roleLabel()}.",
+            $account,
+            $label,
+        );
 
         return redirect()->route('admin.users.index')
             ->with('success', 'Akun admin berhasil ditambahkan.');
@@ -76,6 +86,15 @@ class UserController extends Controller
 
         $user->update($payload);
 
+        $label = "{$user->name} ({$user->username})";
+        AuditLog::record(
+            AuditLog::MODULE_USERS,
+            AuditLog::ACTION_UPDATED,
+            "Mengubah akun {$label} ({$user->roleLabel()}).",
+            $user,
+            $label,
+        );
+
         return redirect()->route('admin.users.index')
             ->with('success', 'Akun admin berhasil diperbarui.');
     }
@@ -92,7 +111,16 @@ class UserController extends Controller
                 ->with('error', 'Tidak dapat menghapus Super Admin terakhir.');
         }
 
+        $label = "{$user->name} ({$user->username})";
         $user->delete();
+
+        AuditLog::record(
+            AuditLog::MODULE_USERS,
+            AuditLog::ACTION_DELETED,
+            "Menghapus akun {$label}.",
+            $user,
+            $label,
+        );
 
         return redirect()->route('admin.users.index')
             ->with('success', 'Akun admin berhasil dihapus.');

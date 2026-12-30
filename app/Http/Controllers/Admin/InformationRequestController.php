@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
 use App\Models\InformationRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -112,6 +113,15 @@ class InformationRequestController extends Controller
             $this->deletePrivateFile($oldFileToDelete);
         }
 
+        $statusLabel = InformationRequest::STATUSES[$data['status']] ?? $data['status'];
+        AuditLog::record(
+            AuditLog::MODULE_PPID_REQUESTS,
+            AuditLog::ACTION_UPDATED,
+            "Mengubah permohonan {$informationRequest->ticket_number} ({$statusLabel}).",
+            $informationRequest,
+            $informationRequest->ticket_number,
+        );
+
         return redirect()->route('admin.ppid.requests.show', $informationRequest->id)
             ->with('success', 'Status dan tanggapan permohonan berhasil disimpan.');
     }
@@ -127,6 +137,14 @@ class InformationRequestController extends Controller
             abort(404);
         }
 
+        AuditLog::record(
+            AuditLog::MODULE_PPID_REQUESTS,
+            AuditLog::ACTION_DOWNLOADED,
+            "Mengunduh berkas jawaban permohonan {$informationRequest->ticket_number}.",
+            $informationRequest,
+            $informationRequest->ticket_number,
+        );
+
         return Storage::disk('local')->download($path, 'jawaban-'.$informationRequest->ticket_number.'.pdf', [
             'Content-Type' => 'application/pdf',
             'X-Content-Type-Options' => 'nosniff',
@@ -137,11 +155,20 @@ class InformationRequestController extends Controller
     public function destroy(InformationRequest $informationRequest): RedirectResponse
     {
         $filePath = $informationRequest->response_file_path;
+        $ticketNumber = $informationRequest->ticket_number;
         $informationRequest->delete();
 
         if ($filePath !== null) {
             $this->deletePrivateFile($filePath);
         }
+
+        AuditLog::record(
+            AuditLog::MODULE_PPID_REQUESTS,
+            AuditLog::ACTION_DELETED,
+            "Menghapus permohonan {$ticketNumber}.",
+            $informationRequest,
+            $ticketNumber,
+        );
 
         return redirect()->route('admin.ppid.requests.index')
             ->with('success', 'Permohonan informasi berhasil dihapus.');

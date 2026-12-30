@@ -108,9 +108,9 @@
                     <h2 class="font-headline text-2xl sm:text-3xl font-bold text-navy">Daftar Informasi Publik (DIP)</h2>
                     <p class="font-body text-sm text-ink-muted mt-1 tabular-nums" @if($hasActiveFilter) role="status" @endif>
                         @if($hasActiveFilter)
-                            Ditemukan {{ number_format($documents->total(), 0, ',', '.') }} dokumen sesuai filter.
+                            {{ number_format($documents->total(), 0, ',', '.') }} dokumen sesuai filter.
                         @else
-                            Total {{ number_format($totalPublished, 0, ',', '.') }} informasi tercatat.
+                            Total {{ number_format($totalPublished, 0, ',', '.') }} informasi.
                         @endif
                     </p>
                 </div>
@@ -327,7 +327,7 @@
             @else
                 <x-empty-state
                     :title="$hasActiveFilter ? 'Dokumen Tidak Ditemukan' : 'Daftar Informasi Publik Belum Terisi'"
-                    :description="$hasActiveFilter ? 'Tidak ada dokumen yang cocok dengan pencarian atau filter ini.' : ($archivePages->count() > 0 ? 'Belum ada entri Daftar Informasi Publik. Arsip dokumen tersedia di bawah.' : 'Belum ada dokumen yang diterbitkan pada Daftar Informasi Publik.')"
+                    :description="$hasActiveFilter ? 'Tidak ada dokumen yang cocok dengan pencarian atau filter ini.' : ($archivePages->count() > 0 ? 'Belum ada entri Daftar Informasi Publik. Arsip dokumen tersedia di bawah.' : 'Belum ada dokumen terbit di Daftar Informasi Publik.')"
                     :icon="$hasActiveFilter ? 'search_off' : 'inventory_2'"
                 >
                     @if($hasActiveFilter)

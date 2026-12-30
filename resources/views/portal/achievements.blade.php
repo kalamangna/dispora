@@ -31,13 +31,13 @@
                         >Grafik memerlukan JavaScript. Lihat rincian pada Tabel per Tingkat Event di bawah.</canvas>
                     </div>
                 @else
-                    <x-empty-state embedded title="Grafik Tingkat Belum Tersedia" description="Data prestasi per tingkat event sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="bar_chart" />
+                    <x-empty-state embedded title="Grafik Tingkat Belum Tersedia" description="Gagal memuat data prestasi per tingkat event. Muat ulang halaman nanti." icon="bar_chart" />
                 @endif
             </x-card>
 
             <x-card class="p-4 sm:p-6 min-w-0">
                 <h2 class="font-headline text-2xl font-bold text-navy mb-1">Tren Partisipasi per Tahun</h2>
-                <p class="font-body text-xs text-ink-muted mb-4">Jumlah partisipasi kejuaraan dibanding total medali yang diraih.</p>
+                <p class="font-body text-xs text-ink-muted mb-4">Jumlah partisipasi dibanding total medali.</p>
                 @if($yearChart)
                     <div class="relative h-64 sm:h-72 w-full">
                         <canvas
@@ -47,7 +47,7 @@
                         >Grafik memerlukan JavaScript.</canvas>
                     </div>
                 @else
-                    <x-empty-state embedded title="Grafik Tahunan Belum Tersedia" description="Data tren tahunan sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="bar_chart" />
+                    <x-empty-state embedded title="Grafik Tahunan Belum Tersedia" description="Gagal memuat data tren tahunan. Muat ulang halaman nanti." icon="bar_chart" />
                 @endif
             </x-card>
         </div>
@@ -67,7 +67,7 @@
                     >Grafik memerlukan JavaScript. Lihat rincian pada Tabel per Cabang Olahraga di bawah.</canvas>
                 </div>
             @else
-                <x-empty-state embedded title="Grafik Cabor Belum Tersedia" description="Data medali per cabang olahraga sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="emoji_events" />
+                <x-empty-state embedded title="Grafik Cabor Belum Tersedia" description="Gagal memuat data medali per cabang olahraga. Muat ulang halaman nanti." icon="emoji_events" />
             @endif
         </x-card>
 
@@ -100,7 +100,7 @@
                         </table>
                     </div>
                 @else
-                    <x-empty-state embedded title="Data Tingkat Belum Tersedia" description="Rincian per tingkat event sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="emoji_events" />
+                    <x-empty-state embedded title="Data Tingkat Belum Tersedia" description="Gagal memuat rincian per tingkat event. Muat ulang halaman nanti." icon="emoji_events" />
                 @endif
             </x-card>
 
@@ -132,7 +132,7 @@
                         </table>
                     </div>
                 @else
-                    <x-empty-state embedded title="Data Prestasi Cabor Belum Tersedia" description="Rincian medali per cabang olahraga sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="emoji_events" />
+                    <x-empty-state embedded title="Data Prestasi Cabor Belum Tersedia" description="Gagal memuat rincian medali per cabang olahraga. Muat ulang halaman nanti." icon="emoji_events" />
                 @endif
             </x-card>
         </div>

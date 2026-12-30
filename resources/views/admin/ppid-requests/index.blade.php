@@ -4,7 +4,7 @@
             <h1 class="font-headline text-2xl sm:text-3xl font-bold text-navy">PPID Pelaksana</h1>
             <p class="font-body text-sm text-ink-muted mt-1 tabular-nums" @if($search !== '' || $activeStatus !== '') role="status" @endif>
                 @if($search !== '' || $activeStatus !== '')
-                    Ditemukan {{ number_format($requests->total(), 0, ',', '.') }} permohonan sesuai filter.
+                    {{ number_format($requests->total(), 0, ',', '.') }} permohonan sesuai filter.
                 @else
                     Total {{ number_format($requests->total(), 0, ',', '.') }} permohonan informasi publik.
                 @endif
@@ -91,7 +91,7 @@
                                 <span class="material-symbols-outlined text-base" aria-hidden="true">edit</span>
                                 <span>Proses</span>
                             </a>
-                            <form method="POST" action="{{ route('admin.ppid.requests.destroy', $item->id) }}" data-prevent-double-submit data-confirm="Hapus permohonan &quot;{{ $item->ticket_number }}&quot;? Data dan berkas balasan akan dihapus permanen.">
+                            <form method="POST" action="{{ route('admin.ppid.requests.destroy', $item->id) }}" data-prevent-double-submit data-confirm="Hapus permohonan &quot;{{ $item->ticket_number }}&quot;? Aksi ini menghapus data dan berkas balasan permanen.">
                                 @csrf
                                 @method('DELETE')
                                 <button
@@ -151,7 +151,7 @@
                                             >
                                                 <span class="material-symbols-outlined text-lg" aria-hidden="true">edit</span>
                                             </a>
-                                            <form method="POST" action="{{ route('admin.ppid.requests.destroy', $item->id) }}" data-prevent-double-submit data-confirm="Hapus permohonan &quot;{{ $item->ticket_number }}&quot;? Data dan berkas balasan akan dihapus permanen.">
+                                            <form method="POST" action="{{ route('admin.ppid.requests.destroy', $item->id) }}" data-prevent-double-submit data-confirm="Hapus permohonan &quot;{{ $item->ticket_number }}&quot;? Aksi ini menghapus data dan berkas balasan permanen.">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button
@@ -180,7 +180,7 @@
             @endphp
             <x-empty-state
                 :title="$hasFilter ? 'Permohonan Tidak Ditemukan' : 'Belum Ada Permohonan Informasi'"
-                :description="$hasFilter ? 'Tidak ada permohonan yang cocok dengan filter saat ini.' : 'Permohonan informasi publik dari masyarakat akan muncul di halaman ini.'"
+                :description="$hasFilter ? 'Tidak ada permohonan sesuai filter ini.' : 'Permohonan informasi publik dari masyarakat akan muncul di halaman ini.'"
                 :icon="$hasFilter ? 'search_off' : 'description'"
             >
                 @if($hasFilter)

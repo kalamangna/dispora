@@ -5,7 +5,7 @@
                 <h1 class="font-headline text-2xl sm:text-3xl font-bold text-navy">Berita &amp; Kegiatan</h1>
                 <p class="font-body text-sm text-ink-muted mt-1 tabular-nums" @if($search !== '') role="status" @endif>
                     @if($search !== '')
-                        Ditemukan {{ number_format($posts->total(), 0, ',', '.') }} berita untuk &ldquo;{{ $search }}&rdquo;.
+                        {{ number_format($posts->total(), 0, ',', '.') }} berita untuk &ldquo;{{ $search }}&rdquo;.
                     @else
                         Total {{ number_format($posts->total(), 0, ',', '.') }} berita terbit.
                     @endif
@@ -98,7 +98,7 @@
                                 <span class="material-symbols-outlined text-base" aria-hidden="true">edit</span>
                                 <span>Ubah</span>
                             </a>
-                            <form method="POST" action="{{ route('admin.posts.destroy', $post->id) }}" data-prevent-double-submit data-confirm="Hapus berita &quot;{{ $post->title }}&quot;? Data yang dihapus tidak dapat dikembalikan.">
+                            <form method="POST" action="{{ route('admin.posts.destroy', $post->id) }}" data-prevent-double-submit data-confirm="Hapus berita &quot;{{ $post->title }}&quot;? Aksi ini menghapus data permanen.">
                                 @csrf
                                 @method('DELETE')
                                 <button
@@ -182,7 +182,7 @@
                                             >
                                                 <span class="material-symbols-outlined text-lg" aria-hidden="true">edit</span>
                                             </a>
-                                            <form method="POST" action="{{ route('admin.posts.destroy', $post->id) }}" data-prevent-double-submit data-confirm="Hapus berita &quot;{{ $post->title }}&quot;? Data yang dihapus tidak dapat dikembalikan.">
+                                            <form method="POST" action="{{ route('admin.posts.destroy', $post->id) }}" data-prevent-double-submit data-confirm="Hapus berita &quot;{{ $post->title }}&quot;? Aksi ini menghapus data permanen.">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button

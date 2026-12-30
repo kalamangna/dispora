@@ -130,7 +130,7 @@
                     </div>
                 @else
                     <p class="font-body text-sm text-ink-muted pt-4 border-t border-outline">
-                        Belum ada tanggapan tertulis dari petugas PPID. Cek kembali status menggunakan nomor tiket dan kontak Anda.
+                        Petugas PPID belum mengirim tanggapan tertulis. Cek kembali status memakai nomor tiket dan kontak Anda.
                     </p>
                 @endif
             </x-card>

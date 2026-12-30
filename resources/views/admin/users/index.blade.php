@@ -39,7 +39,7 @@
                             <span>Ubah</span>
                         </a>
                         @if(auth()->id() !== $account->id)
-                            <form method="POST" action="{{ route('admin.users.destroy', $account->id) }}" data-prevent-double-submit data-confirm="Hapus akun &quot;{{ $account->username }}&quot;? Akses pengguna ini akan segera dicabut.">
+                            <form method="POST" action="{{ route('admin.users.destroy', $account->id) }}" data-prevent-double-submit data-confirm="Hapus akun &quot;{{ $account->username }}&quot;? Sistem mencabut akses pengguna ini.">
                                 @csrf
                                 @method('DELETE')
                                 <button
@@ -92,7 +92,7 @@
                                             <span class="material-symbols-outlined text-lg" aria-hidden="true">edit</span>
                                         </a>
                                         @if(auth()->id() !== $account->id)
-                                            <form method="POST" action="{{ route('admin.users.destroy', $account->id) }}" data-prevent-double-submit data-confirm="Hapus akun &quot;{{ $account->username }}&quot;? Akses pengguna ini akan segera dicabut.">
+                                            <form method="POST" action="{{ route('admin.users.destroy', $account->id) }}" data-prevent-double-submit data-confirm="Hapus akun &quot;{{ $account->username }}&quot;? Sistem mencabut akses pengguna ini.">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button

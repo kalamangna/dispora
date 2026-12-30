@@ -20,7 +20,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 mb-8 sm:mb-10">
             <x-card class="lg:col-span-7 p-4 sm:p-6 min-w-0">
                 <h2 class="font-headline text-2xl font-bold text-navy mb-1">Kegiatan OKP per Tahun</h2>
-                <p class="font-body text-xs text-ink-muted mb-4">Jumlah kegiatan kepemudaan tercatat setiap tahun.</p>
+                <p class="font-body text-xs text-ink-muted mb-4">Jumlah kegiatan kepemudaan per tahun.</p>
                 @if($activityChart)
                     <div class="relative h-60 sm:h-64 w-full">
                         <canvas
@@ -30,7 +30,7 @@
                         >Grafik memerlukan JavaScript. Lihat daftar Rincian Tahunan di samping.</canvas>
                     </div>
                 @else
-                    <x-empty-state embedded title="Grafik Kegiatan Belum Tersedia" description="Data kegiatan OKP per tahun sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="bar_chart" />
+                    <x-empty-state embedded title="Grafik Kegiatan Belum Tersedia" description="Gagal memuat data kegiatan OKP per tahun. Muat ulang halaman nanti." icon="bar_chart" />
                 @endif
             </x-card>
 
@@ -46,7 +46,7 @@
                         @endforeach
                     </ul>
                 @else
-                    <x-empty-state embedded title="Data Jenis OKP Belum Tersedia" description="Sebaran jenis organisasi kepemudaan sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi." icon="groups" />
+                    <x-empty-state embedded title="Data Jenis OKP Belum Tersedia" description="Gagal memuat sebaran jenis organisasi kepemudaan. Muat ulang halaman nanti." icon="groups" />
                 @endif
 
                 @if(count($activitiesByYear) > 0)

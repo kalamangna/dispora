@@ -89,10 +89,10 @@
     $logoUrl = asset('images/logo.png');
 
     $apiErrorMessage = match ($apiError) {
-        'missing_key' => 'Data statistik dan direktori langsung belum tersedia sementara. Berita, profil, dan layanan PPID tetap dapat diakses.',
-        'unauthorized' => 'Sebagian data langsung sedang tidak dapat diakses. Muat ulang halaman beberapa saat lagi; berita, profil, dan layanan PPID tetap dapat diakses.',
-        'rate_limited' => 'Layanan data sedang ramai diakses. Tunggu beberapa saat lalu muat ulang halaman.',
-        default => 'Sebagian data langsung sedang tidak tersedia. Muat ulang halaman beberapa saat lagi; berita, profil, dan layanan PPID tetap dapat diakses.',
+        'missing_key' => 'Data statistik dan direktori sedang tidak tersedia. Anda tetap bisa membuka berita, profil, dan layanan PPID.',
+        'unauthorized' => 'Sebagian data langsung gagal dimuat. Muat ulang halaman nanti; berita, profil, dan layanan PPID tetap bisa Anda buka.',
+        'rate_limited' => 'Terlalu banyak permintaan data. Tunggu sebentar lalu muat ulang halaman.',
+        default => 'Sebagian data langsung sedang tidak tersedia. Anda tetap bisa membuka berita, profil, dan layanan PPID.',
     };
 
     $settings = $siteSettings ?? [];

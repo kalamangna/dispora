@@ -2,6 +2,20 @@
 
 Semua perubahan penting pada portal publik Dinas Pemuda dan Olahraga Kabupaten Sinjai dicatat di berkas ini. Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan penomoran versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [0.6.0] - 2026-12-30
+
+### Ditambahkan
+- Migrasi `database/migrations/2026_12_30_172000_create_audit_logs_table.php` untuk tabel `audit_logs` bersifat append-only (tanpa `updated_at`, relasi `user_id` nullable dengan `nullOnDelete`, serta indeks `actor_username`, `module`, `action`, dan `created_at`).
+- Model `App\Models\AuditLog` beserta helper `AuditLog::record()` yang menyimpan snapshot nama dan username aktor, modul, aksi, subjek, ringkasan, alamat IP, dan `user_agent` (dipotong maks 255 karakter), membersihkan karakter kontrol pada input username, dan melaporkan galat lewat `report()` agar kegagalan tulis log tidak memblokir operasi panel admin.
+- Halaman baca-saja `/admin/audit-log` (`App\Http\Controllers\Admin\AuditLogController`, `resources/views/admin/audit-logs/index.blade.php`) khusus peran `super_admin` dengan filter `modul`, `aksi`, pencarian `q`, pagination 25 baris, grid kartu 2 kolom pada tablet portrait (`md`), dan tabel penuh mulai `lg`.
+- Pencatatan audit di tujuh controller admin (`AuthController`, `PostController`, `PageController`, `PpidDocumentController`, `InformationRequestController`, `SettingController`, `UserController`) untuk peristiwa `login`, `login_failed`, `logout`, `created`, `updated`, `deleted`, dan unduhan berkas balasan privat permohonan PPID (`downloaded`).
+- Suite feature test `tests/Feature/AuditLogTest.php` yang menguji pembatasan akses `super_admin`, sanitasi username pada `login_failed`, pencatatan CRUD dan unduhan privat PPID, ketahanan snapshot saat akun aktor dihapus, serta filter halaman audit log.
+
+### Diubah
+- Menambahkan menu `Audit Log` khusus `super_admin` di navigasi `resources/views/components/layouts/admin.blade.php`, memperketat padding dan jarak menu pada breakpoint `lg` (`1024px`), serta mengubah tombol `Lihat Portal` menjadi ikon saja pada rentang `1024–1279px` agar enam item navigasi tidak meluber.
+- Memperbarui `README.md` (selaraskan istilah `profil`, tambahkan `audit log khusus super_admin`, dan rapikan kalimat pasif) serta keterangan peran `Super Admin` pada `resources/views/admin/users/form.blade.php`.
+- Merapikan kalimat pasif, adverbia pengisi, dan pesan empty state pada halaman publik (`app.blade.php`, `errors/404`, `home`, `sports`, `athletes`, `achievements`, `coaching`, `youth`, `facilities`, `posts/index`, `pages/profile`, `ppid`, `ppid-requests/create`, `ppid-requests/track`) serta panel admin (`audit-logs`, `posts/index`, `pages/index`, `ppid/index`, `ppid/form`, `ppid-requests/index`, `settings/edit`, `users/index`).
+
 ## [0.5.1] - 2026-12-30
 
 ### Ditambahkan

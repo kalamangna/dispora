@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AchievementsController;
+use App\Http\Controllers\Admin\AuditLogController as AdminAuditLogController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\InformationRequestController as AdminInformationRequestController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
@@ -128,5 +129,7 @@ Route::middleware(['auth', 'admin_headers'])->prefix('admin')->name('admin.')->g
         Route::get('/akun/{user:id}/edit', [AdminUserController::class, 'edit'])->name('users.edit');
         Route::put('/akun/{user:id}', [AdminUserController::class, 'update'])->name('users.update');
         Route::delete('/akun/{user:id}', [AdminUserController::class, 'destroy'])->name('users.destroy');
+
+        Route::get('/audit-log', [AdminAuditLogController::class, 'index'])->name('audit-logs.index');
     });
 });

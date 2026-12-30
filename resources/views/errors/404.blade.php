@@ -3,7 +3,7 @@
 
     <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-16">
         <p class="font-body text-base text-ink-muted max-w-xl mb-6 text-pretty">
-            Alamat halaman ini tidak tersedia atau sudah dipindahkan.
+            Alamat halaman ini tidak tersedia atau sudah pindah.
         </p>
         <div class="flex flex-col sm:flex-row gap-3">
             <x-button :href="route('home')" variant="primary" class="w-full sm:w-auto">Kembali ke Beranda</x-button>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
 use App\Models\InformationRequest;
 use App\Models\PpidDocument;
 use Illuminate\Http\RedirectResponse;
@@ -82,7 +83,7 @@ class PpidDocumentController extends Controller
             $externalUrl = $this->cleanExternalUrl($data['external_url'] ?? null);
         }
 
-        PpidDocument::create([
+        $document = PpidDocument::create([
             'title' => $data['title'],
             'category' => $data['category'],
             'year' => ($data['year'] ?? null) !== null && $data['year'] !== '' ? (int) $data['year'] : null,
@@ -95,6 +96,14 @@ class PpidDocumentController extends Controller
             'is_published' => $request->boolean('is_published'),
             'published_at' => $request->boolean('is_published') ? now() : null,
         ]);
+
+        AuditLog::record(
+            AuditLog::MODULE_PPID_DOCUMENTS,
+            AuditLog::ACTION_CREATED,
+            "Menambahkan dokumen PPID: {$document->title}",
+            $document,
+            $document->title,
+        );
 
         return redirect()->route('admin.ppid.index')
             ->with('success', 'Dokumen PPID berhasil ditambahkan.');
@@ -153,6 +162,14 @@ class PpidDocumentController extends Controller
             $this->deleteStoredFile($oldFileToDelete);
         }
 
+        AuditLog::record(
+            AuditLog::MODULE_PPID_DOCUMENTS,
+            AuditLog::ACTION_UPDATED,
+            "Mengubah dokumen PPID: {$ppidDocument->title}",
+            $ppidDocument,
+            $ppidDocument->title,
+        );
+
         return redirect()->route('admin.ppid.index')
             ->with('success', 'Dokumen PPID berhasil diperbarui.');
     }
@@ -160,11 +177,20 @@ class PpidDocumentController extends Controller
     public function destroy(PpidDocument $ppidDocument): RedirectResponse
     {
         $filePath = $ppidDocument->file_path;
+        $title = $ppidDocument->title;
         $ppidDocument->delete();
 
         if ($filePath !== null) {
             $this->deleteStoredFile($filePath);
         }
+
+        AuditLog::record(
+            AuditLog::MODULE_PPID_DOCUMENTS,
+            AuditLog::ACTION_DELETED,
+            "Menghapus dokumen PPID: {$title}",
+            $ppidDocument,
+            $title,
+        );
 
         return redirect()->route('admin.ppid.index')
             ->with('success', 'Dokumen PPID berhasil dihapus.');

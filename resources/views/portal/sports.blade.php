@@ -139,8 +139,8 @@
                 $hasFilter = $search !== '' || $parentFilter !== '';
                 $emptyTitle = $hasFilter ? 'Cabang Olahraga Tidak Ditemukan' : 'Data Cabang Olahraga Belum Tersedia';
                 $emptyDescription = $hasFilter
-                    ? 'Tidak ada cabang olahraga yang cocok dengan filter saat ini. Ubah kata kunci atau tampilkan semua cabor.'
-                    : 'Daftar cabang olahraga sementara tidak dapat dimuat. Muat ulang halaman beberapa saat lagi.';
+                    ? 'Tidak ada cabang olahraga yang cocok dengan filter ini. Ubah kata kunci atau tampilkan semua cabor.'
+                    : 'Gagal memuat daftar cabang olahraga. Muat ulang halaman nanti.';
             @endphp
             <x-empty-state
                 :title="$emptyTitle"

@@ -40,7 +40,7 @@
         @else
             <x-empty-state
                 title="Data Profil Belum Tersedia"
-                description="Informasi visi, misi, dan kelembagaan sedang diperbarui. Silakan kunjungi kembali beberapa saat lagi."
+                description="Petugas sedang memperbarui visi, misi, dan profil kelembagaan. Cek kembali nanti."
                 icon="inventory_2"
             />
         @endif
