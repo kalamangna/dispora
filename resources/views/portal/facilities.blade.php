@@ -1,6 +1,6 @@
 <x-layouts.app
     title="Sarana & Prasarana"
-    description="Katalog fasilitas olahraga Kabupaten Sinjai, tarif resmi retribusi aktif, koordinat lokasi, serta transparansi realisasi PAD terverifikasi."
+    description="Daftar fasilitas olahraga Kabupaten Sinjai, tarif retribusi aktif, koordinat lokasi, dan realisasi PAD terverifikasi."
     :api-status="$apiStatus"
     :api-error="$apiError"
 >
@@ -116,13 +116,13 @@
         @endif
 
         <div class="border-t border-outline pt-10">
-            <h2 class="font-headline text-3xl font-bold text-navy mb-2">Transparansi PAD Retribusi Tahun {{ $year }}</h2>
+            <h2 class="font-headline text-3xl font-bold text-navy mb-2">Realisasi PAD Retribusi {{ $year }}</h2>
             <p class="font-body text-sm text-ink-muted mb-6">Data hanya memuat transaksi terverifikasi bendahara.</p>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
                 <x-card class="p-4 sm:p-6 min-w-0">
                     <h3 class="font-body text-lg font-bold text-navy mb-1">Realisasi PAD per Bulan</h3>
-                    <p class="font-body text-xs text-ink-muted mb-4">Total per bulan dari transaksi terverifikasi bendahara.</p>
+                    <p class="font-body text-xs text-ink-muted mb-4">Total per bulan.</p>
                     @if($monthlyChart)
                         <div class="relative h-64 sm:h-72 w-full">
                             <canvas
@@ -138,7 +138,7 @@
 
                 <x-card class="p-4 sm:p-6 min-w-0">
                     <h3 class="font-body text-lg font-bold text-navy mb-1">Kontribusi PAD per Fasilitas</h3>
-                    <p class="font-body text-xs text-ink-muted mb-4">Total retribusi terverifikasi per lokasi fasilitas.</p>
+                    <p class="font-body text-xs text-ink-muted mb-4">Total per lokasi fasilitas.</p>
                     @if($facilityChart)
                         @php
                             $facilityChartHeight = max(260, count($facilityChart['labels'] ?? []) * 36 + 76);
@@ -166,7 +166,7 @@
                                     <tr class="border-b-2 border-navy font-label text-xs uppercase text-ink-muted">
                                         <th scope="col" class="py-2.5 pr-3">Kategori</th>
                                         <th scope="col" class="py-2.5 px-2 text-right whitespace-nowrap">Transaksi</th>
-                                        <th scope="col" class="py-2.5 pl-2 text-right whitespace-nowrap">Total (Rp)</th>
+                                        <th scope="col" class="py-2.5 pl-2 text-right whitespace-nowrap">Total</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-outline">

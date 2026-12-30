@@ -255,7 +255,7 @@ class PortalPagesTest extends TestCase
 
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('Membangun Generasi Muda Tangguh dan Prestasi Olahraga Sinjai')
+            ->assertSee('Mompo Pemudana, Manggola Olahragana')
             ->assertSee('21.061.000')
             ->assertSee(asset('images/logo.png'), false)
             ->assertSee(asset('images/meta.png'), false)

@@ -40,10 +40,10 @@
                 <h2 class="font-headline text-2xl sm:text-3xl font-bold text-navy">Tata Cara Permohonan Informasi</h2>
                 <ol class="flex flex-col gap-3 list-decimal pl-5 font-body text-sm text-ink-muted">
                     <li>
-                        <strong class="text-navy">Ajukan permohonan daring.</strong> Isi formulir tanpa unggah KTP dan cantumkan minimal email atau nomor WhatsApp aktif.
+                        <strong class="text-navy">Ajukan permohonan daring.</strong> Isi formulir tanpa unggah KTP. Masukkan email atau nomor WhatsApp aktif.
                     </li>
                     <li>
-                        <strong class="text-navy">Simpan nomor tiket.</strong> Anda menerima kode tiket <span class="font-label text-xs font-semibold text-navy">PPID-{{ now()->year }}-XXXXXX</span> dengan tenggat tanggapan paling lambat 10 hari kerja.
+                        <strong class="text-navy">Simpan nomor tiket.</strong> Anda menerima kode tiket <span class="font-label text-xs font-semibold text-navy">PPID-{{ now()->year }}-XXXXXX</span> dengan batas tanggapan 10 hari kerja.
                     </li>
                     <li>
                         <strong class="text-navy">Lacak dan unduh tanggapan.</strong> Periksa status atau unduh berkas jawaban PDF lewat halaman Lacak Permohonan memakai nomor tiket dan kontak yang sama.
@@ -108,7 +108,7 @@
                     <h2 class="font-headline text-2xl sm:text-3xl font-bold text-navy">Daftar Informasi Publik (DIP)</h2>
                     <p class="font-body text-sm text-ink-muted mt-1 tabular-nums" @if($hasActiveFilter) role="status" @endif>
                         @if($hasActiveFilter)
-                            {{ number_format($documents->total(), 0, ',', '.') }} dokumen sesuai filter.
+                            {{ number_format($documents->total(), 0, ',', '.') }} informasi sesuai filter.
                         @else
                             Total {{ number_format($totalPublished, 0, ',', '.') }} informasi.
                         @endif
@@ -327,7 +327,7 @@
             @else
                 <x-empty-state
                     :title="$hasActiveFilter ? 'Dokumen Tidak Ditemukan' : 'Daftar Informasi Publik Belum Terisi'"
-                    :description="$hasActiveFilter ? 'Tidak ada dokumen yang cocok dengan pencarian atau filter ini.' : ($archivePages->count() > 0 ? 'Belum ada entri Daftar Informasi Publik. Arsip dokumen tersedia di bawah.' : 'Belum ada dokumen terbit di Daftar Informasi Publik.')"
+                    :description="$hasActiveFilter ? 'Tidak ada informasi sesuai filter ini.' : ($archivePages->count() > 0 ? 'Belum ada entri Daftar Informasi Publik. Arsip dokumen tersedia di bawah.' : 'Belum ada dokumen terbit di Daftar Informasi Publik.')"
                     :icon="$hasActiveFilter ? 'search_off' : 'inventory_2'"
                 >
                     @if($hasActiveFilter)

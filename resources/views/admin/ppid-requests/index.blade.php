@@ -180,7 +180,7 @@
             @endphp
             <x-empty-state
                 :title="$hasFilter ? 'Permohonan Tidak Ditemukan' : 'Belum Ada Permohonan Informasi'"
-                :description="$hasFilter ? 'Tidak ada permohonan sesuai filter ini.' : 'Permohonan informasi publik dari masyarakat akan muncul di halaman ini.'"
+                :description="$hasFilter ? 'Tidak ada permohonan sesuai filter ini.' : 'Permohonan informasi dari warga tampil di sini.'"
                 :icon="$hasFilter ? 'search_off' : 'description'"
             >
                 @if($hasFilter)

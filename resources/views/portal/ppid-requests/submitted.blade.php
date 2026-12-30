@@ -17,14 +17,14 @@
                 <p class="font-label text-xl sm:text-3xl font-bold text-navy mt-1 tracking-wide tabular-nums break-all select-all">{{ $receipt['ticket_number'] }}</p>
             </div>
             <p class="font-body text-sm text-ink-muted text-pretty">
-                Estimasi batas waktu tanggapan (10 hari kerja): <strong class="text-navy">{{ $receipt['due_at'] }}</strong>.
+                Batas tanggapan (10 hari kerja): <strong class="text-navy">{{ $receipt['due_at'] }}</strong>.
             </p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-2 w-full sm:w-auto pt-2">
                 <button
                     type="button"
                     data-copy-link="{{ $receipt['ticket_number'] }}"
                     data-copy-label-default="Salin Nomor Tiket"
-                    data-copy-message="Nomor tiket berhasil disalin."
+                    data-copy-message="Nomor tiket disalin."
                     class="inline-flex items-center justify-center gap-2 min-h-11 w-full sm:w-auto px-4 rounded border border-outline bg-white text-navy hover:bg-surface-mid hover:border-navy font-body text-sm font-bold transition-colors cursor-pointer"
                 >
                     <span class="material-symbols-outlined text-lg" data-copy-icon aria-hidden="true">content_copy</span>

@@ -15,8 +15,8 @@
             <div class="mb-5 sm:mb-6 p-3.5 sm:p-4 rounded-md bg-surface-mid border border-outline flex items-start gap-3">
                 <span class="material-symbols-outlined text-navy text-xl shrink-0 mt-0.5" aria-hidden="true">info</span>
                 <p class="font-body text-sm text-ink">
-                    Ringkasan statistik mencatat <strong class="tabular-nums">{{ number_format((int) $uniqueAthletes, 0, ',', '.') }} atlet unik</strong>, sedangkan direktori ini menampilkan
-                    <strong class="tabular-nums">{{ number_format((int) $pagination['total'], 0, ',', '.') }} entri</strong> sesuai filter (seorang atlet dapat tercatat pada lebih dari satu cabang olahraga).
+                    Statistik mencatat <strong class="tabular-nums">{{ number_format((int) $uniqueAthletes, 0, ',', '.') }} atlet unik</strong>. Direktori ini menampilkan
+                    <strong class="tabular-nums">{{ number_format((int) $pagination['total'], 0, ',', '.') }} entri</strong> karena satu atlet bisa masuk beberapa cabor.
                 </p>
             </div>
         @endif

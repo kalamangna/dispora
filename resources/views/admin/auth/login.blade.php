@@ -77,7 +77,7 @@
                         <input id="remember" type="checkbox" name="remember" value="1" @checked(old('remember')) aria-describedby="remember-help" class="w-4 h-4 rounded border-outline text-navy">
                         <span>Tetap masuk di perangkat ini</span>
                     </label>
-                    <p id="remember-help" class="font-body text-xs text-ink-muted pl-6 -mt-1">Biarkan tidak dicentang pada komputer bersama.</p>
+                    <p id="remember-help" class="font-body text-xs text-ink-muted pl-6 -mt-1">Jangan centang di komputer bersama.</p>
                 </div>
 
                 <x-button type="submit" variant="primary" class="w-full">
@@ -85,7 +85,7 @@
                     <span data-submit-label data-loading-label="Memeriksa...">Masuk ke Panel</span>
                 </x-button>
 
-                <p class="font-body text-xs text-ink-muted text-center">Lupa kata sandi? Hubungi super admin Dispora Sinjai.</p>
+                <p class="font-body text-xs text-ink-muted text-center">Lupa kata sandi? Hubungi super admin.</p>
             </form>
         </x-card>
     </section>

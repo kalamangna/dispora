@@ -209,8 +209,8 @@
             @php
                 $emptyTitle = $search !== '' ? 'Berita Tidak Ditemukan' : 'Belum Ada Berita';
                 $emptyDescription = $search !== ''
-                    ? "Tidak ada berita yang cocok dengan kata kunci “{$search}”."
-                    : 'Mulai tambahkan berita atau kegiatan resmi pertama.';
+                    ? "Tidak ada berita untuk kata kunci “{$search}”."
+                    : 'Tambahkan berita atau kegiatan pertama.';
             @endphp
             <x-empty-state
                 :title="$emptyTitle"

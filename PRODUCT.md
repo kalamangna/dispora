@@ -37,7 +37,7 @@ Portal ini menarik angka dari satu sumber API resmi (`https://simompo.sinjaikab.
 
 ## Evidence on Hand
 - **API aktif terverifikasi:** `https://simompo.sinjaikab.go.id/api/v1` (15 endpoint data + `/manual`). Snapshot verifikasi 2026: `36` cabor (`33` KONI, `3` NPCI), `32` klub, `355` atlet unik, `31` pelatih, `19` wasit, `5` OKP, `136` partisipasi prestasi, `7` kategori / `9` lokasi fasilitas, `Rp 21.061.000` PAD terverifikasi (`180` transaksi `QRIS`).
-- **Aset visual lokal (`public/images/`):** `hero-atletik.jpg`, `pemuda-forum.jpg`, `dayung-muara-tangka.jpg`, `stadion-andi-bintang.jpg`, `futsal-gor-sinjai.jpg` (berasal dari proyek Stitch `10863950559608554717`).
+- **Aset visual lokal (`public/images/`):** `hero-atletik.jpg`, `paskibraka-sinjai-2026.webp`, `knpi-sinjai-2026.webp`, `dayung-porprov-2026.webp`, `atletik-porprov-2026.webp`, `futsal-haornas-2026.webp`, `stadion-andi-bintang.jpg` (seluruhnya dokumentasi resmi Dispora/Humas Pemkab Sinjai).
 - **Konten & dokumen lokal (`public/images/`, `public/documents/`):** 61 berita (`2022–2026`), 1 halaman profil (`VISI & MISI`), dan 5 entri Daftar Informasi Publik PPID awal (termasuk 2 PDF lokal `2021-LKJ-Dispora.pdf` dan `SK-PA-2022.pdf`, serta 92 gambar berita lokal). Rute lama `/dokumen` dialihkan permanen (`301`) ke `/ppid`. Berkas tanggapan permohonan informasi disimpan privat di `storage/app/private/ppid-responses/`.
 - **Belum memiliki endpoint API (dilarang mengarang klaim/testimoni baru):** Jadwal rinci program Pemusatan Latihan (TC) serta detail nama/profil pengurus OKP per organisasi.
 

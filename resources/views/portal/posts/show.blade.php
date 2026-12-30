@@ -9,7 +9,7 @@
     $rawExcerpt = trim((string) $post->excerpt);
     $metaDescription = \App\Support\HtmlSanitizer::excerpt($rawExcerpt !== '' ? $rawExcerpt : (string) $post->body, 155);
     if ($metaDescription === '') {
-        $metaDescription = "Dokumentasi {$cleanTitle}. Informasi kegiatan Dinas Pemuda dan Olahraga Kabupaten Sinjai.";
+        $metaDescription = "Berita {$cleanTitle} dari Dinas Pemuda dan Olahraga Kabupaten Sinjai.";
     }
 
     $articleSchema = [

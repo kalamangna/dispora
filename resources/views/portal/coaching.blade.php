@@ -12,24 +12,25 @@
 
     <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-10">
         <div class="mb-10 sm:mb-12">
-            <h2 class="font-headline text-3xl font-bold text-navy mb-2">Program TC &amp; Pemantauan Berkala</h2>
-            <p class="font-body text-sm text-ink-muted mb-6">Tiga fokus utama pembinaan prestasi olahraga Kabupaten Sinjai.</p>
+            <h2 class="font-headline text-3xl font-bold text-navy mb-2">Pembinaan &amp; Capaian Cabang Olahraga</h2>
+            <p class="font-body text-sm text-ink-muted mb-6">Sorotan prestasi dan turnamen binaan Dispora Sinjai tahun 2026.</p>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
                 @foreach($trainingCenters as $tc)
                     <x-card class="overflow-hidden flex flex-col">
                         <img
                             src="{{ $tc['image'] }}"
-                            alt="{{ $tc['title'] }}"
+                            alt="{{ $tc['alt'] }}"
                             width="{{ $tc['width'] }}"
                             height="{{ $tc['height'] }}"
-                            class="w-full h-44 object-cover"
+                            class="w-full aspect-[4/3] object-cover {{ $tc['position'] ?? 'object-center' }}"
                             loading="lazy"
                         >
                         <div class="p-4 sm:p-5 flex flex-col gap-2 flex-1">
                             <h3 class="font-body text-lg font-bold text-navy">{{ $tc['title'] }}</h3>
                             <p class="font-label text-xs uppercase text-ink-muted">{{ $tc['location'] }}</p>
                             <p class="font-body text-sm text-ink-muted mt-1">{{ $tc['description'] }}</p>
+                            <p class="font-body text-xs text-ink-muted mt-auto pt-2">Foto: Humas Pemkab Sinjai</p>
                         </div>
                     </x-card>
                 @endforeach
@@ -40,7 +41,7 @@
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
                 <div>
                     <h2 class="font-headline text-3xl font-bold text-navy">Direktori Publik Pelatih &amp; Wasit</h2>
-                    <p class="font-body text-sm text-ink-muted mt-1">Data berasal dari catatan resmi Dispora Sinjai tanpa nomor lisensi atau kontak pribadi.</p>
+                    <p class="font-body text-sm text-ink-muted mt-1">Data resmi Dispora Sinjai, tanpa nomor lisensi atau kontak pribadi.</p>
                 </div>
 
                 <nav class="flex sm:inline-flex w-full sm:w-auto rounded border border-outline bg-white p-1" aria-label="Pilih peran tenaga keolahragaan">
@@ -183,7 +184,7 @@
                                         @endif
                                     </div>
                                 @empty
-                                    <p class="font-body text-xs text-ink-muted">Belum ada data lisensi tercatat.</p>
+                                    <p class="font-body text-xs text-ink-muted">Belum ada data lisensi.</p>
                                 @endforelse
                             </div>
                         </x-card>

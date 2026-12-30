@@ -2,6 +2,19 @@
 
 Semua perubahan penting pada portal publik Dinas Pemuda dan Olahraga Kabupaten Sinjai dicatat di berkas ini. Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan penomoran versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [0.6.1] - 2026-12-30
+
+### Diubah
+- Mengganti seluruh foto placeholder portal dengan dokumentasi resmi Dispora dan Humas Pemkab Sinjai: `public/images/hero-atletik.jpg` (Kompleks Stadion H. Andi Bintang, tanpa pejabat lama), `public/images/paskibraka-sinjai-2026.webp` (pengukuhan 70 anggota Paskibraka 2026), `public/images/knpi-sinjai-2026.webp` (pelantikan DPD KNPI Sinjai 2026–2029, dipotong 95 px di tepi kanan untuk membersihkan ponsel), `public/images/dayung-porprov-2026.webp` (cabor dayung Porprov XVIII Sulsel 2026), `public/images/atletik-porprov-2026.webp` (emas atletik Nurfaidah Porprov XVIII Sulsel 2026), dan `public/images/futsal-haornas-2026.webp` (futsal pelajar HAORNAS 2026 di GOR H. Sabirin Yahya).
+- Menghapus tiga foto lama yang tidak terpakai (`dayung-muara-tangka.jpg`, `pemuda-forum.jpg`, dan `futsal-gor-sinjai.jpg`) serta menyinkronkan daftar aset di `PRODUCT.md`.
+- Memindahkan slogan daerah `Mompo Pemudana, Manggola Olahragana` ke `<h1>` hero Beranda dan menghapus lencana duplikat di atasnya (`resources/views/portal/home.blade.php` dan `tests/Feature/PortalPagesTest.php`).
+- Menambahkan elemen `<figure>` dan `<figcaption>` pada foto hero, Paskibraka, Dayung, Stadion H. Andi Bintang, dan KNPI, serta kredit `Foto: Humas Pemkab Sinjai` pada tiga kartu Pembinaan (`resources/views/portal/coaching.blade.php`).
+- Mengganti tinggi tetap `h-56 sm:h-72 lg:h-80` dan `h-44` menjadi `aspect-[4/3]` pada foto Beranda, Kepemudaan, dan kartu Pembinaan untuk mencegah pemotongan subjek di layar tablet (`md`), menambahkan `alt` deskriptif pada `CoachingController`, memperbarui judul bagian menjadi `Pembinaan & Capaian Cabang Olahraga`, dan menghapus kunci `badge` yang tidak lagi dirender.
+- Merapikan salinan antarmuka (kalimat aktif, ringkas, dan tanpa pengisi) pada halaman login (`AuthController`, `admin/auth/login`), 11 halaman publik, serta halaman admin (`posts`, `pages`, `ppid`, `ppid-requests`).
+
+### Diperbaiki
+- Mengoreksi pesan kesalahan login dan pelacakan tiket PPID (`AuthController`, `InformationRequestController`) agar lebih ringkas dan jelas bagi pengguna.
+
 ## [0.6.0] - 2026-12-30
 
 ### Ditambahkan

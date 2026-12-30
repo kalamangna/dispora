@@ -170,7 +170,7 @@
                     @if($isEdit && ($document->publicFileUrl() || $document->safeExternalUrl()))
                         Kategori Dikecualikan tidak menyimpan berkas atau tautan publik. Sistem menghapus lampiran saat ini ketika Anda menyimpan perubahan.
                     @else
-                        Kategori Dikecualikan hanya menampilkan judul dan dasar hukum pengecualian tanpa berkas maupun tautan publik.
+                        Kategori Dikecualikan hanya menampilkan judul dan dasar hukum, tanpa berkas atau tautan publik.
                     @endif
                 </div>
 
@@ -238,7 +238,7 @@
                 <div>
                     <label for="is_published" class="inline-flex items-center gap-2 min-h-11 text-sm text-ink cursor-pointer">
                         <input id="is_published" type="checkbox" name="is_published" value="1" @checked($isPublishedChecked) class="w-4 h-4 rounded border-outline text-navy">
-                        <span>Tampilkan di halaman PPID publik</span>
+                        <span>Tampilkan di PPID publik</span>
                     </label>
                 </div>
 

@@ -98,7 +98,7 @@
                             @error('response_note') aria-invalid="true" @enderror
                             class="w-full px-3 py-2 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('response_note') ? 'border-danger' : 'border-outline' }}"
                         >{{ old('response_note', $item->response_note) }}</textarea>
-                        <p id="response_note-help" class="mt-1 font-body text-xs text-ink-muted">Terlihat oleh pemohon terverifikasi.</p>
+                        <p id="response_note-help" class="mt-1 font-body text-xs text-ink-muted">Tampil ke pemohon setelah verifikasi tiket.</p>
                         @error('response_note')
                             <p id="response_note-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
                         @enderror

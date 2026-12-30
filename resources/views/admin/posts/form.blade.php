@@ -81,7 +81,7 @@
                             <div data-avatar-fallback class="hidden w-full sm:w-40 h-44 sm:h-24 rounded border border-outline bg-surface-mid text-ink-muted items-center justify-center shrink-0" aria-hidden="true">
                                 <span class="material-symbols-outlined text-3xl">article</span>
                             </div>
-                            <p class="font-body text-xs text-ink-muted">Gambar saat ini. Pilih berkas baru di bawah untuk menggantinya.</p>
+                            <p class="font-body text-xs text-ink-muted">Pilih berkas baru di bawah untuk mengganti gambar ini.</p>
                         </div>
                     @endif
                     <div data-image-preview="featured_image" class="hidden mb-3 flex flex-col sm:flex-row sm:items-center gap-4 p-3 rounded border border-outline bg-surface-low">

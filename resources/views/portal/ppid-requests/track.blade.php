@@ -13,7 +13,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-0 sm:gap-2">
             <a href="{{ route('ppid.index') }}" class="inline-flex items-center gap-1 min-h-11 font-body text-sm font-bold text-ink-muted hover:text-navy transition-colors">
                 <span class="material-symbols-outlined text-lg" aria-hidden="true">chevron_left</span>
-                <span>Kembali ke Halaman PPID</span>
+                <span>Kembali ke PPID</span>
             </a>
             <a href="{{ route('ppid.requests.create') }}" class="inline-flex items-center gap-1 min-h-11 font-body text-sm font-bold text-navy hover:text-accent-dark transition-colors">
                 <span>Ajukan permohonan baru</span>
@@ -94,7 +94,7 @@
                         <dd class="font-body font-bold text-ink mt-0.5 tabular-nums">{{ $result->created_at?->locale('id')->translatedFormat('d F Y, H:i') }}</dd>
                     </div>
                     <div>
-                        <dt class="font-label text-xs uppercase tracking-wide text-ink-muted">Estimasi Tenggat (10 Hari Kerja)</dt>
+                        <dt class="font-label text-xs uppercase tracking-wide text-ink-muted">Batas Tanggapan (10 Hari Kerja)</dt>
                         <dd class="font-body font-bold text-ink mt-0.5 tabular-nums">{{ $result->due_at?->locale('id')->translatedFormat('d F Y') }}</dd>
                     </div>
                     <div class="sm:col-span-2">

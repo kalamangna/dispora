@@ -44,7 +44,7 @@ class YouthOrganizationsController extends Controller
             [
                 'badge' => 'KEPEMIMPINAN',
                 'title' => 'Seleksi Pemuda Pelopor Kabupaten Sinjai',
-                'description' => 'Pembinaan inovasi pemuda di bidang pendidikan, sosial budaya, pangan, serta pengelolaan sumber daya alam.',
+                'description' => 'Pembinaan inovasi pemuda di bidang pendidikan, sosial budaya, pangan, dan sumber daya alam.',
             ],
             [
                 'badge' => 'KEWIRAUSAHAAN',
@@ -54,7 +54,7 @@ class YouthOrganizationsController extends Controller
             [
                 'badge' => 'KADERISASI',
                 'title' => 'Pembinaan Paskibraka & Duta Pemuda',
-                'description' => 'Penguatan wawasan kebangsaan, kedisiplinan, dan representasi pemuda daerah pada kegiatan tingkat provinsi.',
+                'description' => 'Penguatan wawasan kebangsaan dan kedisiplinan bagi perwakilan pemuda ke tingkat provinsi.',
             ],
         ];
 

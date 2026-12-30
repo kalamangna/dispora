@@ -43,9 +43,9 @@ class InformationRequestController extends Controller
         ], [
             'applicant_name.required' => 'Nama pemohon wajib diisi.',
             'applicant_email.email' => 'Format alamat email tidak valid.',
-            'applicant_email.required_without' => 'Isi minimal email atau nomor WhatsApp agar petugas dapat menghubungi Anda.',
+            'applicant_email.required_without' => 'Isi email atau nomor WhatsApp agar petugas bisa menghubungi Anda.',
             'applicant_phone.regex' => 'Nomor WhatsApp hanya boleh berisi angka, spasi, tanda +, -, atau tanda kurung.',
-            'applicant_phone.required_without' => 'Isi minimal nomor WhatsApp atau email agar petugas dapat menghubungi Anda.',
+            'applicant_phone.required_without' => 'Isi nomor WhatsApp atau email agar petugas bisa menghubungi Anda.',
             'applicant_address.required' => 'Alamat atau domisili wajib diisi.',
             'information_detail.required' => 'Rincian informasi yang dibutuhkan wajib diisi.',
             'information_detail.max' => 'Rincian informasi maksimal 3.000 karakter.',
@@ -117,7 +117,7 @@ class InformationRequestController extends Controller
 
         if (! $item || ! $item->matchesContact($contact)) {
             return back()
-                ->withErrors(['ticket_number' => 'Nomor tiket atau kontak tidak sesuai.'])
+                ->withErrors(['ticket_number' => 'Nomor tiket atau kontak salah.'])
                 ->onlyInput('ticket_number', 'contact');
         }
 

@@ -12,7 +12,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-0 sm:gap-2">
             <a href="{{ route('ppid.index') }}" class="inline-flex items-center gap-1 min-h-11 font-body text-sm font-bold text-ink-muted hover:text-navy transition-colors">
                 <span class="material-symbols-outlined text-lg" aria-hidden="true">chevron_left</span>
-                <span>Kembali ke Halaman PPID</span>
+                <span>Kembali ke PPID</span>
             </a>
             <a href="{{ route('ppid.requests.track') }}" class="inline-flex items-center gap-1 min-h-11 font-body text-sm font-bold text-navy hover:text-accent-dark transition-colors">
                 <span>Sudah punya nomor tiket? Lacak status</span>

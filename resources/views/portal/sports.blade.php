@@ -26,7 +26,7 @@
             <x-stat-card
                 label="Entri Atlet per Cabor"
                 :value="number_format($summary['athletes'], 0, ',', '.')"
-                sublabel="Atlet lintas cabor dihitung di tiap cabang"
+                sublabel="Satu atlet bisa masuk beberapa cabor"
                 rule="accent"
             />
             <x-stat-card
@@ -79,7 +79,7 @@
         @if(count($sports) > 0)
             @if($search !== '' || $parentFilter !== '')
                 <p class="font-body text-sm text-ink-muted mb-4" role="status">
-                    Menampilkan <span class="font-bold text-navy tabular-nums">{{ count($sports) }}</span> cabang olahraga.
+                    <span class="font-bold text-navy tabular-nums">{{ count($sports) }}</span> cabang olahraga sesuai filter.
                 </p>
             @endif
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

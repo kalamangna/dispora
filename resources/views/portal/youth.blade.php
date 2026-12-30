@@ -1,6 +1,6 @@
 <x-layouts.app
     title="Organisasi Kepemudaan"
-    description="Statistik organisasi kepemudaan (OKP), kegiatan pemuda per tahun, dan program pemberdayaan kepemudaan Dinas Pemuda dan Olahraga Kabupaten Sinjai."
+    description="Statistik OKP, kegiatan tahunan, dan program kepemudaan Dinas Pemuda dan Olahraga Kabupaten Sinjai."
     :api-status="$apiStatus"
     :api-error="$apiError"
 >
@@ -24,7 +24,7 @@
                 @if($activityChart)
                     <div class="relative h-60 sm:h-64 w-full">
                         <canvas
-                            aria-label="Grafik jumlah kegiatan organisasi kepemudaan per tahun. Rincian tersedia pada daftar Rincian Tahunan di samping."
+                            aria-label="Grafik jumlah kegiatan OKP per tahun. Rinciannya ada di daftar Rincian Tahunan."
                             role="img"
                             data-chart-config="{{ json_encode($activityChart, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) }}"
                         >Grafik memerlukan JavaScript. Lihat daftar Rincian Tahunan di samping.</canvas>
@@ -67,20 +67,23 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
             <div class="lg:col-span-5">
-                <div class="rounded-md overflow-hidden border border-outline">
+                <figure class="rounded-md overflow-hidden border border-outline bg-white">
                     <img
-                        src="{{ asset('images/pemuda-forum.jpg') }}"
-                        alt="Pemuda Kabupaten Sinjai dalam diskusi program kepemudaan"
-                        width="960"
-                        height="717"
-                        class="w-full h-56 sm:h-72 object-cover"
+                        src="{{ asset('images/knpi-sinjai-2026.webp') }}"
+                        alt="Pengurus DPD KNPI Kabupaten Sinjai periode 2026–2029 bersama Bupati dan Wakil Bupati usai pelantikan di Ruang Pola Kantor Bupati"
+                        width="1185"
+                        height="854"
+                        class="w-full aspect-[4/3] object-cover object-top"
                         loading="lazy"
                     >
-                </div>
+                    <figcaption class="px-3 sm:px-4 py-2.5 border-t border-outline bg-surface-low font-body text-xs text-ink-muted">
+                        Pelantikan DPD KNPI Sinjai 2026–2029, 8 September 2026. Foto: Humas Pemkab Sinjai.
+                    </figcaption>
+                </figure>
             </div>
 
             <div class="lg:col-span-7 flex flex-col gap-4">
-                <h2 class="font-headline text-3xl font-bold text-navy">Agenda Strategis Pemuda Sinjai</h2>
+                <h2 class="font-headline text-3xl font-bold text-navy">Program Kepemudaan Sinjai</h2>
                 <div class="grid grid-cols-1 gap-3 sm:gap-4">
                     @foreach($programs as $program)
                         <x-card variant="top-rule" rule="green" class="p-4 sm:p-5">

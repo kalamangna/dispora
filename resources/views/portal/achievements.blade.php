@@ -21,11 +21,11 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 mb-6 sm:mb-8">
             <x-card class="p-4 sm:p-6 min-w-0">
                 <h2 class="font-headline text-2xl font-bold text-navy mb-1">Capaian per Tingkat Event</h2>
-                <p class="font-body text-xs text-ink-muted mb-4">Perbandingan partisipasi dan perolehan medali dari tingkat kabupaten hingga internasional.</p>
+                <p class="font-body text-xs text-ink-muted mb-4">Perbandingan partisipasi dan medali dari kabupaten hingga internasional.</p>
                 @if($levelChart)
                     <div class="relative h-64 sm:h-72 w-full">
                         <canvas
-                            aria-label="Grafik partisipasi dan medali atlet per tingkat kejuaraan. Rincian lengkap tersedia di tabel per tingkat event di bawah."
+                            aria-label="Grafik partisipasi dan medali atlet per tingkat kejuaraan. Rinciannya ada di tabel di bawah."
                             role="img"
                             data-chart-config="{{ json_encode($levelChart, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) }}"
                         >Grafik memerlukan JavaScript. Lihat rincian pada Tabel per Tingkat Event di bawah.</canvas>
@@ -61,7 +61,7 @@
                 @endphp
                 <div class="relative w-full" style="height: {{ $sportChartHeight }}px">
                     <canvas
-                        aria-label="Grafik batang bertumpuk perolehan medali emas, perak, dan perunggu per cabang olahraga. Rincian lengkap tersedia di tabel per cabang olahraga di bawah."
+                        aria-label="Grafik medali emas, perak, dan perunggu per cabang olahraga. Rinciannya ada di tabel di bawah."
                         role="img"
                         data-chart-config="{{ json_encode($sportChart, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) }}"
                     >Grafik memerlukan JavaScript. Lihat rincian pada Tabel per Cabang Olahraga di bawah.</canvas>

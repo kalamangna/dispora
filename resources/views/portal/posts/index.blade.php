@@ -38,7 +38,7 @@
         @if($posts->count() > 0)
             @if($search !== '')
                 <p class="font-body text-sm text-ink-muted mb-4" role="status">
-                    Menampilkan <span class="font-bold text-navy tabular-nums">{{ number_format($posts->total(), 0, ',', '.') }}</span> berita untuk “{{ $search }}”.
+                    <span class="font-bold text-navy tabular-nums">{{ number_format($posts->total(), 0, ',', '.') }}</span> berita untuk “{{ $search }}”.
                 </p>
             @endif
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-8">
@@ -98,7 +98,7 @@
             @php
                 $emptyTitle = $search !== '' ? 'Berita Tidak Ditemukan' : 'Belum Ada Berita';
                 $emptyDescription = $search !== ''
-                    ? "Tidak ada berita yang cocok dengan kata kunci “{$search}”."
+                    ? "Tidak ada berita untuk kata kunci “{$search}”."
                     : 'Belum ada berita terbit. Cek kembali nanti.';
             @endphp
             <x-empty-state

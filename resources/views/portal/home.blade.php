@@ -55,11 +55,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-14 lg:py-20">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
                 <div class="lg:col-span-7 flex flex-col gap-4 sm:gap-5">
-                    <div>
-                        <x-badge variant="accent-solid">MOMPO PEMUDANA, MANGGOLA OLAHRAGANA</x-badge>
-                    </div>
                     <h1 class="font-headline text-3xl sm:text-5xl lg:text-[54px] font-bold leading-[1.08] tracking-tight text-balance">
-                        Membangun Generasi Muda Tangguh dan Prestasi Olahraga Sinjai
+                        Mompo Pemudana, Manggola Olahragana
                     </h1>
                     <p class="font-body text-base sm:text-lg text-navy-muted max-w-2xl text-pretty">
                         Data cabang olahraga, prestasi atlet, sarana olahraga, kepemudaan, dan layanan PPID.
@@ -76,20 +73,20 @@
                 </div>
 
                 <div class="lg:col-span-5">
-                    <div class="border-2 border-white/20 rounded-md overflow-hidden bg-navy-container">
+                    <figure class="border-2 border-white/20 rounded-md overflow-hidden bg-navy-container">
                         <img
                             src="{{ asset('images/hero-atletik.jpg') }}"
-                            alt="Atlet lari muda Sinjai berlatih di lintasan atletik Stadion H. Andi Bintang pada pagi hari"
-                            width="1200"
-                            height="670"
+                            alt="Lomba senam pelajar di lapangan beratap Kompleks Stadion H. Andi Bintang Kabupaten Sinjai"
+                            width="1024"
+                            height="768"
                             class="w-full aspect-[16/10] object-cover object-center"
                             fetchpriority="high"
                         >
-                        <div class="px-3 sm:px-4 py-2.5 sm:py-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] sm:text-xs text-navy-muted">
-                            <span class="font-label uppercase tracking-wide">Stadion H. Andi Bintang</span>
+                        <figcaption class="px-3 sm:px-4 py-2.5 sm:py-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] sm:text-xs text-navy-muted">
+                            <span class="font-label uppercase tracking-wide">Kompleks Stadion H. Andi Bintang</span>
                             <span class="font-label uppercase tracking-wide text-gold shrink-0">Sinjai Utara</span>
-                        </div>
-                    </div>
+                        </figcaption>
+                    </figure>
                 </div>
             </div>
         </div>
@@ -187,7 +184,7 @@
                 <div class="flex flex-wrap items-start sm:items-center justify-between gap-2 sm:gap-3 mb-4">
                     <div>
                         <h3 class="font-body text-lg font-bold text-navy">Pratinjau Cabang Olahraga</h3>
-                        <p class="font-body text-xs text-ink-muted">Enam cabang olahraga dengan atlet terdaftar terbanyak.</p>
+                        <p class="font-body text-xs text-ink-muted">Enam cabor dengan atlet terbanyak.</p>
                     </div>
                     <a href="{{ route('sports.index') }}" class="inline-flex items-center min-h-11 px-2 -mx-2 sm:mx-0 sm:-mr-2 font-body text-sm font-bold text-accent-dark hover:text-navy whitespace-nowrap">Semua Cabor &rarr;</a>
                 </div>
@@ -262,21 +259,24 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
                 <div class="lg:col-span-5">
-                    <div class="rounded-md overflow-hidden border border-outline">
+                    <figure class="rounded-md overflow-hidden border border-outline bg-white">
                         <img
-                            src="{{ asset('images/pemuda-forum.jpg') }}"
-                            alt="Pemuda Kabupaten Sinjai berdiskusi dalam forum inovasi kepemudaan"
-                            width="960"
-                            height="717"
-                            class="w-full h-56 sm:h-72 lg:h-80 object-cover"
+                            src="{{ asset('images/paskibraka-sinjai-2026.webp') }}"
+                            alt="Anggota Paskibraka Kabupaten Sinjai 2026 bersama Bupati dan Forkopimda usai pengukuhan di Pendopo Rumah Jabatan Bupati"
+                            width="1280"
+                            height="853"
+                            class="w-full aspect-[4/3] object-cover object-top"
                             loading="lazy"
                         >
-                    </div>
+                        <figcaption class="px-3 sm:px-4 py-2.5 border-t border-outline bg-surface-low font-body text-xs text-ink-muted">
+                            Pengukuhan 70 anggota Paskibraka Sinjai, 16 Agustus 2026. Foto: Humas Pemkab Sinjai.
+                        </figcaption>
+                    </figure>
                 </div>
                 <div class="lg:col-span-7 flex flex-col gap-4 sm:gap-5">
                     <h2 class="font-headline text-3xl sm:text-4xl font-bold text-navy">Pemberdayaan Pemuda Panrita Kitta</h2>
                     <p class="font-body text-base text-ink-muted text-pretty">
-                        Dispora Sinjai mencatat {{ number_format((int) ($kepemudaan['total_okp'] ?? 0), 0, ',', '.') }} organisasi kepemudaan (OKP) dan {{ number_format((int) ($kepemudaan['total_kegiatan_okp'] ?? 0), 0, ',', '.') }} kegiatan terdaftar di Kabupaten Sinjai.
+                        Dispora Sinjai mencatat {{ number_format((int) ($kepemudaan['total_okp'] ?? 0), 0, ',', '.') }} organisasi kepemudaan (OKP) dan {{ number_format((int) ($kepemudaan['total_kegiatan_okp'] ?? 0), 0, ',', '.') }} kegiatan kepemudaan.
                     </p>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div class="p-4 rounded bg-surface-low border border-outline">
@@ -308,7 +308,7 @@
             <div class="lg:col-span-7 flex flex-col gap-4 sm:gap-5 order-2 lg:order-1">
                 <h2 class="font-headline text-3xl sm:text-4xl font-bold text-navy">Pembinaan &amp; TC</h2>
                 <p class="font-body text-base text-ink-muted text-pretty">
-                    Pemusatan latihan menyiapkan teknik atlet, pendampingan pelatih, dan wasit berlisensi untuk kejuaraan provinsi dan nasional.
+                    Pelatih dan wasit berlisensi membina atlet menghadapi kejuaraan provinsi dan nasional.
                 </p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <x-card variant="tinted" class="p-4">
@@ -317,7 +317,7 @@
                     </x-card>
                     <x-card variant="tinted" class="p-4">
                         <h3 class="font-body text-sm font-bold text-navy">TC Stadion H. Andi Bintang</h3>
-                        <p class="font-body text-xs text-ink-muted mt-1">Pembinaan fisik dasar atletik serta evaluasi berkala atlet kontingen daerah.</p>
+                        <p class="font-body text-xs text-ink-muted mt-1">Latihan fisik dasar atletik dan evaluasi berkala kontingen daerah.</p>
                     </x-card>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-3">
@@ -331,16 +331,19 @@
                 </div>
             </div>
             <div class="lg:col-span-5 order-1 lg:order-2">
-                <div class="rounded-md overflow-hidden border border-outline">
+                <figure class="rounded-md overflow-hidden border border-outline bg-white">
                     <img
-                        src="{{ asset('images/dayung-muara-tangka.jpg') }}"
-                        alt="Atlet dayung Sinjai berlatih di Muara Sungai Tangka Kelurahan Lappa"
-                        width="960"
-                        height="717"
-                        class="w-full h-56 sm:h-72 lg:h-80 object-cover"
+                        src="{{ asset('images/dayung-porprov-2026.webp') }}"
+                        alt="Tim dayung perahu naga Kabupaten Sinjai berlomba pada Porprov XVIII Sulsel 2026"
+                        width="1280"
+                        height="854"
+                        class="w-full aspect-[4/3] object-cover object-center"
                         loading="lazy"
                     >
-                </div>
+                    <figcaption class="px-3 sm:px-4 py-2.5 border-t border-outline bg-surface-low font-body text-xs text-ink-muted">
+                        Tim dayung perahu naga Sinjai pada Porprov XVIII Sulsel 2026. Foto: Humas Pemkab Sinjai.
+                    </figcaption>
+                </figure>
             </div>
         </div>
     </section>
@@ -356,7 +359,7 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
-                <div class="lg:col-span-5 rounded-md overflow-hidden border border-outline bg-white">
+                <figure class="lg:col-span-5 rounded-md overflow-hidden border border-outline bg-white">
                     <img
                         src="{{ asset('images/stadion-andi-bintang.jpg') }}"
                         alt="Fasad depan Stadion H. Andi Bintang Kabupaten Sinjai"
@@ -365,11 +368,11 @@
                         class="w-full aspect-[4/3] object-cover object-center"
                         loading="lazy"
                     >
-                    <div class="p-4 sm:p-5">
+                    <figcaption class="p-4 sm:p-5">
                         <h3 class="font-body text-lg font-bold text-navy">Stadion H. Andi Bintang</h3>
                         <p class="font-body text-sm text-ink-muted mt-1">Jl. Stadion Mini, Sinjai Utara. Pusat kegiatan atletik, sepak bola, dan agenda olahraga resmi daerah.</p>
-                    </div>
-                </div>
+                    </figcaption>
+                </figure>
 
                 <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     @forelse($previewFacilities as $facility)

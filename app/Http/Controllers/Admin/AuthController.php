@@ -17,7 +17,7 @@ class AuthController extends Controller
 
     private const DECAY_SECONDS = 60;
 
-    private const GENERIC_ERROR = 'Username atau kata sandi tidak sesuai. Periksa kembali penulisan huruf besar dan kecil.';
+    private const GENERIC_ERROR = 'Username atau kata sandi salah. Periksa huruf besar dan kecil.';
 
     public function showLogin(): View
     {

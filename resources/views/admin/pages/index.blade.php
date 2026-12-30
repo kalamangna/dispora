@@ -130,7 +130,7 @@
         @else
             <x-empty-state
                 title="Belum Ada Profil"
-                description="Mulai tambahkan bagian profil seperti Visi & Misi, Struktur Organisasi, atau Tupoksi."
+                description="Tambahkan bagian profil seperti Visi & Misi, Struktur Organisasi, atau Tupoksi."
                 icon="description"
             >
                 <x-button :href="route('admin.profiles.create')" variant="primary">Tambah Profil</x-button>
