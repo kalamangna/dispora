@@ -45,10 +45,9 @@
     }
 
     $shareUrl = route('posts.show', $post);
-    $shareTitle = $cleanTitle;
-    $whatsappShareUrl = 'https://wa.me/?text='.rawurlencode($shareTitle."\n".$shareUrl);
+    $whatsappShareUrl = 'https://wa.me/?text='.rawurlencode($shareUrl);
     $facebookShareUrl = 'https://www.facebook.com/sharer/sharer.php?u='.rawurlencode($shareUrl);
-    $xShareUrl = 'https://x.com/intent/tweet?text='.rawurlencode($shareTitle).'&url='.rawurlencode($shareUrl);
+    $xShareUrl = 'https://x.com/intent/tweet?url='.rawurlencode($shareUrl);
 @endphp
 
 <x-layouts.app
@@ -159,7 +158,6 @@
                         <button
                             type="button"
                             data-share-native
-                            data-share-title="{{ $shareTitle }}"
                             data-share-url="{{ $shareUrl }}"
                             aria-label="Bagikan lewat aplikasi lain"
                             class="hidden items-center justify-center w-11 h-11 rounded border border-outline bg-white text-navy hover:bg-surface-mid hover:border-navy transition-colors cursor-pointer"

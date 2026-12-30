@@ -436,6 +436,17 @@ function initImageFallbacks() {
     });
 }
 
+function initConfirmForms() {
+    document.querySelectorAll('form[data-confirm]').forEach((form) => {
+        form.addEventListener('submit', (event) => {
+            const message = form.getAttribute('data-confirm');
+            if (message && !window.confirm(message)) {
+                event.preventDefault();
+            }
+        });
+    });
+}
+
 function initDoubleSubmitGuard() {
     document.querySelectorAll('form[data-prevent-double-submit]').forEach((form) => {
         form.addEventListener('submit', (event) => {
@@ -851,10 +862,11 @@ function initShareControls() {
         button.classList.remove('hidden');
         button.classList.add('inline-flex');
         button.addEventListener('click', async () => {
-            const title = button.getAttribute('data-share-title') || document.title;
+            const title = button.getAttribute('data-share-title');
             const url = button.getAttribute('data-share-url') || window.location.href;
+            const shareData = title ? { title, url } : { url };
             try {
-                await navigator.share({ title, url });
+                await navigator.share(shareData);
             } catch (error) {
                 if (error?.name !== 'AbortError') {
                     console.error(error);
@@ -887,6 +899,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initMobileDrawer();
     initNavDropdowns();
     initImageFallbacks();
+    initConfirmForms();
     initDoubleSubmitGuard();
     initPasswordToggles();
     initImagePreviews();

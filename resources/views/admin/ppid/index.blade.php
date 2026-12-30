@@ -103,7 +103,7 @@
                                 <span class="material-symbols-outlined text-base" aria-hidden="true">edit</span>
                                 <span>Ubah</span>
                             </a>
-                            <form method="POST" action="{{ route('admin.ppid.destroy', $doc->id) }}" data-prevent-double-submit onsubmit="return confirm({{ \Illuminate\Support\Js::from("Hapus dokumen PPID \"{$doc->title}\"? Data dan berkas yang dihapus tidak dapat dikembalikan.") }});">
+                            <form method="POST" action="{{ route('admin.ppid.destroy', $doc->id) }}" data-prevent-double-submit data-confirm="Hapus dokumen PPID &quot;{{ $doc->title }}&quot;? Data dan berkas yang dihapus tidak dapat dikembalikan.">
                                 @csrf
                                 @method('DELETE')
                                 <button
@@ -195,7 +195,7 @@
                                             >
                                                 <span class="material-symbols-outlined text-lg" aria-hidden="true">edit</span>
                                             </a>
-                                            <form method="POST" action="{{ route('admin.ppid.destroy', $doc->id) }}" data-prevent-double-submit onsubmit="return confirm({{ \Illuminate\Support\Js::from("Hapus dokumen PPID \"{$doc->title}\"? Data dan berkas yang dihapus tidak dapat dikembalikan.") }});">
+                                            <form method="POST" action="{{ route('admin.ppid.destroy', $doc->id) }}" data-prevent-double-submit data-confirm="Hapus dokumen PPID &quot;{{ $doc->title }}&quot;? Data dan berkas yang dihapus tidak dapat dikembalikan.">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button

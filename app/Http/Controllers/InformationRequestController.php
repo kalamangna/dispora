@@ -23,7 +23,7 @@ class InformationRequestController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        // Honeypot: abaikan diam-diam bila kolom jebakan terisi bot.
+        // Honeypot: jangan simpan DB atau kirim notifikasi bila kolom jebakan terisi bot.
         if (trim((string) $request->input('website', '')) !== '') {
             return redirect()->route('ppid.requests.submitted')
                 ->with('ppid_receipt', [

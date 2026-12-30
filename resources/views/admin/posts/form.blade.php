@@ -85,7 +85,7 @@
                         </div>
                     @endif
                     <div data-image-preview="featured_image" class="hidden mb-3 flex flex-col sm:flex-row sm:items-center gap-4 p-3 rounded border border-outline bg-surface-low">
-                        <img src="" alt="Pratinjau gambar baru" class="w-full sm:w-40 h-44 sm:h-24 rounded border border-outline object-cover shrink-0">
+                        <img src="" alt="Pratinjau gambar baru" width="160" height="96" class="w-full sm:w-40 h-44 sm:h-24 rounded border border-outline object-cover shrink-0">
                         <p class="font-body text-xs text-ink-muted min-w-0">
                             Gambar baru (belum disimpan): <span class="font-bold text-ink break-all" data-image-preview-name></span>
                         </p>

@@ -2,6 +2,18 @@
 
 Semua perubahan penting pada portal publik Dinas Pemuda dan Olahraga Kabupaten Sinjai dicatat di berkas ini. Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan penomoran versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [0.5.1] - 2026-12-30
+
+### Ditambahkan
+- Middleware `App\Http\Middleware\PublicSecurityHeaders` pada grup `web` (`bootstrap/app.php`) untuk memasang `X-Frame-Options: SAMEORIGIN`, `Content-Security-Policy: frame-ancestors 'self'`, `X-Content-Type-Options: nosniff`, dan `Referrer-Policy: strict-origin-when-cross-origin` di seluruh rute publik tanpa menimpa header lebih ketat dari `AdminSecurityHeaders` atau unduhan PPID privat.
+- Fungsi `initConfirmForms()` di `resources/js/app.js` yang dijalankan sebelum `initDoubleSubmitGuard()` agar tombol hapus tidak terkunci saat admin membatalkan konfirmasi.
+
+### Diubah
+- Tombol bagikan berita (`resources/views/portal/posts/show.blade.php` dan `resources/js/app.js`) kini hanya mengirim URL berita untuk WhatsApp, X, dan `navigator.share` (tanpa duplikasi judul di atas kartu pratinjau Open Graph).
+- Mengganti 10 atribut inline `onsubmit="return confirm(...)"` pada lima daftar admin (`posts`, `pages`, `ppid`, `ppid-requests`, `users`) menjadi `data-confirm="..."` agar kompatibel dengan kebijakan CSP ketat.
+- Menambahkan rute publik `/ppid/lacak` ke `/sitemap.xml` di `routes/web.php` (hasil pelacakan POST tetap `noindex, nofollow`).
+- Menambahkan `width="160" height="96"` pada elemen pratinjau gambar baru di `resources/views/admin/posts/form.blade.php` serta memperjelas komentar honeypot di `InformationRequestController.php`.
+
 ## [0.5.0] - 2026-12-30
 
 ### Ditambahkan

@@ -91,7 +91,7 @@
                                 <span class="material-symbols-outlined text-base" aria-hidden="true">edit</span>
                                 <span>Proses</span>
                             </a>
-                            <form method="POST" action="{{ route('admin.ppid.requests.destroy', $item->id) }}" data-prevent-double-submit onsubmit="return confirm({{ \Illuminate\Support\Js::from("Hapus permohonan \"{$item->ticket_number}\"? Data dan berkas balasan akan dihapus permanen.") }});">
+                            <form method="POST" action="{{ route('admin.ppid.requests.destroy', $item->id) }}" data-prevent-double-submit data-confirm="Hapus permohonan &quot;{{ $item->ticket_number }}&quot;? Data dan berkas balasan akan dihapus permanen.">
                                 @csrf
                                 @method('DELETE')
                                 <button
@@ -151,7 +151,7 @@
                                             >
                                                 <span class="material-symbols-outlined text-lg" aria-hidden="true">edit</span>
                                             </a>
-                                            <form method="POST" action="{{ route('admin.ppid.requests.destroy', $item->id) }}" data-prevent-double-submit onsubmit="return confirm({{ \Illuminate\Support\Js::from("Hapus permohonan \"{$item->ticket_number}\"? Data dan berkas balasan akan dihapus permanen.") }});">
+                                            <form method="POST" action="{{ route('admin.ppid.requests.destroy', $item->id) }}" data-prevent-double-submit data-confirm="Hapus permohonan &quot;{{ $item->ticket_number }}&quot;? Data dan berkas balasan akan dihapus permanen.">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button

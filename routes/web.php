@@ -60,6 +60,7 @@ Route::get('/sitemap.xml', function (): Response {
         route('pages.profile'),
         route('ppid.index'),
         route('ppid.requests.create'),
+        route('ppid.requests.track'),
     ];
 
     $posts = Post::query()
