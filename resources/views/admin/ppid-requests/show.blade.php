@@ -216,11 +216,9 @@
                                 id="objection_response_note"
                                 name="objection_response_note"
                                 rows="4"
-                                aria-describedby="objection_response_note-help @error('objection_response_note') objection_response_note-error @enderror"
-                                @error('objection_response_note') aria-invalid="true" @enderror
+                                @error('objection_response_note') aria-invalid="true" aria-describedby="objection_response_note-error" @enderror
                                 class="w-full px-3 py-2 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('objection_response_note') ? 'border-danger' : 'border-outline' }}"
                             >{{ old('objection_response_note', $item->objection_response_note) }}</textarea>
-                            <p id="objection_response_note-help" class="mt-1 font-body text-xs text-ink-muted">Tampil ke pemohon setelah verifikasi tiket.</p>
                             @error('objection_response_note')
                                 <p id="objection_response_note-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
                             @enderror

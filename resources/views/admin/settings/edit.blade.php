@@ -179,11 +179,9 @@
                             autocapitalize="none"
                             autocorrect="off"
                             spellcheck="false"
-                            aria-describedby="sp4n_lapor_url-help @error('sp4n_lapor_url') sp4n_lapor_url-error @enderror"
-                            @error('sp4n_lapor_url') aria-invalid="true" @enderror
+                            @error('sp4n_lapor_url') aria-invalid="true" aria-describedby="sp4n_lapor_url-error" @enderror
                             class="w-full min-h-11 px-3 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('sp4n_lapor_url') ? 'border-danger' : 'border-outline' }}"
                         >
-                        <p id="sp4n_lapor_url-help" class="mt-1 font-body text-xs text-ink-muted">Kosongkan untuk memakai alamat default.</p>
                         @error('sp4n_lapor_url')
                             <p id="sp4n_lapor_url-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
                         @enderror
@@ -204,11 +202,9 @@
                             autocapitalize="none"
                             autocorrect="off"
                             spellcheck="false"
-                            aria-describedby="skm_url-help @error('skm_url') skm_url-error @enderror"
-                            @error('skm_url') aria-invalid="true" @enderror
+                            @error('skm_url') aria-invalid="true" aria-describedby="skm_url-error" @enderror
                             class="w-full min-h-11 px-3 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('skm_url') ? 'border-danger' : 'border-outline' }}"
                         >
-                        <p id="skm_url-help" class="mt-1 font-body text-xs text-ink-muted">Survei Kepuasan Masyarakat. Kosongkan jika belum ada.</p>
                         @error('skm_url')
                             <p id="skm_url-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
                         @enderror

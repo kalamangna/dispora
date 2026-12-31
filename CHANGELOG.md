@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada portal publik Dinas Pemuda dan Olahraga Kabupaten Sinjai dicatat di berkas ini. Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan penomoran versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [0.7.2] - 2026-12-31
+
+### Diperbaiki
+- Menghapus tiga teks helper redundan beserta referensi `aria-describedby` pada `resources/views/admin/settings/edit.blade.php` (`sp4n_lapor_url-help`, `skm_url-help`) dan `resources/views/admin/ppid-requests/show.blade.php` (`objection_response_note-help`).
+
 ## [0.7.1] - 2026-12-31
 
 ### Ditambahkan
