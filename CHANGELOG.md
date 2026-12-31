@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada portal publik Dinas Pemuda dan Olahraga Kabupaten Sinjai dicatat di berkas ini. Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan penomoran versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [0.6.2] - 2026-12-31
+
+### Diperbaiki
+- Menambahkan parameter `?v=<filemtime>` pada `public/images/hero-atletik.jpg` di `resources/views/portal/home.blade.php` agar browser pengunjung otomatis memuat foto hero terbaru tanpa perlu *hard refresh*.
+
 ## [0.6.1] - 2026-12-30
 
 ### Diubah

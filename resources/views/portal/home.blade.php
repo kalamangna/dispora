@@ -72,10 +72,14 @@
                     </div>
                 </div>
 
+                @php
+                    $heroImagePath = public_path('images/hero-atletik.jpg');
+                    $heroImageVersion = is_file($heroImagePath) ? '?v='.filemtime($heroImagePath) : '';
+                @endphp
                 <div class="lg:col-span-5">
                     <figure class="border-2 border-white/20 rounded-md overflow-hidden bg-navy-container">
                         <img
-                            src="{{ asset('images/hero-atletik.jpg') }}"
+                            src="{{ asset('images/hero-atletik.jpg').$heroImageVersion }}"
                             alt="Lomba senam pelajar di lapangan beratap Kompleks Stadion H. Andi Bintang Kabupaten Sinjai"
                             width="1024"
                             height="768"
