@@ -113,7 +113,12 @@ class InformationRequestController extends Controller
         $ticket = strtoupper(trim($validated['ticket_number']));
         $contact = trim($validated['contact']);
 
-        $item = InformationRequest::query()->where('ticket_number', $ticket)->first();
+        $item = InformationRequest::query()
+            ->where(function ($query) use ($ticket): void {
+                $query->where('ticket_number', $ticket)
+                    ->orWhere('objection_ticket', $ticket);
+            })
+            ->first();
 
         if (! $item || ! $item->matchesContact($contact)) {
             return back()
@@ -156,5 +161,96 @@ class InformationRequestController extends Controller
             'X-Content-Type-Options' => 'nosniff',
             'Cache-Control' => 'no-store, private',
         ]);
+    }
+
+    public function createObjection(Request $request): View
+    {
+        $prefillTicket = strtoupper(trim((string) $request->query('tiket', '')));
+
+        return view('portal.ppid-objections.create', [
+            'reasons' => InformationRequest::OBJECTION_REASONS,
+            'prefillTicket' => mb_substr($prefillTicket, 0, 24),
+        ]);
+    }
+
+    public function storeObjection(Request $request): RedirectResponse
+    {
+        if (trim((string) $request->input('website', '')) !== '') {
+            return redirect()->route('ppid.objections.submitted')
+                ->with('ppid_objection_receipt', [
+                    'ticket_number' => 'KEB-'.now()->year.'-TERKIRIM',
+                    'due_at' => InformationRequest::addBusinessDays(now(), 30)->locale('id')->translatedFormat('d F Y'),
+                ]);
+        }
+
+        $validated = $request->validate([
+            'ticket_number' => ['required', 'string', 'max:24'],
+            'contact' => ['required', 'string', 'max:150'],
+            'objection_reason' => ['required', 'string', Rule::in(array_keys(InformationRequest::OBJECTION_REASONS))],
+            'objection_detail' => ['required', 'string', 'max:2000'],
+        ], [
+            'ticket_number.required' => 'Nomor tiket permohonan wajib diisi.',
+            'contact.required' => 'Email atau nomor WhatsApp wajib diisi.',
+            'objection_reason.required' => 'Pilih alasan pengajuan keberatan.',
+            'objection_reason.in' => 'Alasan keberatan tidak valid.',
+            'objection_detail.required' => 'Uraian keberatan wajib diisi.',
+            'objection_detail.max' => 'Uraian keberatan maksimal 2.000 karakter.',
+        ]);
+
+        $ticket = strtoupper(trim($validated['ticket_number']));
+        $contact = trim($validated['contact']);
+        $item = InformationRequest::query()->where('ticket_number', $ticket)->first();
+
+        if (! $item || ! $item->matchesContact($contact)) {
+            return back()
+                ->withErrors(['ticket_number' => 'Nomor tiket atau kontak salah.'])
+                ->withInput($request->except('website'));
+        }
+
+        if ($item->hasObjection()) {
+            return back()
+                ->withErrors(['ticket_number' => "Anda sudah mengajukan keberatan untuk tiket ini ({$item->objection_ticket}). Cek status di halaman Lacak Permohonan."])
+                ->withInput($request->except('website'));
+        }
+
+        if (! $item->canSubmitObjection()) {
+            return back()
+                ->withErrors(['ticket_number' => 'Permohonan masih dalam batas 10 hari kerja. Ajukan keberatan setelah ada tanggapan atau jika lewat tenggat.'])
+                ->withInput($request->except('website'));
+        }
+
+        $objectionTicket = InformationRequest::generateObjectionTicket();
+        $dueAt = InformationRequest::addBusinessDays(now(), 30);
+
+        $item->update([
+            'objection_ticket' => $objectionTicket,
+            'objection_reason' => $validated['objection_reason'],
+            'objection_detail' => trim($validated['objection_detail']),
+            'objection_status' => InformationRequest::OBJECTION_STATUS_SUBMITTED,
+            'objection_submitted_at' => now(),
+            'objection_due_at' => $dueAt->toDateString(),
+        ]);
+
+        return redirect()->route('ppid.objections.submitted')
+            ->with('ppid_objection_receipt', [
+                'ticket_number' => $objectionTicket,
+                'reference_ticket' => $item->ticket_number,
+                'due_at' => $dueAt->locale('id')->translatedFormat('d F Y'),
+            ]);
+    }
+
+    public function objectionSubmitted(Request $request): Response|RedirectResponse
+    {
+        $receipt = $request->session()->get('ppid_objection_receipt');
+        if (! is_array($receipt) || empty($receipt['ticket_number'])) {
+            return redirect()->route('ppid.objections.create');
+        }
+
+        return response()
+            ->view('portal.ppid-requests.submitted', [
+                'receipt' => $receipt,
+                'isObjection' => true,
+            ])
+            ->header('Cache-Control', 'no-store, private');
     }
 }

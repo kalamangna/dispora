@@ -243,4 +243,129 @@ class PpidTest extends TestCase
         $this->assertDatabaseMissing('information_requests', ['id' => $item->id]);
         Storage::disk('local')->assertMissing($item->response_file_path);
     }
+
+    public function test_objection_workflow_eligibility_tracking_and_admin_resolution(): void
+    {
+        $openItem = InformationRequest::create([
+            'ticket_number' => 'PPID-2026-OPEN01',
+            'applicant_name' => 'Rina Pemohon',
+            'applicant_email' => 'rina@example.test',
+            'applicant_address' => 'Sinjai Utara',
+            'information_detail' => 'Data realisasi kegiatan 2026.',
+            'usage_purpose' => 'Penelitian',
+            'delivery_method' => 'online',
+            'status' => InformationRequest::STATUS_SUBMITTED,
+            'due_at' => now()->addDays(5)->toDateString(),
+        ]);
+
+        // Permohonan masih dalam tenggat tidak boleh diajukan keberatan.
+        $this->post(route('ppid.objections.store'), [
+            'ticket_number' => $openItem->ticket_number,
+            'contact' => 'rina@example.test',
+            'objection_reason' => 'tidak_ditanggapi',
+            'objection_detail' => 'Belum ada balasan.',
+        ])->assertSessionHasErrors('ticket_number');
+
+        // Setelah ditolak, keberatan wajib diterima dan mendapat tiket KEB-YYYY-XXXXXX + tenggat 30 hari kerja.
+        $openItem->update(['status' => InformationRequest::STATUS_REJECTED]);
+
+        // Kontak salah ditolak dengan pesan generik.
+        $this->post(route('ppid.objections.store'), [
+            'ticket_number' => $openItem->ticket_number,
+            'contact' => 'salah@example.test',
+            'objection_reason' => 'penolakan',
+            'objection_detail' => 'Mohon ditinjau ulang.',
+        ])->assertSessionHasErrors('ticket_number');
+
+        $expectedDue = InformationRequest::addBusinessDays(now(), 30)->toDateString();
+
+        $this->post(route('ppid.objections.store'), [
+            'ticket_number' => strtolower($openItem->ticket_number),
+            'contact' => 'RINA@EXAMPLE.TEST',
+            'objection_reason' => 'penolakan',
+            'objection_detail' => 'Mohon dasar hukum penolakan dijelaskan.',
+        ])->assertRedirect(route('ppid.objections.submitted'));
+
+        $openItem->refresh();
+        $this->assertNotNull($openItem->objection_ticket);
+        $this->assertStringStartsWith('KEB-', $openItem->objection_ticket);
+        $this->assertSame(InformationRequest::OBJECTION_STATUS_SUBMITTED, $openItem->objection_status);
+        $this->assertSame($expectedDue, $openItem->objection_due_at?->toDateString());
+
+        // Keberatan kedua pada tiket yang sama ditolak.
+        $this->post(route('ppid.objections.store'), [
+            'ticket_number' => $openItem->ticket_number,
+            'contact' => 'rina@example.test',
+            'objection_reason' => 'penolakan',
+            'objection_detail' => 'Duplikat keberatan.',
+        ])->assertSessionHasErrors('ticket_number');
+
+        // Admin memfilter keberatan dan menyimpan keputusan Atasan PPID (tercatat di Audit Log).
+        $admin = User::factory()->create();
+        $this->actingAs($admin)
+            ->get(route('admin.ppid.requests.index', ['keberatan' => '1']))
+            ->assertOk()
+            ->assertSee($openItem->ticket_number)
+            ->assertSee('Keberatan: Diajukan');
+
+        $this->actingAs($admin)
+            ->put(route('admin.ppid.requests.objection.update', $openItem->id), [
+                'objection_status' => InformationRequest::OBJECTION_STATUS_ACCEPTED,
+                'objection_response_note' => 'Keberatan diterima, dokumen akan diberikan.',
+            ])->assertRedirect(route('admin.ppid.requests.show', $openItem->id));
+
+        $this->assertDatabaseHas('audit_logs', [
+            'module' => 'ppid_requests',
+            'action' => 'updated',
+            'subject_label' => $openItem->objection_ticket,
+        ]);
+
+        auth()->logout();
+
+        // Pemohon melihat keputusan Atasan PPID lewat tiket permohonan maupun tiket keberatan.
+        $this->post(route('ppid.requests.track.submit'), [
+            'ticket_number' => $openItem->ticket_number,
+            'contact' => 'rina@example.test',
+        ])->assertOk()
+            ->assertSee($openItem->objection_ticket)
+            ->assertSee('Diterima')
+            ->assertSee('Keberatan diterima, dokumen akan diberikan.');
+
+        $this->post(route('ppid.requests.track.submit'), [
+            'ticket_number' => strtolower($openItem->objection_ticket),
+            'contact' => 'rina@example.test',
+        ])->assertOk()
+            ->assertSee($openItem->ticket_number)
+            ->assertSee('Keberatan diterima, dokumen akan diberikan.');
+    }
+
+    public function test_public_ppid_displays_service_summary_without_personal_data(): void
+    {
+        InformationRequest::create([
+            'ticket_number' => 'PPID-2026-RKP001',
+            'applicant_name' => 'Rahasia Pemohon',
+            'applicant_email' => 'rahasia@example.test',
+            'applicant_address' => 'Alamat Rahasia',
+            'information_detail' => 'Rincian rahasia',
+            'usage_purpose' => 'Arsip',
+            'delivery_method' => 'online',
+            'status' => InformationRequest::STATUS_COMPLETED,
+            'due_at' => now()->toDateString(),
+            'objection_ticket' => 'KEB-2026-RKP001',
+            'objection_reason' => 'tidak_sesuai',
+            'objection_detail' => 'Uraian rahasia',
+            'objection_status' => InformationRequest::OBJECTION_STATUS_ACCEPTED,
+            'objection_submitted_at' => now(),
+            'objection_due_at' => now()->addDays(30)->toDateString(),
+        ]);
+
+        $this->get(route('ppid.index'))
+            ->assertOk()
+            ->assertSee('Laporan Layanan Informasi')
+            ->assertSee((string) now()->year)
+            ->assertDontSee('Rahasia Pemohon')
+            ->assertDontSee('rahasia@example.test')
+            ->assertDontSee('PPID-2026-RKP001')
+            ->assertDontSee('KEB-2026-RKP001');
+    }
 }

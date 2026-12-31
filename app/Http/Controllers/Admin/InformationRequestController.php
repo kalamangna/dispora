@@ -25,14 +25,17 @@ class InformationRequestController extends Controller
             $status = '';
         }
 
+        $onlyObjections = $request->query('keberatan') === '1';
         $search = mb_substr(trim((string) $request->query('q', '')), 0, 100);
 
         $requests = InformationRequest::query()
             ->when($status !== '', fn ($query) => $query->where('status', $status))
+            ->when($onlyObjections, fn ($query) => $query->whereNotNull('objection_ticket'))
             ->when($search !== '', function ($query) use ($search): void {
                 $like = '%'.$search.'%';
                 $query->where(function ($nested) use ($like): void {
                     $nested->where('ticket_number', 'like', $like)
+                        ->orWhere('objection_ticket', 'like', $like)
                         ->orWhere('applicant_name', 'like', $like)
                         ->orWhere('information_detail', 'like', $like);
                 });
@@ -47,10 +50,16 @@ class InformationRequestController extends Controller
             ->where('status', InformationRequest::STATUS_SUBMITTED)
             ->count();
 
+        $objectionCount = InformationRequest::query()
+            ->whereNotNull('objection_ticket')
+            ->count();
+
         return view('admin.ppid-requests.index', [
             'requests' => $requests,
             'statuses' => InformationRequest::STATUSES,
             'activeStatus' => $status,
+            'onlyObjections' => $onlyObjections,
+            'objectionCount' => $objectionCount,
             'search' => $search,
             'pendingCount' => $pendingCount,
         ]);
@@ -58,7 +67,7 @@ class InformationRequestController extends Controller
 
     public function show(InformationRequest $informationRequest): View
     {
-        $informationRequest->load('responder');
+        $informationRequest->load(['responder', 'objectionResponder']);
         $pendingCount = InformationRequest::query()
             ->where('status', InformationRequest::STATUS_SUBMITTED)
             ->count();
@@ -66,6 +75,7 @@ class InformationRequestController extends Controller
         return view('admin.ppid-requests.show', [
             'item' => $informationRequest,
             'statuses' => InformationRequest::STATUSES,
+            'objectionStatuses' => InformationRequest::OBJECTION_STATUSES,
             'pendingCount' => $pendingCount,
         ]);
     }
@@ -124,6 +134,46 @@ class InformationRequestController extends Controller
 
         return redirect()->route('admin.ppid.requests.show', $informationRequest->id)
             ->with('success', 'Status dan tanggapan permohonan berhasil disimpan.');
+    }
+
+    public function updateObjection(Request $request, InformationRequest $informationRequest): RedirectResponse
+    {
+        if (! $informationRequest->hasObjection()) {
+            abort(404);
+        }
+
+        $data = $request->validate([
+            'objection_status' => ['required', 'string', Rule::in(array_keys(InformationRequest::OBJECTION_STATUSES))],
+            'objection_response_note' => ['nullable', 'string', 'max:3000'],
+        ], [
+            'objection_status.in' => 'Status keberatan tidak valid.',
+            'objection_response_note.max' => 'Keputusan Atasan PPID maksimal 3.000 karakter.',
+        ]);
+
+        $isFinal = in_array($data['objection_status'], [
+            InformationRequest::OBJECTION_STATUS_ACCEPTED,
+            InformationRequest::OBJECTION_STATUS_REJECTED,
+        ], true);
+        $note = trim((string) ($data['objection_response_note'] ?? ''));
+
+        $informationRequest->update([
+            'objection_status' => $data['objection_status'],
+            'objection_response_note' => $note !== '' ? $note : null,
+            'objection_responded_at' => $isFinal || $note !== '' ? now() : $informationRequest->objection_responded_at,
+            'objection_responded_by' => $isFinal || $note !== '' ? $request->user()?->id : $informationRequest->objection_responded_by,
+        ]);
+
+        $statusLabel = InformationRequest::OBJECTION_STATUSES[$data['objection_status']] ?? $data['objection_status'];
+        AuditLog::record(
+            AuditLog::MODULE_PPID_REQUESTS,
+            AuditLog::ACTION_UPDATED,
+            "Menindaklanjuti keberatan {$informationRequest->objection_ticket} ({$statusLabel}).",
+            $informationRequest,
+            $informationRequest->objection_ticket,
+        );
+
+        return redirect()->route('admin.ppid.requests.show', $informationRequest->id)
+            ->with('success', 'Keputusan keberatan disimpan.');
     }
 
     public function file(InformationRequest $informationRequest): StreamedResponse

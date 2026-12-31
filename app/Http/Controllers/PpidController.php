@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\InformationRequest;
 use App\Models\Page;
 use App\Models\PpidDocument;
 use App\Models\SiteSetting;
@@ -64,6 +65,8 @@ class PpidController extends Controller
             ->orderByDesc('updated_at_source')
             ->get();
 
+        $serviceSummary = $this->buildServiceSummary();
+
         return view('portal.ppid', [
             'documents' => $documents,
             'categoryCounts' => $categoryCounts,
@@ -75,7 +78,49 @@ class PpidController extends Controller
             'activeYear' => $year,
             'search' => $search,
             'archivePages' => $archivePages,
+            'serviceSummary' => $serviceSummary,
             'settings' => SiteSetting::allCached(),
         ]);
+    }
+
+    /**
+     * Rekap agregat layanan informasi publik per tahun tanpa memuat data pribadi pemohon.
+     *
+     * @return array<int, array{year: int, total: int, open: int, completed: int, rejected: int, objections: int}>
+     */
+    protected function buildServiceSummary(): array
+    {
+        $rows = InformationRequest::query()
+            ->get(['created_at', 'status', 'objection_ticket']);
+
+        $grouped = [];
+        foreach ($rows as $row) {
+            $rowYear = $row->created_at?->year ?? now()->year;
+            $grouped[$rowYear] ??= [
+                'year' => $rowYear,
+                'total' => 0,
+                'open' => 0,
+                'completed' => 0,
+                'rejected' => 0,
+                'objections' => 0,
+            ];
+
+            $grouped[$rowYear]['total']++;
+            if (in_array($row->status, [InformationRequest::STATUS_SUBMITTED, InformationRequest::STATUS_PROCESSING], true)) {
+                $grouped[$rowYear]['open']++;
+            } elseif ($row->status === InformationRequest::STATUS_COMPLETED) {
+                $grouped[$rowYear]['completed']++;
+            } elseif ($row->status === InformationRequest::STATUS_REJECTED) {
+                $grouped[$rowYear]['rejected']++;
+            }
+
+            if ($row->objection_ticket !== null && $row->objection_ticket !== '') {
+                $grouped[$rowYear]['objections']++;
+            }
+        }
+
+        krsort($grouped);
+
+        return array_values($grouped);
     }
 }

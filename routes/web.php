@@ -46,6 +46,11 @@ Route::post('/ppid/lacak', [InformationRequestController::class, 'track'])
 Route::get('/ppid/lacak/berkas/{informationRequest:id}', [InformationRequestController::class, 'downloadResponse'])
     ->middleware(['signed', 'throttle:20,1'])
     ->name('ppid.requests.download');
+Route::get('/ppid/keberatan', [InformationRequestController::class, 'createObjection'])->name('ppid.objections.create');
+Route::post('/ppid/keberatan', [InformationRequestController::class, 'storeObjection'])
+    ->middleware('throttle:5,10')
+    ->name('ppid.objections.store');
+Route::get('/ppid/keberatan/berhasil', [InformationRequestController::class, 'objectionSubmitted'])->name('ppid.objections.submitted');
 Route::permanentRedirect('/dokumen', '/ppid')->name('pages.documents');
 
 Route::get('/sitemap.xml', function (): Response {
@@ -62,6 +67,7 @@ Route::get('/sitemap.xml', function (): Response {
         route('ppid.index'),
         route('ppid.requests.create'),
         route('ppid.requests.track'),
+        route('ppid.objections.create'),
     ];
 
     $posts = Post::query()
@@ -112,6 +118,7 @@ Route::middleware(['auth', 'admin_headers'])->prefix('admin')->name('admin.')->g
     Route::get('/ppid/permohonan', [AdminInformationRequestController::class, 'index'])->name('ppid.requests.index');
     Route::get('/ppid/permohonan/{informationRequest:id}', [AdminInformationRequestController::class, 'show'])->name('ppid.requests.show');
     Route::put('/ppid/permohonan/{informationRequest:id}', [AdminInformationRequestController::class, 'update'])->name('ppid.requests.update');
+    Route::put('/ppid/permohonan/{informationRequest:id}/keberatan', [AdminInformationRequestController::class, 'updateObjection'])->name('ppid.requests.objection.update');
     Route::get('/ppid/permohonan/{informationRequest:id}/berkas', [AdminInformationRequestController::class, 'file'])->name('ppid.requests.file');
     Route::delete('/ppid/permohonan/{informationRequest:id}', [AdminInformationRequestController::class, 'destroy'])->name('ppid.requests.destroy');
 

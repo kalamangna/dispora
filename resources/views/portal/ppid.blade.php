@@ -48,6 +48,9 @@
                     <li>
                         <strong class="text-navy">Lacak dan unduh tanggapan.</strong> Periksa status atau unduh berkas jawaban PDF lewat halaman Lacak Permohonan memakai nomor tiket dan kontak yang sama.
                     </li>
+                    <li>
+                        <strong class="text-navy">Ajukan keberatan bila perlu.</strong> Jika petugas menolak permohonan, tanggapan tidak sesuai, atau melewati 10 hari kerja, ajukan keberatan ke Atasan PPID (batas 30 hari kerja).
+                    </li>
                 </ol>
             </x-card>
 
@@ -91,6 +94,9 @@
                     </x-button>
                     <x-button :href="route('ppid.requests.track')" variant="secondary" class="w-full">
                         <span>Lacak Status Permohonan</span>
+                    </x-button>
+                    <x-button :href="route('ppid.objections.create')" variant="secondary" class="w-full">
+                        <span>Ajukan Keberatan Informasi</span>
                     </x-button>
                     @if($ppidPortalUrl !== null)
                         <x-button :href="$ppidPortalUrl" target="_blank" rel="noopener noreferrer" variant="secondary" class="w-full">
@@ -334,6 +340,78 @@
                         <x-button :href="route('ppid.index').'#daftar-informasi-publik'" variant="secondary">Tampilkan Semua Dokumen</x-button>
                     @endif
                 </x-empty-state>
+            @endif
+        </div>
+
+        <div id="laporan-layanan-informasi" class="border-t border-outline pt-8 sm:pt-10 flex flex-col gap-4">
+            <div>
+                <h2 class="font-headline text-2xl sm:text-3xl font-bold text-navy">Laporan Layanan Informasi</h2>
+                <p class="font-body text-sm text-ink-muted mt-1">Rekap tahunan permohonan dan keberatan tanpa data pribadi.</p>
+            </div>
+
+            @if(count($serviceSummary) > 0)
+                <div class="md:hidden flex flex-col gap-3">
+                    @foreach($serviceSummary as $row)
+                        <x-card class="p-4 flex flex-col gap-3">
+                            <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline">
+                                <span class="font-label text-sm font-bold text-navy tabular-nums">Tahun {{ $row['year'] }}</span>
+                                <span class="font-label text-xs font-semibold text-ink-muted tabular-nums">{{ number_format($row['total'], 0, ',', '.') }} masuk</span>
+                            </div>
+                            <dl class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
+                                <div>
+                                    <dt class="font-label text-[11px] uppercase tracking-wide text-ink-muted">Dalam Proses</dt>
+                                    <dd class="font-label font-bold text-ink mt-0.5 tabular-nums">{{ number_format($row['open'], 0, ',', '.') }}</dd>
+                                </div>
+                                <div>
+                                    <dt class="font-label text-[11px] uppercase tracking-wide text-ink-muted">Selesai</dt>
+                                    <dd class="font-label font-bold text-sinjai-green-ink mt-0.5 tabular-nums">{{ number_format($row['completed'], 0, ',', '.') }}</dd>
+                                </div>
+                                <div>
+                                    <dt class="font-label text-[11px] uppercase tracking-wide text-ink-muted">Ditolak</dt>
+                                    <dd class="font-label font-bold text-danger-ink mt-0.5 tabular-nums">{{ number_format($row['rejected'], 0, ',', '.') }}</dd>
+                                </div>
+                                <div>
+                                    <dt class="font-label text-[11px] uppercase tracking-wide text-ink-muted">Keberatan</dt>
+                                    <dd class="font-label font-bold text-navy mt-0.5 tabular-nums">{{ number_format($row['objections'], 0, ',', '.') }}</dd>
+                                </div>
+                            </dl>
+                        </x-card>
+                    @endforeach
+                </div>
+
+                <x-card class="hidden md:block overflow-hidden min-w-0">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <caption class="sr-only">Rekap tahunan permohonan dan keberatan layanan informasi publik PPID Dispora Sinjai</caption>
+                            <thead>
+                                <tr class="bg-surface-low border-b border-outline">
+                                    <th scope="col" class="px-4 py-3 font-label text-xs font-semibold uppercase tracking-wide text-ink-muted whitespace-nowrap">Tahun</th>
+                                    <th scope="col" class="px-4 py-3 font-label text-xs font-semibold uppercase tracking-wide text-ink-muted text-right whitespace-nowrap">Masuk</th>
+                                    <th scope="col" class="px-4 py-3 font-label text-xs font-semibold uppercase tracking-wide text-ink-muted text-right whitespace-nowrap">Dalam Proses</th>
+                                    <th scope="col" class="px-4 py-3 font-label text-xs font-semibold uppercase tracking-wide text-ink-muted text-right whitespace-nowrap">Selesai</th>
+                                    <th scope="col" class="px-4 py-3 font-label text-xs font-semibold uppercase tracking-wide text-ink-muted text-right whitespace-nowrap">Ditolak</th>
+                                    <th scope="col" class="px-4 py-3 font-label text-xs font-semibold uppercase tracking-wide text-ink-muted text-right whitespace-nowrap">Keberatan</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-outline">
+                                @foreach($serviceSummary as $row)
+                                    <tr class="hover:bg-surface/60">
+                                        <th scope="row" class="px-4 py-3 font-label text-sm font-bold text-navy tabular-nums whitespace-nowrap">{{ $row['year'] }}</th>
+                                        <td class="px-4 py-3 font-label text-sm text-ink text-right tabular-nums whitespace-nowrap">{{ number_format($row['total'], 0, ',', '.') }}</td>
+                                        <td class="px-4 py-3 font-label text-sm text-ink-muted text-right tabular-nums whitespace-nowrap">{{ number_format($row['open'], 0, ',', '.') }}</td>
+                                        <td class="px-4 py-3 font-label text-sm text-sinjai-green-ink font-semibold text-right tabular-nums whitespace-nowrap">{{ number_format($row['completed'], 0, ',', '.') }}</td>
+                                        <td class="px-4 py-3 font-label text-sm text-danger-ink text-right tabular-nums whitespace-nowrap">{{ number_format($row['rejected'], 0, ',', '.') }}</td>
+                                        <td class="px-4 py-3 font-label text-sm text-navy font-semibold text-right tabular-nums whitespace-nowrap">{{ number_format($row['objections'], 0, ',', '.') }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </x-card>
+            @else
+                <x-card variant="tinted" class="p-4 sm:p-5">
+                    <p class="font-body text-sm text-ink-muted">Belum ada permohonan informasi masuk.</p>
+                </x-card>
             @endif
         </div>
 

@@ -23,6 +23,15 @@ use Illuminate\Support\Carbon;
     'response_file_size',
     'responded_at',
     'responded_by',
+    'objection_ticket',
+    'objection_reason',
+    'objection_detail',
+    'objection_status',
+    'objection_submitted_at',
+    'objection_due_at',
+    'objection_response_note',
+    'objection_responded_at',
+    'objection_responded_by',
 ])]
 class InformationRequest extends Model
 {
@@ -57,6 +66,41 @@ class InformationRequest extends Model
         'pos' => 'Kirim via pos',
     ];
 
+    public const OBJECTION_STATUS_SUBMITTED = 'diajukan';
+
+    public const OBJECTION_STATUS_PROCESSING = 'diproses';
+
+    public const OBJECTION_STATUS_ACCEPTED = 'diterima';
+
+    public const OBJECTION_STATUS_REJECTED = 'ditolak';
+
+    /** @var array<string, string> */
+    public const OBJECTION_STATUSES = [
+        self::OBJECTION_STATUS_SUBMITTED => 'Diajukan',
+        self::OBJECTION_STATUS_PROCESSING => 'Diproses',
+        self::OBJECTION_STATUS_ACCEPTED => 'Diterima',
+        self::OBJECTION_STATUS_REJECTED => 'Ditolak',
+    ];
+
+    /** @var array<string, string> */
+    public const OBJECTION_STATUS_BADGES = [
+        self::OBJECTION_STATUS_SUBMITTED => 'warning',
+        self::OBJECTION_STATUS_PROCESSING => 'info',
+        self::OBJECTION_STATUS_ACCEPTED => 'success',
+        self::OBJECTION_STATUS_REJECTED => 'danger',
+    ];
+
+    /** @var array<string, string> Alasan keberatan sesuai UU KIP Pasal 35 ayat (1). */
+    public const OBJECTION_REASONS = [
+        'penolakan' => 'Penolakan atas permohonan berdasarkan alasan pengecualian',
+        'tidak_disediakan' => 'Tidak disediakannya informasi berkala',
+        'tidak_ditanggapi' => 'Tidak ditanggapinya permohonan informasi',
+        'tidak_sesuai' => 'Permintaan ditanggapi tidak sebagaimana yang diminta',
+        'tidak_dipenuhi' => 'Tidak dipenuhinya permintaan informasi',
+        'biaya_tidak_wajar' => 'Pengenaan biaya yang tidak wajar',
+        'melebihi_waktu' => 'Penyampaian informasi melebihi jangka waktu',
+    ];
+
     private const TICKET_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
     protected function casts(): array
@@ -65,6 +109,9 @@ class InformationRequest extends Model
             'due_at' => 'date',
             'response_file_size' => 'integer',
             'responded_at' => 'datetime',
+            'objection_submitted_at' => 'datetime',
+            'objection_due_at' => 'date',
+            'objection_responded_at' => 'datetime',
         ];
     }
 
@@ -74,6 +121,30 @@ class InformationRequest extends Model
     public function responder(): BelongsTo
     {
         return $this->belongsTo(User::class, 'responded_by');
+    }
+
+    /**
+     * @return BelongsTo<User, $this>
+     */
+    public function objectionResponder(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'objection_responded_by');
+    }
+
+    public static function generateObjectionTicket(): string
+    {
+        $year = now()->year;
+        $alphabetLength = strlen(self::TICKET_ALPHABET);
+
+        do {
+            $suffix = '';
+            for ($i = 0; $i < 6; $i++) {
+                $suffix .= self::TICKET_ALPHABET[random_int(0, $alphabetLength - 1)];
+            }
+            $candidate = "KEB-{$year}-{$suffix}";
+        } while (static::query()->where('objection_ticket', $candidate)->exists());
+
+        return $candidate;
     }
 
     public static function generateTicketNumber(): string
@@ -187,6 +258,49 @@ class InformationRequest extends Model
         $today = now()->startOfDay();
 
         return $this->due_at->gte($today) && $this->due_at->lte($today->copy()->addDays(2));
+    }
+
+    public function hasObjection(): bool
+    {
+        return $this->objection_ticket !== null && $this->objection_ticket !== '';
+    }
+
+    public function canSubmitObjection(): bool
+    {
+        if ($this->hasObjection()) {
+            return false;
+        }
+
+        return in_array($this->status, [self::STATUS_COMPLETED, self::STATUS_REJECTED], true)
+            || $this->isOverdue();
+    }
+
+    public function isObjectionOpen(): bool
+    {
+        return $this->hasObjection()
+            && in_array($this->objection_status, [self::OBJECTION_STATUS_SUBMITTED, self::OBJECTION_STATUS_PROCESSING], true);
+    }
+
+    public function isObjectionOverdue(): bool
+    {
+        return $this->isObjectionOpen()
+            && $this->objection_due_at !== null
+            && $this->objection_due_at->lt(now()->startOfDay());
+    }
+
+    public function objectionReasonLabel(): string
+    {
+        return self::OBJECTION_REASONS[$this->objection_reason ?? ''] ?? (string) ($this->objection_reason ?? '-');
+    }
+
+    public function objectionStatusLabel(): string
+    {
+        return self::OBJECTION_STATUSES[$this->objection_status ?? ''] ?? (string) ($this->objection_status ?? '-');
+    }
+
+    public function objectionStatusBadge(): string
+    {
+        return self::OBJECTION_STATUS_BADGES[$this->objection_status ?? ''] ?? 'neutral';
     }
 
     public function formattedResponseFileSize(): ?string

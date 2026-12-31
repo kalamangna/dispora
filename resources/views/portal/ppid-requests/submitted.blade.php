@@ -1,11 +1,18 @@
+@php
+    $isObjection = $isObjection ?? false;
+    $pageTitle = $isObjection ? 'Keberatan Terkirim' : 'Permohonan Terkirim';
+    $ticketHeading = $isObjection ? 'Nomor Tiket Keberatan' : 'Nomor Tiket Anda';
+    $deadlineLabel = $isObjection ? 'Batas keputusan Atasan PPID (30 hari kerja)' : 'Batas tanggapan (10 hari kerja)';
+@endphp
+
 <x-layouts.app
-    title="Permohonan Terkirim"
-    description="Bukti pengiriman permohonan informasi publik PPID Pelaksana Dinas Pemuda dan Olahraga Kabupaten Sinjai."
+    :title="$pageTitle"
+    :description="$isObjection ? 'Bukti pengajuan keberatan informasi publik PPID Dinas Pemuda dan Olahraga Kabupaten Sinjai.' : 'Bukti pengiriman permohonan informasi publik PPID Pelaksana Dinas Pemuda dan Olahraga Kabupaten Sinjai.'"
     robots="noindex, nofollow"
 >
     <x-page-header
-        title="Permohonan Terkirim"
-        description="Simpan nomor tiket untuk melacak status permohonan."
+        :title="$pageTitle"
+        :description="$isObjection ? 'Simpan nomor tiket keberatan untuk melacak keputusan Atasan PPID.' : 'Simpan nomor tiket untuk melacak status permohonan.'"
         breadcrumb="Bukti Pengajuan"
     />
 
@@ -13,11 +20,16 @@
         <x-card variant="top-rule" rule="green" class="p-5 sm:p-8 flex flex-col items-center text-center gap-4">
             <span class="material-symbols-outlined text-4xl text-sinjai-green" aria-hidden="true">check</span>
             <div>
-                <p class="font-label text-xs font-semibold uppercase tracking-wider text-ink-muted">Nomor Tiket Anda</p>
+                <p class="font-label text-xs font-semibold uppercase tracking-wider text-ink-muted">{{ $ticketHeading }}</p>
                 <p class="font-label text-xl sm:text-3xl font-bold text-navy mt-1 tracking-wide tabular-nums break-all select-all">{{ $receipt['ticket_number'] }}</p>
+                @if($isObjection && !empty($receipt['reference_ticket']))
+                    <p class="font-body text-xs text-ink-muted mt-1 tabular-nums">
+                        Rujukan permohonan: <strong class="text-navy">{{ $receipt['reference_ticket'] }}</strong>
+                    </p>
+                @endif
             </div>
             <p class="font-body text-sm text-ink-muted text-pretty">
-                Batas tanggapan (10 hari kerja): <strong class="text-navy">{{ $receipt['due_at'] }}</strong>.
+                {{ $deadlineLabel }}: <strong class="text-navy">{{ $receipt['due_at'] }}</strong>.
             </p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-2 w-full sm:w-auto pt-2">
                 <button

@@ -2,6 +2,20 @@
 
 Semua perubahan penting pada portal publik Dinas Pemuda dan Olahraga Kabupaten Sinjai dicatat di berkas ini. Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan penomoran versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [0.7.0] - 2026-12-31
+
+### Ditambahkan
+- Migrasi `database/migrations/2026_12_31_171500_add_objection_fields_to_information_requests_table.php` yang menambahkan kolom keberatan (`objection_ticket`, `objection_reason`, `objection_detail`, `objection_status`, `objection_submitted_at`, `objection_due_at`, `objection_response_note`, `objection_responded_at`, `objection_responded_by`) pada tabel `information_requests`.
+- Alur pengajuan keberatan publik sesuai UU KIP Pasal 35–37 (`/ppid/keberatan`, `/ppid/keberatan/berhasil`) dengan verifikasi kontak, honeypot, pembatasan laju (`throttle:5,10`), tujuh alasan resmi, nomor tiket unik `KEB-YYYY-XXXXXX`, dan batas keputusan Atasan PPID 30 hari kerja (`InformationRequest`, `InformationRequestController`, `resources/views/portal/ppid-objections/create.blade.php`).
+- Seksi `Laporan Layanan Informasi` di `/ppid` (`PpidController::buildServiceSummary()`, `resources/views/portal/ppid.blade.php`) yang merangkum permohonan masuk, dalam proses, selesai, ditolak, dan keberatan per tahun tanpa data pribadi, tampil sebagai kartu ringkas pada ponsel dan tabel penuh mulai `md`.
+- Filter `Keberatan` dengan jumlah tiket, lencana status dinamis, serta formulir tindak lanjut keputusan Atasan PPID (`PUT /admin/ppid/permohonan/{id}/keberatan`) yang tercatat di `AuditLog` (`Admin\InformationRequestController`, `resources/views/admin/ppid-requests/{index,show}.blade.php`).
+- Pengujian fitur `test_objection_workflow_eligibility_tracking_and_admin_resolution` dan `test_public_ppid_displays_service_summary_without_personal_data` di `tests/Feature/PpidTest.php`.
+
+### Diubah
+- Pelacakan `/ppid/lacak` kini menerima nomor tiket permohonan (`PPID-...`) maupun keberatan (`KEB-...`) dan menampilkan status atau tombol `Ajukan Keberatan` bila permohonan memenuhi syarat.
+- Memakai ulang tampilan `resources/views/portal/ppid-requests/submitted.blade.php` untuk bukti pengiriman keberatan, menambahkan `/ppid/keberatan` ke `/sitemap.xml`, dan memblokir `/ppid/keberatan/berhasil` di `public/robots.txt`.
+- Merapikan salinan antarmuka pada halaman PPID, keberatan, pelacakan, dan pesan galat serta menyamakan `maxlength` input frontend dengan validasi backend.
+
 ## [0.6.2] - 2026-12-31
 
 ### Diperbaiki

@@ -32,12 +32,13 @@
                         id="ticket_number"
                         name="ticket_number"
                         type="text"
+                        maxlength="24"
                         autocapitalize="characters"
                         autocorrect="off"
                         spellcheck="false"
                         enterkeyhint="next"
                         value="{{ old('ticket_number', $result?->ticket_number) }}"
-                        placeholder="Contoh: PPID-{{ now()->year }}-AB3K9M"
+                        placeholder="PPID-{{ now()->year }}-... atau KEB-{{ now()->year }}-..."
                         required
                         @error('ticket_number') aria-invalid="true" aria-describedby="ticket_number-error" @enderror
                         class="w-full min-h-11 px-3 rounded border bg-white text-base sm:text-sm font-label uppercase placeholder:normal-case placeholder:font-body text-ink focus:border-navy {{ $errors->has('ticket_number') ? 'border-danger' : 'border-outline' }}"
@@ -55,6 +56,7 @@
                         id="contact"
                         name="contact"
                         type="text"
+                        maxlength="150"
                         autocapitalize="none"
                         autocorrect="off"
                         spellcheck="false"
@@ -132,6 +134,53 @@
                     <p class="font-body text-sm text-ink-muted pt-4 border-t border-outline">
                         Petugas PPID belum mengirim tanggapan tertulis. Cek kembali status memakai nomor tiket dan kontak Anda.
                     </p>
+                @endif
+
+                @if($result->hasObjection())
+                    <div class="pt-4 border-t border-outline flex flex-col gap-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-headline text-xl font-bold text-navy">Keberatan ke Atasan PPID</h3>
+                            <x-badge :variant="$result->objectionStatusBadge()">{{ $result->objectionStatusLabel() }}</x-badge>
+                        </div>
+                        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                            <div>
+                                <dt class="font-label text-xs uppercase tracking-wide text-ink-muted">Nomor Tiket Keberatan</dt>
+                                <dd class="font-label font-bold text-navy mt-0.5 tabular-nums break-all">{{ $result->objection_ticket }}</dd>
+                            </div>
+                            <div>
+                                <dt class="font-label text-xs uppercase tracking-wide text-ink-muted">Batas Keputusan (30 Hari Kerja)</dt>
+                                <dd class="font-body font-bold text-ink mt-0.5 tabular-nums">{{ $result->objection_due_at?->locale('id')->translatedFormat('d F Y') }}</dd>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <dt class="font-label text-xs uppercase tracking-wide text-ink-muted">Alasan Keberatan</dt>
+                                <dd class="font-body text-ink mt-0.5">{{ $result->objectionReasonLabel() }}</dd>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <dt class="font-label text-xs uppercase tracking-wide text-ink-muted">Uraian Keberatan</dt>
+                                <dd class="font-body text-ink mt-1 whitespace-pre-line break-words text-pretty">{{ $result->objection_detail }}</dd>
+                            </div>
+                        </dl>
+                        @if($result->objection_response_note)
+                            <div class="p-4 rounded border border-outline bg-surface-low">
+                                <p class="font-label text-xs uppercase tracking-wide text-ink-muted mb-1">
+                                    Keputusan Atasan PPID
+                                    @if($result->objection_responded_at)
+                                        &middot; {{ $result->objection_responded_at->locale('id')->translatedFormat('d F Y, H:i') }}
+                                    @endif
+                                </p>
+                                <p class="font-body text-sm text-ink whitespace-pre-line break-words text-pretty">{{ $result->objection_response_note }}</p>
+                            </div>
+                        @else
+                            <p class="font-body text-xs text-ink-muted">Atasan PPID belum mengirim keputusan tertulis atas keberatan ini.</p>
+                        @endif
+                    </div>
+                @elseif($result->canSubmitObjection())
+                    <div class="pt-4 border-t border-outline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <p class="font-body text-xs text-ink-muted">Tanggapan tidak sesuai atau melewati 10 hari kerja? Ajukan keberatan ke Atasan PPID.</p>
+                        <x-button :href="route('ppid.objections.create', ['tiket' => $result->ticket_number])" variant="secondary" class="w-full sm:w-auto shrink-0">
+                            <span>Ajukan Keberatan</span>
+                        </x-button>
+                    </div>
                 @endif
             </x-card>
         @endif

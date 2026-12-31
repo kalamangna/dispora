@@ -2,8 +2,8 @@
     <section class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-6 sm:py-8">
         <div class="mb-4 sm:mb-5">
             <h1 class="font-headline text-2xl sm:text-3xl font-bold text-navy">PPID Pelaksana</h1>
-            <p class="font-body text-sm text-ink-muted mt-1 tabular-nums" @if($search !== '' || $activeStatus !== '') role="status" @endif>
-                @if($search !== '' || $activeStatus !== '')
+            <p class="font-body text-sm text-ink-muted mt-1 tabular-nums" @if($search !== '' || $activeStatus !== '' || $onlyObjections) role="status" @endif>
+                @if($search !== '' || $activeStatus !== '' || $onlyObjections)
                     {{ number_format($requests->total(), 0, ',', '.') }} permohonan sesuai filter.
                 @else
                     Total {{ number_format($requests->total(), 0, ',', '.') }} permohonan informasi publik.
@@ -16,26 +16,39 @@
         <nav aria-label="Filter status permohonan" class="flex overflow-x-auto -mx-4 px-4 pb-1 sm:mx-0 sm:px-0 sm:pb-0 sm:flex-wrap sm:overflow-visible gap-2 mb-5">
             <a
                 href="{{ route('admin.ppid.requests.index', array_filter(['q' => $search !== '' ? $search : null])) }}"
-                @if($activeStatus === '') aria-current="page" @endif
-                class="inline-flex items-center shrink-0 whitespace-nowrap min-h-11 px-4 rounded border font-body text-sm font-bold transition-colors {{ $activeStatus === '' ? 'bg-navy text-white border-navy' : 'bg-white text-ink-muted border-outline hover:border-navy hover:text-navy' }}"
+                @if($activeStatus === '' && ! $onlyObjections) aria-current="page" @endif
+                class="inline-flex items-center shrink-0 whitespace-nowrap min-h-11 px-4 rounded border font-body text-sm font-bold transition-colors {{ $activeStatus === '' && ! $onlyObjections ? 'bg-navy text-white border-navy' : 'bg-white text-ink-muted border-outline hover:border-navy hover:text-navy' }}"
             >
                 Semua
             </a>
             @foreach($statuses as $key => $label)
                 <a
                     href="{{ route('admin.ppid.requests.index', array_filter(['status' => $key, 'q' => $search !== '' ? $search : null])) }}"
-                    @if($activeStatus === $key) aria-current="page" @endif
-                    class="inline-flex items-center shrink-0 whitespace-nowrap min-h-11 px-4 rounded border font-body text-sm font-bold transition-colors {{ $activeStatus === $key ? 'bg-navy text-white border-navy' : 'bg-white text-ink-muted border-outline hover:border-navy hover:text-navy' }}"
+                    @if($activeStatus === $key && ! $onlyObjections) aria-current="page" @endif
+                    class="inline-flex items-center shrink-0 whitespace-nowrap min-h-11 px-4 rounded border font-body text-sm font-bold transition-colors {{ $activeStatus === $key && ! $onlyObjections ? 'bg-navy text-white border-navy' : 'bg-white text-ink-muted border-outline hover:border-navy hover:text-navy' }}"
                 >
                     {{ $label }}
                 </a>
             @endforeach
+            <a
+                href="{{ route('admin.ppid.requests.index', array_filter(['keberatan' => '1', 'q' => $search !== '' ? $search : null])) }}"
+                @if($onlyObjections) aria-current="page" @endif
+                class="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap min-h-11 px-4 rounded border font-body text-sm font-bold transition-colors tabular-nums {{ $onlyObjections ? 'bg-navy text-white border-navy' : 'bg-white text-ink-muted border-outline hover:border-navy hover:text-navy' }}"
+            >
+                <span>Keberatan</span>
+                @if($objectionCount > 0)
+                    <span class="px-1.5 py-0.5 rounded-sm text-[11px] font-label {{ $onlyObjections ? 'bg-navy-container text-white' : 'bg-accent-soft text-accent-ink' }}">{{ $objectionCount }}</span>
+                @endif
+            </a>
         </nav>
 
         <x-card class="p-4 mb-5 sm:mb-6">
             <form method="GET" action="{{ route('admin.ppid.requests.index') }}" data-prevent-double-submit class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
                 @if($activeStatus !== '')
                     <input type="hidden" name="status" value="{{ $activeStatus }}">
+                @endif
+                @if($onlyObjections)
+                    <input type="hidden" name="keberatan" value="1">
                 @endif
                 <div class="flex-1">
                     <label for="q" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">Cari Permohonan</label>
@@ -53,7 +66,7 @@
                     <x-button type="submit" variant="primary" class="flex-1 sm:flex-none whitespace-nowrap">
                         <span data-submit-label data-loading-label="Mencari...">Cari</span>
                     </x-button>
-                    @if($search !== '' || $activeStatus !== '')
+                    @if($search !== '' || $activeStatus !== '' || $onlyObjections)
                         <x-button :href="route('admin.ppid.requests.index')" variant="secondary" class="flex-1 sm:flex-none whitespace-nowrap">Reset</x-button>
                     @endif
                 </div>
@@ -80,6 +93,9 @@
                                 <x-badge variant="danger">Lewat Tenggat</x-badge>
                             @elseif($item->isDueSoon())
                                 <x-badge variant="warning">H-2 Tenggat</x-badge>
+                            @endif
+                            @if($item->hasObjection())
+                                <x-badge :variant="$item->objectionStatusBadge()">Keberatan: {{ $item->objectionStatusLabel() }}</x-badge>
                             @endif
                         </div>
                         <div class="flex items-center gap-2 pt-3 border-t border-outline">
@@ -140,7 +156,12 @@
                                         @endif
                                     </td>
                                     <td class="px-4 py-3 whitespace-nowrap">
-                                        <x-badge :variant="$item->statusBadge()">{{ $item->statusLabel() }}</x-badge>
+                                        <div class="flex flex-col items-start gap-1">
+                                            <x-badge :variant="$item->statusBadge()">{{ $item->statusLabel() }}</x-badge>
+                                            @if($item->hasObjection())
+                                                <x-badge :variant="$item->objectionStatusBadge()">Keberatan: {{ $item->objectionStatusLabel() }}</x-badge>
+                                            @endif
+                                        </div>
                                     </td>
                                     <td class="px-4 py-3 whitespace-nowrap text-right">
                                         <div class="inline-flex items-center justify-end gap-2">
@@ -176,7 +197,7 @@
             </div>
         @else
             @php
-                $hasFilter = $search !== '' || $activeStatus !== '';
+                $hasFilter = $search !== '' || $activeStatus !== '' || $onlyObjections;
             @endphp
             <x-empty-state
                 :title="$hasFilter ? 'Permohonan Tidak Ditemukan' : 'Belum Ada Permohonan Informasi'"

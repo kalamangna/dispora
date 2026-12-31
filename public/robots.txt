@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /admin/
 Disallow: /ppid/permohonan/berhasil
+Disallow: /ppid/keberatan/berhasil
 Sitemap: https://dispora.sinjaikab.go.id/sitemap.xml

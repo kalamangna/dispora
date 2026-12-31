@@ -155,6 +155,92 @@
                     </div>
                 </form>
             </x-card>
+
+            @if($item->hasObjection())
+                <x-card variant="top-rule" rule="accent" class="p-4 sm:p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-outline">
+                        <div>
+                            <h2 class="font-headline text-xl sm:text-2xl font-bold text-navy">Keberatan ke Atasan PPID</h2>
+                            <p class="font-label text-xs text-ink-muted mt-0.5 tabular-nums">
+                                {{ $item->objection_ticket }} &middot; Diajukan {{ $item->objection_submitted_at?->locale('id')->translatedFormat('d F Y, H:i') }} &middot; Tenggat {{ $item->objection_due_at?->locale('id')->translatedFormat('d F Y') }}
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <x-badge :variant="$item->objectionStatusBadge()">{{ $item->objectionStatusLabel() }}</x-badge>
+                            @if($item->isObjectionOverdue())
+                                <x-badge variant="danger">Lewat Tenggat</x-badge>
+                            @endif
+                        </div>
+                    </div>
+
+                    <dl class="grid grid-cols-1 gap-3 text-sm mb-5">
+                        <div>
+                            <dt class="font-label text-xs uppercase tracking-wide text-ink-muted">Alasan Keberatan</dt>
+                            <dd class="font-body font-bold text-ink mt-0.5">{{ $item->objectionReasonLabel() }}</dd>
+                        </div>
+                        <div>
+                            <dt class="font-label text-xs uppercase tracking-wide text-ink-muted">Uraian Keberatan</dt>
+                            <dd class="font-body text-ink mt-1 whitespace-pre-line break-words p-3.5 rounded border border-outline bg-surface-low text-pretty">{{ $item->objection_detail }}</dd>
+                        </div>
+                    </dl>
+
+                    <form method="POST" action="{{ route('admin.ppid.requests.objection.update', $item->id) }}" data-prevent-double-submit class="flex flex-col gap-4 pt-4 border-t border-outline">
+                        @csrf
+                        @method('PUT')
+
+                        <div class="sm:max-w-xs">
+                            <label for="objection_status" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">
+                                Status Keberatan <span class="text-danger-ink" aria-hidden="true">*</span>
+                            </label>
+                            <select
+                                id="objection_status"
+                                name="objection_status"
+                                required
+                                @error('objection_status') aria-invalid="true" aria-describedby="objection_status-error" @enderror
+                                class="w-full min-h-11 px-3 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('objection_status') ? 'border-danger' : 'border-outline' }}"
+                            >
+                                @foreach($objectionStatuses as $key => $label)
+                                    <option value="{{ $key }}" @selected(old('objection_status', $item->objection_status) === $key)>{{ $label }}</option>
+                                @endforeach
+                            </select>
+                            @error('objection_status')
+                                <p id="objection_status-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div>
+                            <label for="objection_response_note" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">
+                                Keputusan Tertulis Atasan PPID (Opsional)
+                            </label>
+                            <textarea
+                                id="objection_response_note"
+                                name="objection_response_note"
+                                rows="4"
+                                aria-describedby="objection_response_note-help @error('objection_response_note') objection_response_note-error @enderror"
+                                @error('objection_response_note') aria-invalid="true" @enderror
+                                class="w-full px-3 py-2 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('objection_response_note') ? 'border-danger' : 'border-outline' }}"
+                            >{{ old('objection_response_note', $item->objection_response_note) }}</textarea>
+                            <p id="objection_response_note-help" class="mt-1 font-body text-xs text-ink-muted">Tampil ke pemohon setelah verifikasi tiket.</p>
+                            @error('objection_response_note')
+                                <p id="objection_response_note-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        @if($item->objection_responded_at)
+                            <p class="font-body text-xs text-ink-muted tabular-nums">
+                                Keputusan terakhir disimpan {{ $item->objection_responded_at->locale('id')->translatedFormat('d F Y, H:i') }}
+                                @if($item->objectionResponder) oleh {{ $item->objectionResponder->name }}@endif.
+                            </p>
+                        @endif
+
+                        <div class="flex sm:justify-end">
+                            <x-button type="submit" variant="primary" class="w-full sm:w-auto">
+                                <span data-submit-label data-loading-label="Menyimpan...">Simpan Keputusan Keberatan</span>
+                            </x-button>
+                        </div>
+                    </form>
+                </x-card>
+            @endif
         </div>
     </section>
 </x-layouts.admin>
