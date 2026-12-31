@@ -2,6 +2,16 @@
 
 Semua perubahan penting pada portal publik Dinas Pemuda dan Olahraga Kabupaten Sinjai dicatat di berkas ini. Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan penomoran versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [0.7.1] - 2026-12-31
+
+### Ditambahkan
+- Kunci pengaturan opsional `sp4n_lapor_url` (default `https://www.lapor.go.id`) dan `skm_url` pada `App\Models\SiteSetting`, lengkap dengan validasi `url:http,https` dan pesan galat Bahasa Indonesia di `Admin\SettingController` serta dua input URL di `resources/views/admin/settings/edit.blade.php`.
+- Tautan eksternal `SP4N-LAPOR!` dan `Survei Kepuasan (SKM)` (tampil bila diisi) di luar `<address>` pada footer publik (`resources/views/components/layouts/app.blade.php`) dan di kartu `Layanan Informasi PPID` (`resources/views/portal/ppid.blade.php`) dengan `rel="noopener noreferrer"`.
+- Tes fitur `test_sp4n_lapor_and_skm_links_render_safely_from_settings` di `tests/Feature/PpidTest.php`.
+
+### Diubah
+- Memisahkan tiga aksi utama PPID (tombol penuh) dari tautan layanan eksternal di `resources/views/portal/ppid.blade.php`, mempersingkat label `Tautan SKM (Opsional)` dan menambahkan helper `aria-describedby` di `admin/settings/edit.blade.php`, serta merapikan `aria-label` dan pesan validasi URL.
+
 ## [0.7.0] - 2026-12-31
 
 ### Ditambahkan

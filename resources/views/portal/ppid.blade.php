@@ -9,6 +9,10 @@
     $ppidPortalUrl = \App\Models\SiteSetting::safeUrl(
         ($settings['ppid_portal_url'] ?? '') !== '' ? $settings['ppid_portal_url'] : \App\Models\SiteSetting::DEFAULT_PPID_PORTAL_URL
     );
+    $sp4nLaporUrl = \App\Models\SiteSetting::safeUrl(
+        ($settings['sp4n_lapor_url'] ?? '') !== '' ? $settings['sp4n_lapor_url'] : \App\Models\SiteSetting::DEFAULT_SP4N_LAPOR_URL
+    );
+    $skmUrl = \App\Models\SiteSetting::safeUrl($settings['skm_url'] ?? null);
     $hasActiveFilter = $activeCategory !== '' || $activeYear !== null || $search !== '';
     $totalPublished = array_sum($categoryCounts);
 @endphp
@@ -98,11 +102,27 @@
                     <x-button :href="route('ppid.objections.create')" variant="secondary" class="w-full">
                         <span>Ajukan Keberatan Informasi</span>
                     </x-button>
-                    @if($ppidPortalUrl !== null)
-                        <x-button :href="$ppidPortalUrl" target="_blank" rel="noopener noreferrer" variant="secondary" class="w-full">
-                            <span>Portal PPID Utama Sinjai</span>
-                            <span class="material-symbols-outlined text-lg" aria-hidden="true">open_in_new</span>
-                        </x-button>
+                    @if($ppidPortalUrl !== null || $sp4nLaporUrl !== null || $skmUrl !== null)
+                        <div class="pt-2 mt-1 border-t border-outline flex flex-col gap-0.5">
+                            @if($ppidPortalUrl !== null)
+                                <a href="{{ $ppidPortalUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between gap-2 min-h-11 font-body text-sm font-bold text-navy hover:text-accent-dark transition-colors">
+                                    <span>Portal PPID Utama Sinjai</span>
+                                    <span class="material-symbols-outlined text-base shrink-0" aria-hidden="true">open_in_new</span>
+                                </a>
+                            @endif
+                            @if($sp4nLaporUrl !== null)
+                                <a href="{{ $sp4nLaporUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between gap-2 min-h-11 font-body text-sm font-bold text-navy hover:text-accent-dark transition-colors">
+                                    <span>Pengaduan SP4N-LAPOR!</span>
+                                    <span class="material-symbols-outlined text-base shrink-0" aria-hidden="true">open_in_new</span>
+                                </a>
+                            @endif
+                            @if($skmUrl !== null)
+                                <a href="{{ $skmUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between gap-2 min-h-11 font-body text-sm font-bold text-navy hover:text-accent-dark transition-colors">
+                                    <span>Survei Kepuasan (SKM)</span>
+                                    <span class="material-symbols-outlined text-base shrink-0" aria-hidden="true">open_in_new</span>
+                                </a>
+                            @endif
+                        </div>
                     @endif
                 </div>
             </x-card>

@@ -162,6 +162,58 @@
                         <p id="ppid_portal_url-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
                     @enderror
                 </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 items-start">
+                    <div>
+                        <label for="sp4n_lapor_url" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">
+                            Tautan SP4N-LAPOR! (Opsional)
+                        </label>
+                        <input
+                            id="sp4n_lapor_url"
+                            name="sp4n_lapor_url"
+                            type="url"
+                            inputmode="url"
+                            enterkeyhint="next"
+                            value="{{ old('sp4n_lapor_url', ($settings['sp4n_lapor_url'] ?? '') !== '' ? $settings['sp4n_lapor_url'] : $defaultSp4nLaporUrl) }}"
+                            placeholder="Contoh: {{ $defaultSp4nLaporUrl }}"
+                            autocapitalize="none"
+                            autocorrect="off"
+                            spellcheck="false"
+                            aria-describedby="sp4n_lapor_url-help @error('sp4n_lapor_url') sp4n_lapor_url-error @enderror"
+                            @error('sp4n_lapor_url') aria-invalid="true" @enderror
+                            class="w-full min-h-11 px-3 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('sp4n_lapor_url') ? 'border-danger' : 'border-outline' }}"
+                        >
+                        <p id="sp4n_lapor_url-help" class="mt-1 font-body text-xs text-ink-muted">Kosongkan untuk memakai alamat default.</p>
+                        @error('sp4n_lapor_url')
+                            <p id="sp4n_lapor_url-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label for="skm_url" class="block font-label text-xs font-semibold uppercase tracking-wide text-ink-muted mb-1.5">
+                            Tautan SKM (Opsional)
+                        </label>
+                        <input
+                            id="skm_url"
+                            name="skm_url"
+                            type="url"
+                            inputmode="url"
+                            enterkeyhint="next"
+                            value="{{ old('skm_url', $settings['skm_url'] ?? '') }}"
+                            placeholder="Contoh: https://skm.sinjaikab.go.id/..."
+                            autocapitalize="none"
+                            autocorrect="off"
+                            spellcheck="false"
+                            aria-describedby="skm_url-help @error('skm_url') skm_url-error @enderror"
+                            @error('skm_url') aria-invalid="true" @enderror
+                            class="w-full min-h-11 px-3 rounded border bg-white text-base sm:text-sm text-ink focus:border-navy {{ $errors->has('skm_url') ? 'border-danger' : 'border-outline' }}"
+                        >
+                        <p id="skm_url-help" class="mt-1 font-body text-xs text-ink-muted">Survei Kepuasan Masyarakat. Kosongkan jika belum ada.</p>
+                        @error('skm_url')
+                            <p id="skm_url-error" role="alert" class="mt-1 font-body text-xs font-bold text-danger-ink">{{ $message }}</p>
+                        @enderror
+                    </div>
+                </div>
             </x-card>
 
             <x-card variant="top-rule" rule="green" class="p-4 sm:p-8 flex flex-col gap-4 sm:gap-5">

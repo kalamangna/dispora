@@ -104,6 +104,10 @@
     $contactEmail = $settings['contact_email'] ?? '';
     $contactHours = $settings['contact_hours'] ?? '';
     $contactMapUrl = \App\Models\SiteSetting::safeUrl($settings['contact_map_url'] ?? null);
+    $sp4nLaporUrl = \App\Models\SiteSetting::safeUrl(
+        ($settings['sp4n_lapor_url'] ?? '') !== '' ? $settings['sp4n_lapor_url'] : \App\Models\SiteSetting::DEFAULT_SP4N_LAPOR_URL
+    );
+    $skmUrl = \App\Models\SiteSetting::safeUrl($settings['skm_url'] ?? null);
     $hasExtraContact = $contactTelHref !== null || $contactWaUrl !== null || $contactEmail !== '' || $contactHours !== '';
 
     $socialLinks = [];
@@ -450,6 +454,22 @@
                             </div>
                         @endif
                     </address>
+                    @if($sp4nLaporUrl !== null || $skmUrl !== null)
+                        <div class="pt-2 border-t border-white/15 flex flex-wrap items-center gap-x-4 gap-y-1 font-body text-sm text-navy-muted" aria-label="Layanan eksternal">
+                            @if($sp4nLaporUrl !== null)
+                                <a href="{{ $sp4nLaporUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Pengaduan SP4N-LAPOR! (buka di tab baru)" class="inline-flex items-center gap-1 min-h-11 lg:min-h-0 py-1 lg:py-0.5 whitespace-nowrap font-bold text-white/90 hover:text-white underline underline-offset-4 transition-colors">
+                                    <span>SP4N-LAPOR!</span>
+                                    <span class="material-symbols-outlined text-sm opacity-75 shrink-0" aria-hidden="true">open_in_new</span>
+                                </a>
+                            @endif
+                            @if($skmUrl !== null)
+                                <a href="{{ $skmUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Survei Kepuasan Masyarakat Dispora Sinjai (buka di tab baru)" class="inline-flex items-center gap-1 min-h-11 lg:min-h-0 py-1 lg:py-0.5 whitespace-nowrap font-bold text-white/90 hover:text-white underline underline-offset-4 transition-colors">
+                                    <span>Survei Kepuasan (SKM)</span>
+                                    <span class="material-symbols-outlined text-sm opacity-75 shrink-0" aria-hidden="true">open_in_new</span>
+                                </a>
+                            @endif
+                        </div>
+                    @endif
                 </div>
             </div>
 

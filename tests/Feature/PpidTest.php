@@ -368,4 +368,33 @@ class PpidTest extends TestCase
             ->assertDontSee('PPID-2026-RKP001')
             ->assertDontSee('KEB-2026-RKP001');
     }
+
+    public function test_sp4n_lapor_and_skm_links_render_safely_from_settings(): void
+    {
+        $this->get(route('ppid.index'))
+            ->assertOk()
+            ->assertSee('https://www.lapor.go.id', false)
+            ->assertDontSee('Survei Kepuasan (SKM)');
+
+        $admin = User::factory()->create();
+        $this->actingAs($admin)
+            ->put(route('admin.settings.update'), [
+                'sp4n_lapor_url' => 'javascript:alert(1)',
+                'skm_url' => 'javascript:alert(2)',
+            ])->assertSessionHasErrors(['sp4n_lapor_url', 'skm_url']);
+
+        $this->actingAs($admin)
+            ->put(route('admin.settings.update'), [
+                'sp4n_lapor_url' => 'https://sinjai.lapor.go.id',
+                'skm_url' => 'https://skm.sinjaikab.go.id/dispora',
+            ])->assertRedirect(route('admin.settings.edit'));
+
+        auth()->logout();
+
+        $this->get(route('ppid.index'))
+            ->assertOk()
+            ->assertSee('https://sinjai.lapor.go.id', false)
+            ->assertSee('https://skm.sinjaikab.go.id/dispora', false)
+            ->assertSee('Survei Kepuasan (SKM)');
+    }
 }

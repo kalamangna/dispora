@@ -16,6 +16,8 @@ class SiteSetting extends Model
 
     public const DEFAULT_PPID_PORTAL_URL = 'https://ppid.sinjaikab.go.id';
 
+    public const DEFAULT_SP4N_LAPOR_URL = 'https://www.lapor.go.id';
+
     /** @var array<int, string> */
     public const CONTACT_KEYS = [
         'contact_address',
@@ -25,6 +27,8 @@ class SiteSetting extends Model
         'contact_hours',
         'contact_map_url',
         'ppid_portal_url',
+        'sp4n_lapor_url',
+        'skm_url',
     ];
 
     /** @var array<string, string> */

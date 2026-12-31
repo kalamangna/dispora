@@ -18,6 +18,7 @@ class SettingController extends Controller
             'socialPlatforms' => SiteSetting::SOCIAL_PLATFORMS,
             'defaultAddress' => SiteSetting::DEFAULT_ADDRESS,
             'defaultPpidPortalUrl' => SiteSetting::DEFAULT_PPID_PORTAL_URL,
+            'defaultSp4nLaporUrl' => SiteSetting::DEFAULT_SP4N_LAPOR_URL,
         ]);
     }
 
@@ -33,6 +34,8 @@ class SettingController extends Controller
             'contact_hours' => ['nullable', 'string', 'max:150'],
             'contact_map_url' => $urlRule,
             'ppid_portal_url' => $urlRule,
+            'sp4n_lapor_url' => $urlRule,
+            'skm_url' => $urlRule,
             'social_instagram' => $urlRule,
             'social_facebook' => $urlRule,
             'social_youtube' => $urlRule,
@@ -44,6 +47,8 @@ class SettingController extends Controller
             'contact_email.email' => 'Format alamat email tidak valid.',
             'contact_map_url.url' => 'Tautan peta harus diawali http:// atau https://.',
             'ppid_portal_url.url' => 'Tautan PPID Utama harus diawali http:// atau https://.',
+            'sp4n_lapor_url.url' => 'Awali tautan SP4N-LAPOR! dengan http:// atau https://.',
+            'skm_url.url' => 'Awali tautan SKM dengan http:// atau https://.',
             'social_instagram.url' => 'Tautan Instagram harus diawali http:// atau https://.',
             'social_facebook.url' => 'Tautan Facebook harus diawali http:// atau https://.',
             'social_youtube.url' => 'Tautan YouTube harus diawali http:// atau https://.',
